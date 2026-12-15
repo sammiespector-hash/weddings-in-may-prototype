@@ -1,0 +1,45 @@
+# Product decisions so far (15 Dec 2026)
+
+These come from Sam's three rounds of feedback on the prototype.
+
+## Look and feel
+- The style is modern and minimal, closer to Jack & Jill than a page-by-page form. There is no progress bar.
+- Colours:
+  - white background
+  - blues: `#E0EBF6` (May's messages), `#5992C6` (icons, active states) and `#22446B` (text, main buttons)
+  - cream `#FBF7EC`, used only as an accent
+  - wisteria accent `#A593D6`; any white text sits on `#7765B8`, for contrast
+
+## Onboarding
+- Onboarding is about getting to know May and what she does, and capturing what the couple already knows. It is not planning yet.
+- The four pillars come first: when, where, how many and how much. There is one question on each, and May says follow-ups come later.
+- If the couple isn't sure about something, it becomes an early Today task rather than a follow-up now.
+- Voice is always next to text. Onboarding can start as a voice "first planning session" where everyone planning says hello, so May knows their voices.
+- May collects names early, so she can talk naturally.
+- The chat doesn't connect an inbox. May only asks whether they have a separate wedding email, and setting it up is the first Today task.
+- May can send on her own if the couple wants her to, and she always discloses that she's an AI.
+- Money questions cover where the money comes from: savings, family, gift money (and how much they're relying on it) and credit.
+
+## App
+- Tabs: Today, Vendors, Drafts, Budget, Plan. The sitemap may be redesigned later.
+- "What May knows" (the brief) lives behind the profile avatar, not in the tabs. May keeps it up to date herself.
+- First Today has two parts:
+  - This week: set up the inbox and settle the pillars, with where/venue last.
+  - Then the first big task, broken into small steps (research, narrow down, outreach, visit, confirm, deposit).
+- Task types: Action needed, Task, Decide or talk about, For info, Later.
+- If the couple doesn't know their guest numbers, drafting the guest list together is an early shared task, framed as a fun night in.
+- Budget:
+  - Shows money in, with how sure each source is.
+  - Shows booked against planned.
+  - Gives a forecast.
+  - Shows trade-offs before and after.
+  - Includes a budgeting session that uses local estimates once where and when are set.
+- Plan is a rough timeline working back from the date, or from a rough target like "sometime in 2028". Later items such as the hen do, beauty plan and honeymoon wait there, so Today stays uncluttered.
+- Vendors:
+  - Categories that haven't started sit at the top.
+  - "Let the date go" sends a kind release note, which helps vendors rebook.
+  - May can listen in on recorded vendor calls and keep venue tour media.
+
+## Principles
+- May fills the gap between couples, vendors and planners, and doesn't replace any of them.
+- The human approves anything that sends, books or pays, unless they've chosen to let May send chasers or enquiries on her own.

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weddings in May palette options</title>
+<meta name="claude:search" content="Three colour palette options for the Weddings in May app, each built from white, cream and a blue around #5992C6 with a lighter something-borrowed blue and one accent. Each option shows swatches with hex codes, text contrast checks and a small phone preview of the Today screen.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f5,#14181d);--ink:light-dark(#1c2633,#eef2f6);--soft:light-dark(#5d6774,#aab4c0);--line:light-dark(#e6e2da,#2c333c);--card:light-dark(#ffffff,#1b2027)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05}
+header{max-width:1240px;margin:0 auto;padding:40px 16px 8px}
+header h1{font-size:44px;margin:0 0 10px}
+header p{max-width:68ch;color:var(--soft);margin:0 0 8px}
+main{max-width:1240px;margin:0 auto;padding:16px 16px 56px;display:grid;gap:24px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.opt{grid-template-columns:minmax(0,1fr) 340px}}
+.opt h2{font-size:32px;margin:0 0 4px}
+.opt .lede{color:var(--soft);margin:0 0 18px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.s{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.s i{display:block;height:78px}
+.s div{padding:8px 10px;font-size:13px}
+.s b{display:block;font-size:13px}.s code{font-size:13px;color:var(--soft)}
+.cx{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.cx span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;display:flex;gap:6px;align-items:center}
+.cx em{font-style:normal;width:14px;height:14px;border-radius:4px;display:inline-grid;place-items:center;font-size:9px;font-weight:700}
+.ok{color:#2f7a4c}.no{color:#b3412e}
+.phone{border-radius:34px;border:8px solid #1c2633;overflow:hidden;max-width:340px;width:100%;justify-self:center}
+.ph{padding:18px 18px 0}
+.ph h3{font-family:Fraunces,Georgia,serif;font-size:27px;margin:4px 0 2px;font-weight:600}
+.ph .sub{font-size:13px;margin:0 0 14px}
+.note{border-radius:16px;padding:14px;font-size:14px;margin-bottom:14px}
+.note b{display:block;font-size:12px;margin-bottom:4px}
+.lab{font-size:12px;font-weight:600;margin:0 0 6px}
+.item{display:flex;gap:10px;padding:10px 0;font-size:14px}
+.item+.item{border-top:1px solid}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.chip{font-size:12px;font-weight:500;border-radius:999px;padding:5px 11px;border:1px solid}
+.btn{border-radius:12px;padding:12px;text-align:center;font-weight:600;font-size:14px;margin-bottom:16px}
+.tabs{display:flex;justify-content:space-around;padding:10px 0 14px;font-size:11px;border-top:1px solid}
+.tabs span{display:flex;flex-direction:column;align-items:center;gap:4px}.tabs i{width:20px;height:20px;border-radius:6px;display:block}
+.verdict{max-width:1240px;margin:0 auto;padding:0 16px 48px}
+.verdict div{background:#1e3550;color:#fff;border-radius:24px;padding:24px}
+.verdict h2{font-size:28px;margin:0 0 8px}.verdict p{margin:0 0 8px;color:#dbe6f2;max-width:75ch}
+</style>
+</head>
+<body>
+<header>
+<h1>Blue on white, with a touch of lavender</h1>
+<p>Round two. A white base for a modern, clean feel, the three blues from option 2, cream <b>#FBF7EC</b> kept as a quiet accent surface, and three lavenders to choose from in place of butter or apricot.</p>
+<p><b>Keeping the blue from getting overkill:</b> white does most of the work. Ink blue is for text and the main button, borrowed blue is only for May’s own surfaces (her notes and chat bubbles), hero blue is for icons, the active tab and progress, and never for paragraphs. Cream holds secondary cards, and lavender marks the small things that need attention: dots, tags and highlights.</p>
+</header>
+<main id="m"></main>
+<section class="verdict"><div><h2>My pick: B, soft lavender</h2><p>Lilac mist almost disappears next to the borrowed blue, so it can’t do its job of flagging things. Wisteria starts to compete with the hero blue. Soft lavender sits between them: clearly its own colour, gentle, and gender-neutral beside the blues.</p><p>Once you pick, I’ll turn it into design tokens and restyle the prototype.</p></div></section>
+<script>
+{
+const B={White:'#FFFFFF','Borrowed blue':'#E0EBF6','Hero blue':'#5992C6','Ink blue':'#22446B',Cream:'#FBF7EC'};
+const P=[
+ {n:'A · Lilac mist',l:'The softest. Barely there, so it reads more as a tint than a colour. Calm, but the attention dots get quiet.',c:{...B,Accent:'#DCD6F0'},acc:'Lilac mist'},
+ {n:'B · Soft lavender',l:'Clearly lavender without shouting. Visible against both white and the borrowed blue, and still gentle.',c:{...B,Accent:'#C4B8E8'},acc:'Soft lavender'},
+ {n:'C · Wisteria',l:'The most present. Gives the accent real pull, closer in weight to the hero blue.',c:{...B,Accent:'#A593D6'},acc:'Wisteria'}];
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+const cr=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);return (x+.05)/(y+.05)};
+const pair=(fg,bg,lab)=>{const r=cr(fg,bg);const good=r>=4.5,large=r>=3;return `<span><em style="background:${bg};color:${fg};border:1px solid #0002">A</em>${lab} <b class="${good?'ok':large?'':'no'}">${r.toFixed(1)}:1 ${good?'text':large?'large only':'no'}</b></span>`};
+document.getElementById('m').innerHTML=P.map(p=>{const c=p.c;return `<section class="opt"><div><h2>${p.n}</h2><p class="lede">${p.l}</p>
+<div class="sw">${Object.entries(c).map(([k,v])=>`<div class="s"><i style="background:${v}"></i><div><b>${k==='Accent'?'Accent · '+p.acc:k}</b><code>${v}</code></div></div>`).join('')}</div>
+<div class="cx">${pair(c['Ink blue'],c.White,'Ink on white')}${pair(c['Ink blue'],c['Borrowed blue'],'Ink on borrowed')}${pair(c.White,c['Ink blue'],'White on ink')}${pair(c['Hero blue'],c.White,'Hero on white')}${pair(c['Ink blue'],c.Cream,'Ink on cream')}${pair(c['Ink blue'],c.Accent,'Ink on accent')}</div></div>
+<div class="phone" style="background:${c.White};color:${c['Ink blue']}"><div class="ph">
+<h3>Good evening, Sam</h3><p class="sub" style="color:${c["Ink blue"]};opacity:.75">150 days to go · Friday 14 May 2027</p>
+<div class="note" style="background:${c['Borrowed blue']}"><b>May</b>I sent 3 florist enquiries and logged Glow &amp; Co’s quote. Two things need you before Friday.</div>
+<p class="lab" style="color:${c["Ink blue"]};opacity:.75">Needs you · 2</p>
+<div style="background:${c.Cream};border-radius:14px;padding:0 12px">${['Approve 4 coach enquiries','Glow &amp; Co are holding 14 May'].map(t=>`<div class="item" style="border-color:#eee6d6"><span class="dot" style="background:${c.Accent}"></span>${t}</div>`).join('')}</div>
+<div class="chips"><span class="chip" style="background:${c['Ink blue']};color:#fff;border-color:${c['Ink blue']}">Relaxed</span><span class="chip" style="border-color:${c['Hero blue']};color:${c['Ink blue']}">Big party</span><span class="chip" style="background:${c.Accent};border-color:${c.Accent};color:${c['Ink blue']}">Booked</span></div>
+<div class="btn" style="background:${c['Ink blue']};color:#fff">Reply with May</div></div>
+<div class="tabs" style="background:${c.White};border-color:${c['Borrowed blue']}">${['Today','Vendors','Drafts','Brief'].map((t,i)=>`<span style="color:${c["Ink blue"]};opacity:${i?.7:1};font-weight:${i?400:600}"><i style="background:${i?c['Borrowed blue']:c['Hero blue']}"></i>${t}</span>`).join('')}</div></div></section>`}).join('');
+}
+</script>
+</body>
+</html>

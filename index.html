@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weddings in May prototype</title>
+<meta name="claude:search" content="A clickable mobile app prototype for an AI wedding planner called May. You can go through onboarding, as one chat, then use Today, Vendors, Drafts and Budget tabs, chat or call May, compare quotes and approve drafted emails. It shows a phone screen beside a panel of screen shortcuts, in white and blues with a wisteria accent and an illustrated face for May.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--plum:#22446B;--plum2:#172F4C;--blush:#E0EBF6;--blush2:#FBF7EC;--gold:#A593D6;--wis:#7765B8;--hero:#5992C6;
+--bg:light-dark(#eef3f8,#0f1824);--paper:light-dark(#ffffff,#152233);--ink:light-dark(#1b2d44,#eaf1f8);
+--soft:light-dark(#5b6b7e,#a9b8c9);--line:light-dark(#e3e9f0,#2a3a4e);--tint:light-dark(#FBF7EC,#1d2c3f);
+--btn:light-dark(#22446B,#E0EBF6);--btnink:light-dark(#ffffff,#172F4C);--card:light-dark(#ffffff,#1a2838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:28px 16px 48px;align-items:start}
+@media(min-width:900px){.wrap{grid-template-columns:320px 400px minmax(0,1fr)}}
+.side{background:var(--plum);color:#eef3f8;border-radius:24px;padding:24px}
+.side h1{font-size:34px;line-height:1.05;margin:0 0 8px;color:#fff}
+.side p{margin:0 0 16px;color:#c9d8ea;font-size:14px}
+.side h3{font:600 13px Inter;color:#c9d8ea;margin:18px 0 6px}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump button{background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:7px 11px;font-size:13px;min-height:34px}
+.jump button[aria-current=true]{background:var(--wis);color:#fff}
+.side .reset{margin-top:18px;font-size:13px;color:#c9d8ea;text-decoration:underline}
+.notes{font-size:14px;color:var(--soft)}
+.notes h2{font-size:26px;color:var(--ink);margin:0 0 6px;line-height:1.1}
+.notes .why{background:var(--paper);border-radius:18px;padding:18px;border:1px solid var(--line);color:var(--ink);font-size:15px}
+.notes .why b{display:block;font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.notes ul{padding-left:18px;margin:12px 0 0}
+.phone{width:100%;max-width:400px;margin:0 auto;height:min(844px,calc(100vh - 40px));min-height:640px;background:var(--paper);border-radius:40px;border:10px solid var(--plum2);box-shadow:0 30px 60px -30px rgba(23,47,76,.35);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:899px){.phone{order:-1}}
+.status{display:flex;justify-content:space-between;padding:12px 24px 4px;font-weight:600;font-size:13px}
+.status i{width:52px;height:11px;border-radius:3px;background:var(--line)}
+.scr{flex:1;overflow-y:auto;padding:6px 20px 24px;scroll-behavior:smooth}
+.scr>*+*{margin-top:16px}
+.hdr{display:flex;justify-content:space-between;align-items:center;min-height:40px}
+.hdr h2{font-size:24px;margin:0}
+.link{color:var(--soft);font-weight:500;min-height:40px;padding:0 2px}
+.big{font-size:30px;line-height:1.08;margin:0}
+.q{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.15;font-weight:600;margin:0}
+.sub{color:var(--soft);font-size:14px;margin:0}
+.eyebrow{font-size:12px;font-weight:600;color:var(--soft);margin:22px 0 -6px}
+.note{background:var(--blush);color:#172F4C;border-radius:18px;padding:16px}
+.note .who{display:flex;gap:10px;align-items:center;font-weight:600;font-size:13px;margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card>*+*{margin-top:10px}
+.tint{background:var(--tint);border-radius:16px;padding:14px 16px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;width:100%;text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);margin-top:7px;flex:none}
+.row .dot.dim{background:var(--line)}
+.row .t{flex:1}.row b{display:block;font-weight:600}.row small{color:var(--soft);font-size:13px;display:block}
+.row .chev{color:var(--soft);font-size:20px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:500;color:var(--soft);background:var(--card);min-height:38px}
+.chip.sm{padding:5px 10px;font-size:12px;min-height:0}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--tint);color:var(--soft)}
+.tag{white-space:nowrap}.tag.hot{background:var(--wis);color:#fff}
+.btns{display:flex;gap:8px}.btns>*{flex:1}
+.btn{border-radius:14px;padding:13px 16px;font-weight:600;background:var(--btn);color:var(--btnink);min-height:46px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.sm{padding:8px 12px;font-size:13px;min-height:38px;border-radius:11px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card)}
+.opt+.opt{margin-top:10px}
+.opt .r{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.on{border-color:var(--plum);background:var(--blush);color:#172F4C}
+.opt.on .r{border:6px solid var(--plum)}
+.opt.on small{color:#4c5f78}
+.opt b{display:block}.opt small{color:var(--soft);font-size:13px}
+.prog{display:flex;gap:12px;align-items:center;min-height:40px}
+.prog .bars{flex:1;display:flex;gap:4px}.prog .bars i{flex:1;height:4px;border-radius:2px;background:var(--line)}.prog .bars i.on{background:var(--hero)}
+:root[data-theme=dark] .prog .bars i.on{background:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prog .bars i.on{background:var(--gold)}}
+.may{display:flex;gap:10px;align-items:center;font-weight:600;font-size:13px;color:var(--soft)}
+.face{flex:none;display:block}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.center>*+*{margin-top:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px}.kv span{color:var(--soft)}.kv b{font-weight:600;text-align:right}
+.stage{display:flex;gap:4px}.stage i{flex:1;height:4px;border-radius:2px;background:var(--line)}.stage i.on{background:var(--hero)}
+.vhead{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:var(--blush2);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;color:var(--plum);flex:none}
+.vhead .t{flex:1}.vhead small{color:var(--soft);font-size:12px;display:block}.price{font-weight:600;font-size:17px}
+.cut{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--plum)}.cut i{flex:1;height:1px;background:var(--plum)}
+:root[data-theme=dark] .cut{color:var(--gold)}:root[data-theme=dark] .cut i{background:var(--gold)}
+.faded{opacity:.5}
+.sel{outline:2px solid var(--plum);outline-offset:-1px}
+.toggle{display:flex;gap:14px;align-items:center;padding:14px 0;width:100%;text-align:left}
+.toggle+.toggle{border-top:1px solid var(--line)}
+.toggle .t{flex:1}.toggle b{display:block}.toggle small{color:var(--soft);font-size:13px}
+.sw{width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.on>.sw{background:var(--plum)}.on>.sw::after{transform:translateX(20px)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pic{border-radius:18px;overflow:hidden;text-align:left;border:2px solid transparent}
+.pic svg{display:block;width:100%;height:190px}
+.pic b{display:block;padding:8px 2px 0}
+.pic:active{border-color:var(--gold)}
+.dock{display:flex;gap:10px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:var(--paper)}
+.ask{flex:1;display:flex;gap:10px;align-items:center;background:var(--tint);border-radius:999px;padding:6px 16px 6px 6px;color:var(--soft);min-height:48px;text-align:left}
+.ask span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mic{width:48px;height:48px;border-radius:50%;background:var(--plum);display:grid;place-items:center;flex:none}
+.tabs{display:flex;border-top:1px solid var(--line);padding:8px 6px 12px;background:var(--paper)}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--soft);position:relative;min-height:44px}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current=true]{color:var(--ink);font-weight:600}
+.tabs button[aria-current=true] svg{color:var(--hero)}
+:root[data-theme=dark] .tabs button[aria-current=true] svg{color:var(--gold)}
+.badge{position:absolute;top:-3px;left:calc(50% + 6px);background:var(--wis);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 6px}
+.sheet{position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:5}
+.sheet.open{transform:none}
+.msgs{flex:1;overflow-y:auto;padding:8px 20px 16px;display:flex;flex-direction:column;gap:12px}
+.me{align-self:flex-end;background:var(--plum);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:80%}
+.her{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.her>div{background:var(--blush);color:#172F4C;border-radius:18px 18px 18px 4px;padding:10px 14px}
+.typing span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#6d82a0;margin:0 2px;animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.compose{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.compose input{flex:1;border:1px solid var(--line);background:var(--tint);color:var(--ink);border-radius:999px;padding:0 16px;font:16px Inter;min-height:48px}
+.call{background:linear-gradient(180deg,var(--plum) 0,var(--plum2) 100%);color:#fff}
+.call .scr{color:#fff}
+.ring{border-radius:50%;padding:10px;border:2px solid rgba(255,255,255,.25);animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(165,147,214,.5)}50%{box-shadow:0 0 0 16px rgba(165,147,214,0)}}
+.caps{background:rgba(255,255,255,.1);border-radius:18px;padding:14px 16px;text-align:left;width:100%;min-height:130px}
+.caps p{margin:0 0 8px}.caps .you{color:#c9d8ea}
+.ctl{display:flex;gap:28px;justify-content:center}.ctl button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#c9d8ea}
+.ctl i{width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-style:normal;font-size:20px}
+.ctl .end i{background:var(--wis)}
+.check{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 0}
+.check+.check{border-top:1px solid var(--line)}
+.box{width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;color:#fff;font-size:14px}
+.check.on .box{background:var(--plum);border-color:var(--plum)}
+.toast{position:absolute;left:16px;right:16px;bottom:150px;background:var(--plum2);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14px;transform:translateY(20px);opacity:0;transition:.25s;pointer-events:none;z-index:9}
+.toast.show{transform:none;opacity:1}
+.mail p{margin:0 0 14px;font-size:16px;line-height:1.55}
+.mail .kv{justify-content:flex-start}.mail .kv span{width:64px;flex:none}
+ul.plain{margin:0;padding-left:18px}ul.plain li+li{margin-top:4px}
+.fade{animation:fi .25s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- Round 1: chat-first onboarding ---- */
+:root{--wtext:light-dark(#7765B8,#c3b6ec)}
+.ohead{display:flex;align-items:center;gap:8px;padding:4px 18px 6px;font-size:13px}
+.ohead b{font-weight:600}.ohead span{color:var(--soft)}.ohead .link{margin-left:auto;font-size:13px;min-height:32px}
+.p4strip{display:flex;gap:6px;padding:0 18px 6px}
+.p4strip i{font-style:normal;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--soft)}
+.p4strip i.known{background:var(--plum);border-color:var(--plum);color:#fff}
+.p4strip i.help{border:1px dashed var(--wtext);color:var(--wtext)}
+.thread{flex:1;overflow-y:auto;padding:4px 18px 12px;display:flex;flex-direction:column;gap:4px}
+.ohero{text-align:center;padding:18px 0 14px}.ohero .face{margin:0 auto}
+.ohero h1{font-size:26px;margin:8px 0 0}
+.mrow{display:flex;gap:8px;align-items:flex-end;max-width:88%}
+.mrow.first{margin-top:10px}.mrow.wide{max-width:100%}
+.av{width:28px;flex:none}
+.mb{background:var(--blush);color:#172F4C;border-radius:18px 18px 18px 6px;padding:9px 14px;font-size:15px;line-height:1.45}
+.mcard{flex:1}
+.ub{align-self:flex-end;background:var(--plum);color:#fff;border-radius:18px 18px 6px 18px;padding:9px 14px;max-width:80%;margin-top:10px;font-size:15px}
+.composer{padding:8px 12px 14px;background:var(--paper)}
+.qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:0 2px 10px;max-height:230px;overflow:auto;align-items:center}
+.qr .chip{color:var(--ink);border-color:light-dark(#c9d8ea,#34485f);background:var(--paper);min-height:36px;padding:7px 13px}
+.qr .chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.qr .chip.go{background:var(--btn);color:var(--btnink);border-color:transparent}
+.qn{font-size:12px;color:var(--soft);margin-left:4px}
+.inrow{display:flex;gap:8px;align-items:center}
+.pillin{flex:1;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--paper);padding:4px 4px 4px 16px;min-height:48px;box-shadow:0 4px 14px -8px rgba(23,47,76,.3);color:var(--soft);text-align:left}
+.pillin input{flex:1;border:0;background:none;font:16px Inter,sans-serif;color:var(--ink);outline:none;min-height:38px}
+.pillin span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.send{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--soft);background:var(--tint)}
+.plus{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:22px;line-height:1;color:var(--ink);flex:none}
+.pics.sm{gap:10px;margin-bottom:4px}.pics.sm .pic svg{height:110px;border-radius:14px}.pics.sm .pic{border-radius:14px}.pics.sm .pic b{font-size:14px;padding-top:4px}
+.p4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pt{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.pt span{display:block;font-size:12px;font-weight:600;color:var(--soft)}
+.pt b{display:block;font-size:15px;margin:2px 0}
+.pt small{font-size:12px;color:var(--soft)}
+.pt.known{border-color:var(--plum);background:var(--blush);color:#172F4C}.pt.known span,.pt.known small{color:#40597a}
+.pt.help{border:1.5px dashed var(--wtext)}.pt.help small{color:var(--wtext)}
+.pt:not(.known):not(.help) b{color:var(--soft);font-weight:500}
+.pnote{font-size:12px;color:var(--soft);margin:8px 2px 0}
+.pb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.pb .kv{padding:5px 0;font-size:14px}.pb .kv+.kv{border-top:1px solid var(--line)}.pb .kv span{flex:none;width:96px}
+.disc{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-radius:16px;padding:12px 14px;font-size:14px}
+.disc b{display:block}.disc span{color:var(--soft)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--wis);color:#fff;font-weight:600;flex:none}
+/* ---- Budget ---- */
+.sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--blush)}
+.sbar.thin{height:6px;margin:6px 0 10px}
+.sbar i,.legend i,.cbar i{display:block;height:100%}
+.bk{background:var(--plum)}.qt{background:var(--hero)}.fr{background:var(--blush)}
+.in{background:var(--plum)}.pr{background:var(--hero)}.ex{background:repeating-linear-gradient(45deg,var(--gold) 0 4px,light-dark(#d9d1f0,#3a3458) 4px 8px)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px;color:var(--soft)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px}
+.legend i.fr{border:1px solid var(--line)}
+.trade{border:1.5px solid var(--wis)}
+.ba{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;font-size:13px}
+.ba span{color:var(--soft)}
+.bab{display:flex;flex-direction:column;gap:3px}
+.bab i{display:block;height:7px;border-radius:999px}
+.bab i.b4{background:light-dark(#c9d8ea,#34485f)}.bab i.af{background:var(--wis)}
+.balegend{display:flex;gap:14px;font-size:12px;color:var(--soft)}.balegend i{display:inline-block;width:10px;height:7px;border-radius:4px;margin-right:5px}
+.src{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.src .t{flex:1}.src small{display:block;color:var(--soft);font-size:12px}
+.cat{padding:10px 0}.cat+.cat{border-top:1px solid var(--line)}
+.cbar{position:relative;height:6px;background:var(--blush);border-radius:999px;margin:6px 0 4px;overflow:hidden}
+.cbar em{position:absolute;right:0;top:0;bottom:0;width:8px;background:var(--wis)}
+.cat small{font-size:12px;color:var(--soft)}.cat small.over{color:var(--wtext);font-weight:600}
+/* ---- May in the room ---- */
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.thumbs div{position:relative;border-radius:10px;overflow:hidden}
+.thumbs svg{display:block;width:100%;height:74px}
+.thumbs span{position:absolute;left:4px;bottom:4px;background:rgba(23,47,76,.8);color:#fff;font-size:10px;border-radius:6px;padding:1px 6px}
+.ring.rec{border-color:var(--line)}
+
+/* ---- Round 2 ---- */
+.p4bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:2px 14px 10px;border-bottom:1px solid var(--line)}
+.pq{border:1px solid var(--line);border-radius:14px;padding:8px 8px 7px;min-height:74px;display:flex;flex-direction:column;gap:1px;transition:background .3s,border-color .3s}
+.pq .pic4{width:20px;height:20px;color:var(--soft)}.pq .pic4 svg{width:20px;height:20px}
+.pq .pl{font-size:11px;font-weight:600;color:var(--soft)}
+.pq b{font-size:12px;line-height:1.25;color:var(--soft);font-weight:500}
+.pq.known{background:var(--blush);border-color:var(--plum)}.pq.known b{color:#172F4C;font-weight:600}.pq.known .pic4,.pq.known .pl{color:#22446B}
+.pq.explore{border:1.5px dashed var(--wtext)}.pq.explore b,.pq.explore .pic4{color:var(--wtext)}
+.pq.act{border-color:var(--hero);box-shadow:0 0 0 3px light-dark(#e0ebf6,#1d2c3f)}
+.pq.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.05)}100%{transform:none}}
+.moment{text-align:center;padding:26px 8px 14px;margin:14px 0 6px;border-top:1px solid var(--line)}
+.moment .face{margin:0 auto}
+.moment h2{font-size:22px;margin:10px 0 2px}.moment p{margin:0;color:var(--soft);font-size:14px}
+.game{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.gslots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gs{height:84px;border-radius:10px;border:1px dashed var(--line);position:relative;overflow:hidden;display:grid;place-items:center}
+.gs span{font-size:10px;color:var(--soft);text-align:center;padding:0 2px}
+.gs.on{border:0}.gs.on svg{position:absolute;inset:0;width:100%;height:100%}
+.gs.on span{position:absolute;left:3px;right:3px;bottom:3px;background:rgba(23,47,76,.85);color:#fff;border-radius:6px;padding:1px 2px;line-height:1.3}
+.p4mini{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.p4mini span{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600;border-radius:10px;padding:6px 8px;background:var(--tint);color:var(--soft)}
+.p4mini span.known{background:var(--blush);color:#172F4C}.p4mini span.explore{color:var(--wtext);border:1px dashed var(--wtext)}
+.p4mini svg{width:16px;height:16px;flex:none}
+.row .num{width:24px;height:24px;border-radius:50%;background:var(--blush);color:#22446B;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
+.sess{flex:1;display:flex;flex-direction:column;min-height:0;background:linear-gradient(180deg,var(--paper) 0,light-dark(#f3f0fb,#161f33) 100%)}
+.sess .ohead .live{width:8px;height:8px;border-radius:50%;background:var(--wis);animation:blink 1.4s infinite}
+.sess .ohead #stime{margin-left:auto;font-variant-numeric:tabular-nums}
+@keyframes blink{50%{opacity:.3}}
+.sbody{flex:1;overflow:auto;padding:14px 20px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.sbody h2{font-size:24px;margin:4px 0 14px}
+.orb{position:relative;width:200px;height:200px;display:grid;place-items:center;flex:none}
+.orb i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,light-dark(rgba(165,147,214,.35),rgba(165,147,214,.25)) 0,transparent 70%);animation:breathe 3.2s ease-in-out infinite}
+.orb i:nth-child(2){inset:14px;animation-delay:.5s;background:radial-gradient(circle,rgba(89,146,198,.28) 0,transparent 70%)}
+.orb i:nth-child(3){inset:28px;animation-delay:1s}
+.orb.talk i{animation-duration:1.4s}
+.orb>div{position:relative}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.affs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 10px;min-height:30px}
+.affs span{background:var(--blush);color:#172F4C;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.scap{min-height:72px;font-size:16px;line-height:1.45;max-width:320px}
+.scap p{margin:0}.scap b{font-size:12px;margin-right:4px}
+.scap .sm{color:var(--wtext)}.scap .s1{color:light-dark(#3a6f9e,#9cc2e6)}.scap .s2{color:light-dark(#22446B,#E0EBF6)}
+.ctl.light{padding:12px 0 18px}.ctl.light button{color:var(--soft)}.ctl.light i{background:var(--tint);color:var(--ink)}.ctl.light .end i{background:var(--wis);color:#fff}
+
+/* ---- Round 3: tasks and plan ---- */
+.tt{display:inline-block;white-space:nowrap;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:600;margin-top:4px}
+.tt.action{background:var(--wis);color:#fff}.tt.task{background:var(--blush);color:#22446B}
+.tt.decide{border:1px solid var(--hero);color:light-dark(#3a6f9e,#9cc2e6)}.tt.info{background:var(--tint);color:var(--soft)}
+.tt.idea{border:1px dashed var(--line);color:var(--soft)}
+.tcard .kv{align-items:flex-start}.tcard .kv .tt{margin-top:2px}
+.tcard.locked{opacity:.7}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.steps span{font-size:11px;font-weight:600;border-radius:8px;padding:3px 8px;background:var(--tint);color:var(--soft)}
+.steps span.done{background:var(--blush);color:#22446B}.steps span.cur{background:var(--plum);color:#fff}
+.legend2{display:flex;flex-wrap:wrap;gap:6px}
+.tl{position:relative;padding-left:18px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ph{position:relative;padding-bottom:16px}
+.ph::before{content:"";position:absolute;left:-18px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.ph.now::before{background:var(--wis);border-color:var(--wis)}
+.phh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:6px}
+.phh b{font-size:14px}.phh span{font-size:12px;color:var(--soft)}
+.pi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pi+.pi{margin-top:6px}.pi small{display:block;color:var(--soft);font-size:12px;margin-top:2px}
+.pi.idea{background:transparent;border-style:dashed}.pi.idea b{font-weight:500;color:var(--soft)}
+.tcard .pi{border:0;padding:0;background:none}
+.tabs button{font-size:10.5px}
+
+/* ---- Round 4 ---- */
+input[type=range]{width:100%;accent-color:var(--plum);margin:6px 0 2px}
+.ov{background:var(--wis)}
+.tog{display:inline-block;font-size:11px;font-weight:600;background:var(--tint);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px}
+div.pi[data-go]{cursor:pointer;border-color:var(--hero)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <h1>Weddings in May</h1>
+    <p>Early interactive prototype, round 1 of Sam’s feedback. Onboarding is now one conversation with May. Tap through it like the real app, or jump to any part.</p>
+    <h3>Onboarding</h3><div class="jump" id="jOnb"></div>
+    <h3>Five months in</h3><div class="jump" id="jApp"></div>
+    <button class="reset" id="reset">Start again from the beginning</button>
+  </aside>
+  <div class="phone" id="phone">
+    <div class="status"><span>9:41</span><i></i></div>
+    <div id="view" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="toast" id="toast"></div>
+  </div>
+  <section class="notes" id="notes"></section>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- May's face: one drawing, six expressions ---------- */
+function face(ex='happy',size=44){
+  const e={
+    happy:{brow:'M37 39 q5 -3 10 0 M53 39 q5 -3 10 0',eyes:'<circle cx="42" cy="45" r="2.2"/><circle cx="58" cy="45" r="2.2"/>',mouth:'<path d="M43 56 q7 6 14 0" stroke-width="2.2" fill="none"/>',tilt:0},
+    listening:{brow:'M37 37 q5 -4 10 -1 M53 36 q5 -3 10 1',eyes:'<circle cx="42" cy="45" r="2.7"/><circle cx="58" cy="45" r="2.7"/>',mouth:'<path d="M46 56 q4 2.5 8 0" stroke-width="2.2" fill="none"/>',tilt:-6},
+    thinking:{brow:'M37 39 q5 -2 10 0 M53 35 q5 -3 10 -1',eyes:'<circle cx="44" cy="43.5" r="2.2"/><circle cx="60" cy="43.5" r="2.2"/>',mouth:'<path d="M45 57 l9 -1.5" stroke-width="2.2" fill="none"/>',tilt:5},
+    celebrating:{brow:'M37 36 q5 -4 10 0 M53 36 q5 -4 10 0',eyes:'<path d="M39 46 q3 -4 6 0 M55 46 q3 -4 6 0" stroke-width="2.2" fill="none"/>',mouth:'<path d="M42 53 q8 10 16 0 z" fill="#8a2f4a" stroke-width="1.5"/>',tilt:0,extra:'<g fill="#A593D6"><path d="M18 22 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M80 18 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z"/></g>'},
+    concerned:{brow:'M37 40 q5 -4 10 -3 M53 37 q5 -1 10 3',eyes:'<circle cx="42" cy="46" r="2.2"/><circle cx="58" cy="46" r="2.2"/>',mouth:'<path d="M44 58 q6 -4 12 0" stroke-width="2.2" fill="none"/>',tilt:0},
+    sorry:{brow:'M37 40 q5 -5 10 -3 M53 37 q5 -2 10 3',eyes:'<path d="M39 46 q3 3 6 0 M55 46 q3 3 6 0" stroke-width="2.2" fill="none"/>',mouth:'<path d="M45 58 q5 -3 10 0" stroke-width="2.2" fill="none"/>',tilt:-4,blush:1}
+  }[ex];
+  return `<svg class="face" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="May, ${ex}">
+  <circle cx="50" cy="50" r="49" fill="#E0EBF6"/>
+  <clipPath id="c${size}${ex}"><circle cx="50" cy="50" r="49"/></clipPath>
+  <g clip-path="url(#c${size}${ex})">
+   <path d="M14 100 q4 -24 36 -26 q32 2 36 26z" fill="#22446B"/>
+   <path d="M40 74 l10 14 10 -14" fill="#E0EBF6"/>
+   <rect x="44" y="62" width="12" height="14" rx="5" fill="#d9a184"/>
+   <g transform="rotate(${e.tilt} 50 50)">
+    <circle cx="71" cy="60" r="9" fill="#3a2a2f"/>
+    <path d="M28 52 q-2 -34 22 -35 q25 0 22 35 q-3 6 -5 0 l-2 -14 h-30 l-2 14 q-3 6 -5 0z" fill="#3a2a2f"/>
+    <ellipse cx="50" cy="49" rx="17.5" ry="20" fill="#e8b597"/>
+    <path d="M32 42 q4 -20 22 -21 q12 2 14 12 q-14 -2 -24 6 q-6 4 -12 3z" fill="#3a2a2f"/>
+    ${e.blush?'<circle cx="38" cy="53" r="3.5" fill="#e48b9b" opacity=".6"/><circle cx="62" cy="53" r="3.5" fill="#e48b9b" opacity=".6"/>':'<circle cx="38" cy="53" r="3" fill="#e48b9b" opacity=".35"/><circle cx="62" cy="53" r="3" fill="#e48b9b" opacity=".35"/>'}
+    <g stroke="#172F4C" fill="#172F4C" stroke-linecap="round"><path d="${e.brow}" stroke-width="1.8" fill="none"/>${e.eyes}${e.mouth}</g>
+    <circle cx="32.5" cy="55" r="2" fill="#A593D6"/><circle cx="67.5" cy="55" r="2" fill="#A593D6"/>
+   </g>${e.extra||''}
+  </g></svg>`;
+}
+
+/* ---------- Data (sample content: Sam's wedding as a case study, made-up vendors) ---------- */
+const FEELS=['Relaxed','Elegant','Intimate','Big party','Traditional','Outdoorsy','Romantic','A bit quirky','Not sure yet'];
+const PAIRS=[['Garden party','City warehouse'],['Long tables','Round tables'],['Live band','DJ'],['Candlelight','Fairy lights'],['Sunday roast','Street food']];
+const STEER=[['body','Body, weight or fitness talk','I’ll keep beauty prep about you feeling good, nothing more'],['spend','Ways to spend more','No upgrades, and nothing over your budget'],['family','Family dynamics','I’ll only bring it up if you do']];
+const ROLES=[['Draft everything, you send','A good place to start'],['Send chasers on my own','You approve everything else'],['Send enquiries and chasers','Booking and paying always need you']];
+const ADDONS=['Website and RSVPs','Outfits and fittings','Beauty prep','Hen and stag dos','Honeymoon'];
+const PILL=[['when','When'],['where','Where'],['people','How many'],['money','How much']];
+const PICON={when:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ where:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+ people:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.6 2 5.3 5"/></svg>',
+ money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 6.5A4.5 4.5 0 008 9v9M6 13h7M6 18h11"/></svg>'};
+const pv=(k,d='')=>(S.p&&S.p[k]&&S.p[k].v)||d;
+const pk=(k,d='')=>S.p&&S.p[k]&&S.p[k].s==='known'?S.p[k].v:d;
+const NOT='Not sure yet';
+const unsure=v=>v===NOT||(Array.isArray(v)&&!v.length);
+
+/* ---------- Onboarding: one conversation ----------
+   ask() returns May's messages (strings, {moment}, {html}), opts() the quick replies, on(v) stores the answer and returns May's reply.
+   Rule: one question per topic. Anything the couple isn't sure about becomes an early Today task, not a follow-up now. */
+const pillarOn=(k,map={})=>v=>{S.p[k]=unsure(v)?{v:'To explore',s:'explore'}:{v:map[v]||v,s:'known'};S.o.lastP=k;return []};
+const ST=[
+{id:'hello',chap:'Hello',def:'Let’s type instead',
+ ask:()=>['I’m your AI wedding planner. I’ll help you work out what you want, find the right people and keep track of everything, right up to the thank-you cards.','The best way to start is a first planning session: a 10-minute call with you and anyone planning with you. Or we can type it here.'],
+ opts:()=>['Start our first session','Book it for later','Let’s type instead'],
+ on:v=>v==='Book it for later'?['Of course. In the real app you’d pick a time and I’d call you both. For now, let’s type.']:['Lovely. Let’s go.']},
+{id:'names',def:'Sam and Josh',
+ ask:()=>['First, who’s planning? Tell me names, so I can talk like a person rather than a form.'],
+ opts:()=>['Sam and Josh','Just me, Sam','Sam, Josh and Sam’s mum'],
+ on:v=>{S.names=v;return [`Lovely to meet you${/Josh/.test(v)?', Sam and Josh':', Sam'}. And congratulations!`]},free:t=>{S.names=t}},
+{id:'path',def:'We know what we want',
+ ask:()=>['Where are you with planning?'],
+ opts:()=>['We’ve just got engaged','We know what we want','We’re halfway there'],
+ on:v=>{S.path=v;return []}},
+{id:'four',chap:'Four pillars',def:'Spring 2028',
+ ask:()=>[{moment:{ex:'happy',t:'Four things shape everything',s:'When, where, how many and how much. Rough answers are fine.'}},'One quick question on each. I’ll have follow-ups, but we’ll get to those over your first few days.','When are you thinking?'],
+ opts:()=>['Spring 2028','Summer 2028','Later in 2028','We have a date',NOT],
+ on:pillarOn('when',{'We have a date':'Sat 13 May 2028'}),free:t=>{S.p.when={v:t,s:'known'};S.o.lastP='when'}},
+{id:'where',def:'Near home',
+ ask:()=>['Where?'],
+ opts:()=>['Near home','Somewhere meaningful','Abroad','We have a venue',NOT],
+ on:pillarOn('where',{'We have a venue':'Brunswick House','Near home':'Near home, London'}),free:t=>{S.p.where={v:t,s:'known'};S.o.lastP='where'}},
+{id:'people',def:'120+',
+ ask:()=>['Roughly how many people?'],
+ opts:()=>['Just us','Under 50','50 to 120','120+',NOT],
+ on:pillarOn('people',{'120+':'120+ guests','50 to 120':'50 to 120 guests','Under 50':'Under 50 guests'}),free:t=>{S.p.people={v:t,s:'known'};S.o.lastP='people'}},
+{id:'money',def:'£30k to £50k',
+ ask:()=>['And roughly how much could you spend?'],
+ opts:()=>['Under £15k','£15k to £30k','£30k to £50k','£50k+',NOT],
+ on:v=>{pillarOn('money')(v);const open=PILL.filter(([k])=>S.p[k]?.s!=='known').map(([,l])=>l.toLowerCase());
+  return [open.length?`That’s your foundation. We’ll explore ${open.join(' and ')} together in your first few days. Often one answer settles another.`:'That’s your foundation, all four. Everything else builds on this.']},
+ free:t=>{S.p.money={v:t,s:'known'};S.o.lastP='money'}},
+{id:'feel',chap:'The feel',multi:1,none:'Skip for now',def:['Relaxed','Big party'],
+ ask:()=>[{moment:{ex:'celebrating',t:'How it should feel',s:'The fun part.'}},'Pick as many as you like.'],
+ opts:()=>FEELS,
+ on:v=>{S.feel=v.filter(x=>x!==NOT);return [S.feel.length?'Love that.':'No problem. We’ll find it together.']}},
+{id:'pairs',def:'pairs',
+ ask:()=>['Quick game: this or that. Go with your gut.',{game:1}],
+ ui:()=>{const p=PAIRS[S.pair]||PAIRS[0];return `<div class="pics sm">${p.map((l,i)=>`<button class="pic" data-pick="${esc(l)}">${pairPic(l,S.pair*2+i)}<b>${esc(l)}</b></button>`).join('')}</div><div class="qr" style="padding-top:8px"><span class="qn">${S.pair+1} of ${PAIRS.length}</span><button class="chip" data-pick="both">Both</button><button class="chip" data-pick="neither">Neither</button></div>`},
+ on:()=>['Got it. That’s a lovely start on your style.']},
+{id:'steer',multi:1,none:'None of these',def:[STEER[0][1],STEER[1][1]],
+ ask:()=>['Is there anything you’d like me to steer clear of? Some people find these stressful.'],
+ opts:()=>STEER.map(s=>s[1]),
+ on:v=>{STEER.forEach(([k,t])=>S.steer[k]=v.includes(t));return [v.length?'Done. I won’t bring those up.':'Okay. Tell me any time if that changes.']}},
+{id:'time',chap:'Working together',def:'A few hours',
+ ask:()=>[{moment:{ex:'listening',t:'How we’ll work together',s:'So I fit around your life, not the other way round.'}},'Realistically, how much time can you give it each week?'],
+ opts:()=>['An hour or two','A few hours','Most evenings','It changes week to week'],
+ on:v=>{S.time.hours=v;return [v==='An hour or two'?'Then I’ll do the legwork and bring you decisions, not to-dos.':'Good to know. I’ll pace things so it never piles up.']}},
+{id:'timeWhen',multi:1,none:'It varies',def:['Weekday evenings','Weekends'],
+ ask:()=>['And when do you usually get to it?'],
+ opts:()=>['Weekday evenings','Lunch breaks','On the commute','Weekends'],
+ on:v=>{S.time.when=v;return [v.length?'I’ll save decisions for then.':'Then I’ll keep things short, so they fit wherever.']}},
+{id:'load',def:'Shared with my partner',
+ ask:()=>['Is it mostly one of you doing the planning, or shared?'],
+ opts:()=>['Mostly me','Shared with my partner','Family or a friend is helping too','A mix'],
+ on:v=>{S.load=v;return [v==='Mostly me'?'Then I’ll make sure nothing waits on you alone.':'Lovely. I’ll split things by who’s best at what.']}},
+{id:'pro',def:'Not sure yet',
+ ask:()=>['Will you have a planner, or a coordinator on the day?'],
+ opts:()=>['A day-of coordinator','A planner','No, just us',NOT],
+ on:v=>{S.pro=v;return [{'A day-of coordinator':'Great. I’ll keep everything in one place so the handover is easy.','A planner':'I work well alongside planners, and I’ll keep them in the loop.','No, just us':'Got it.'}[v]||'No problem. We’ll come back to it.']}},
+{id:'role',chap:'May’s role',def:ROLES[1][0],
+ ask:()=>['How much should I do on my own?',{html:`<div class="disc">${face('happy',30)}<div><b>I’m an AI assistant, and I always say so.</b><span>Anything I send on my own is signed “May, Sam’s AI planning assistant”, so vendors always know who they’re talking to.</span></div></div>`,wide:1},'I can draft everything for you to send, or send some things myself. Booking and paying always need you.'],
+ opts:()=>ROLES.map(r=>r[0]),
+ on:v=>{S.role=Math.max(0,ROLES.findIndex(r=>r[0]===v));S.autonomy=S.role;return ['Perfect. You can change this any time.']}},
+{id:'share',multi:1,none:'Just us for now',def:['Family, view only'],
+ ask:()=>['Anyone else who should see the plan?'],
+ opts:()=>['Family, view only','Our wedding party','A planner or coordinator'],
+ on:v=>{S.share=v;return [v.length?'I’ll send the invites once you’re set up.':'Easy to change later.']}},
+{id:'moneySrc',chap:'Money',multi:1,none:'Rather not say',def:['Our savings','Family is helping','Gift money from guests'],
+ ask:()=>['Last thing on money. Where is it coming from? No judgement, it helps me plan what to pay for when.'],
+ opts:()=>['Our savings','Family is helping','Gift money from guests','Credit card or loan'],
+ on:v=>{S.src=v;const r=[];if(v.includes('Family is helping'))r.push('I’ll keep track of what family have offered, and when it lands.');if(v.includes('Credit card or loan'))r.push('Noted. I’ll flag anything that would go on a card, so it’s always your choice.');return r}},
+{id:'gifts',skip:()=>!(S.src||[]).includes('Gift money from guests'),def:'A little',
+ ask:()=>['How much are you counting on gift money to pay for the day itself?'],
+ opts:()=>['None, it’s a bonus','A little','A fair bit','Most of it'],
+ on:v=>{S.gifts=v;return [/fair|Most/.test(v)?'Okay. Gifts usually arrive after the wedding, so I’ll treat that money as expected, not in hand.':'Sensible. I’ll treat gifts as a bonus.']}},
+{id:'inbox',chap:'Inbox',def:'Not yet',
+ ask:()=>['Have you set up a separate email for the wedding yet?'],
+ opts:()=>['Yes, we have one','Not yet','We’ll use our own'],
+ on:v=>{S.inbox=v;return [v==='Not yet'?'I can make one for you. It’ll be the first thing on your Today.':'Great. Connecting it will be the first thing on your Today.']}},
+{id:'wrap',chap:'Your brief',multi:1,none:'Looks right',done:'Looks right',def:[],end:1,
+ ask:()=>[{moment:{ex:'thinking',t:'Writing your brief…',s:'Pulling together everything you told me.'}},{card:'playback'},'Here’s what I’ve got. Want help with any of these too?'],
+ opts:()=>ADDONS,
+ on:v=>{S.addons=v;return [{moment:{ex:'celebrating',t:'Your plan is ready',s:'Let’s start exploring.'}}]}}
+];
+const stepIx=id=>ST.findIndex(s=>s.id===id);
+const TT={action:'Action needed',task:'Task',decide:'Decide or talk about',info:'For info',idea:'Later'};
+const tt=k=>`<span class="tt ${k}">${TT[k]}</span>`;
+const PORDER=['when','people','money','where'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function wedDate(){const w=pk('when','');const m={'Sat 13 May 2028':[2028,4,1],'Spring 2028':[2028,3,0],'Summer 2028':[2028,6,0],'Later in 2028':[2028,8,0]}[w];return m?{y:m[0],m:m[1],exact:m[2],lab:w==='Sat 13 May 2028'?'Saturday 13 May 2028':w.toLowerCase()}:{y:2028,m:5,exact:0,lab:'sometime in 2028'}}
+function planModel(){
+ const d=wedDate();const at=mb=>{let mm=d.m-mb,yy=d.y;while(mm<0){mm+=12;yy--}return (d.exact?'':'around ')+MON[mm]+' '+yy};
+ const known=PORDER.filter(k=>S.p[k]?.s==='known').length;const on=a=>S.addons.includes(a);
+ const venueSteps=['Research','Narrow down','Outreach','Visit','Confirm','Deposit'];
+ return [
+  {lab:'This week',items:[['action','Set up your wedding inbox','So May can read vendor emails'],['decide','Settle your four pillars',known===4?'All four settled':`${known} of 4 settled. Where comes last`,PORDER.map(k=>PILL.find(p=>p[0]===k)[1]),known]]},
+  {lab:'Next few weeks',items:[['task','Find your venue',known===4?'Step 1: research. May has ideas ready':'Starts once your pillars are settled',venueSteps,known===4?0:-1],['task','Draft your guest list together',S.p.people?.s==='known'?'A shared list you can both add to':'One night in, with a takeaway. May sets up a shared list and keeps count',null,-1,'together'],['task','Budgeting session with May','Set what you want to spend, from May’s local estimates',null,-1,'budget'],['task','Tell May who’s who','Parents, wedding party, anyone helping'],...(!S.pro||S.pro===NOT?[['decide','Planner or day-of coordinator?','May explains the options']]:[])]},
+  {lab:'12 months before',when:at(12),items:[['task','Photographer and caterer','Book the ones that get busy first'],['info','Save the dates','May suggests sending around now']]},
+  {lab:'9 months before',when:at(9),items:[['task','Band or DJ, and flowers',''],['task','Outfits',on('Outfits and fittings')?'Switched on: May plans fittings':'Start looking'],[on('Hen and stag dos')?'task':'idea','Hen and stag dos','Start thinking about dates and who organises']]},
+  {lab:'6 months before',when:at(6),items:[['task','Invitations, hair and makeup',''],[on('Beauty prep')?'task':'idea','Beauty plan','Add one if you’d like'],[on('Honeymoon')?'task':'idea','Honeymoon','Book flights'],...(S.pro&&/coordinator|planner/i.test(S.pro)?[['info','Book your '+(/planner/i.test(S.pro)?'planner':'day-of coordinator'),'']]:[])]},
+  {lab:'3 months before',when:at(3),items:[['decide','Menu tasting and final details',''],['action','Chase RSVPs','May sends the reminders']]},
+  {lab:'The last month',when:at(1),items:[['task','Run sheet for the day',''],['action','Final payments','May lines them up for you to approve']]},
+  {lab:'The day',when:d.lab,items:[['info','Enjoy it','Your coordinator or May’s run sheet keeps it on track']]},
+  {lab:'After',items:[['task','Thank-you cards','May keeps track of who gave what'],['idea','Reviews for your vendors','Help them get their next couple']]}];
+}
+function planRow([k,t,sub,steps,curStep,x]){return `<div class="pi ${k}" ${x==='budget'?'data-go="budgetSetup" role="button" tabindex="0"':''}><div class="kv"><b style="text-align:left">${esc(t)}${x==='together'?' <span class="tog">Together</span>':''}</b>${tt(k)}</div>${sub?`<small>${esc(sub)}</small>`:''}${x==='budget'?'<small style="color:var(--ink);font-weight:600">Start the session ›</small>':''}${steps?`<div class="steps">${steps.map((x,i)=>`<span class="${curStep<0?'':i<curStep?'done':i===curStep?'cur':''}">${i<curStep?'✓ ':''}${esc(x)}</span>`).join('')}</div>`:''}</div>`}
+const PSTEP={four:'when',where:'where',people:'people',money:'money'};
+
+function pillarsPanel(){
+ const act=S.o.busy?'':PSTEP[ST[S.o.i]?.id];
+ return `<div class="p4bar" aria-label="Your four pillars">${PILL.map(([k,l])=>{const p=S.p[k],s=p?p.s:'';return `<div class="pq ${s} ${act===k?'act':''} ${S.o.lastP===k?'pop':''}"><span class="pic4">${PICON[k]}</span><span class="pl">${l}</span><b>${esc(p?p.v:'…')}</b></div>`}).join('')}</div>`;
+}
+function playbackCard(){
+ const steer=STEER.filter(s=>S.steer[s[0]]).map(s=>({body:'Body and weight talk',spend:'Upselling',family:'Family dynamics'})[s[0]]);
+ const rows=[['Planning',`${S.names||'You'}`],['The feel',[S.feel.join(', ')||'To find together',S.picks.length?'leaning '+S.picks.slice(0,3).join(', ').toLowerCase():''].filter(Boolean).join(', ')],['Steer clear of',steer.join(', ')||'Nothing for now'],
+  ['Your time',`${S.time.hours||'Flexible'}${S.time.when?.length?', mostly '+S.time.when.join(' and ').toLowerCase():''}`],['Money',S.src?.length?S.src.join(', ')+(S.gifts&&/fair|Most/.test(S.gifts)?'. Gifts as expected, not in hand':''):'To talk about'],['My role',ROLES[S.role][0]]];
+ return `<div class="pb"><div class="p4mini">${PILL.map(([k,l])=>`<span class="${S.p[k]?.s||''}">${PICON[k]}${esc(pv(k,'To explore'))}</span>`).join('')}</div>${rows.map(([h,t])=>`<div class="kv"><span>${h}</span><b>${esc(t)}</b></div>`).join('')}</div>`;
+}
+function gameCard(){
+ return `<div class="game"><p class="eyebrow" style="margin:0 0 8px">Your style</p><div class="gslots">${PAIRS.map((p,i)=>{const pk=S.pickLog?.[i];return pk?`<div class="gs on fade">${pairPic(pk,i*2+(pk===p[1]?1:0))}<span>${esc(pk)}</span></div>`:`<div class="gs"><span>${i===S.pair&&ST[S.o.i]?.id==='pairs'?'Choosing…':''}</span></div>`}).join('')}</div></div>`;
+}
+const resolveMsg=m=>typeof m==='string'?{t:m}:m.card?{html:playbackCard(),wide:1}:m;
+
+function onbStart(){S.o={i:0,log:[],sel:[],q:[],busy:false};S.p={};S.pair=0;S.picks=[];S.pickLog=[];S.feel=[];S.time={};S.src=[];S.gifts='';S.load='';S.pro='';S.addons=[];S.share=[];S.names='';S.inbox='';queue(ST[0].ask())}
+function queue(msgs,instant){
+ const list=msgs.map(resolveMsg);
+ if(instant){S.o.log.push(...list);return}
+ S.o.q.push(...list);if(S.o.busy)return;S.o.busy=true;if(cur==='onb')go('onb');pump();
+}
+function pump(){
+ const nx=S.o.q[0];const wait=!S.o.log.length?350:nx&&nx.moment?900:650;
+ setTimeout(()=>{const m=S.o.q.shift();if(m)S.o.log.push(m);if(!S.o.q.length)S.o.busy=false;if(cur==='onb')go('onb');if(S.o.busy)pump();save()},wait);
+}
+function nextStep(reply,instant){
+ let i=S.o.i+1;while(i<ST.length&&ST[i].skip&&ST[i].skip())i++;S.o.i=i;S.o.sel=[];
+ queue([...(reply||[]),...(ST[i]?ST[i].ask():[])],instant);
+}
+function answer(v,label,instant){
+ const st=ST[S.o.i];if(!st)return;
+ if(st.id==='hello'&&v==='Start our first session'&&!instant){S.o.log.push({me:1,t:v});go('callOnb');return}
+ S.o.log.push({me:1,t:label||(Array.isArray(v)?(v.join(', ')||st.none||'None'):v)});
+ const r=st.on(v)||[];
+ if(st.end){queue(r,instant);if(!instant)setTimeout(()=>{if(cur==='onb')go('first')},2600);else S.o.i=ST.length;return}
+ nextStep(r,instant);
+}
+function freeText(t){
+ const st=ST[S.o.i];if(!st||!t.trim())return;
+ S.o.log.push({me:1,t});
+ if(st.free)st.free(t);else if(st.multi)st.on([t]);else if(st.id!=='pairs'&&st.id!=='hello')st.on(t);
+ if(st.end){queue(['Got it. Your plan is ready.']);setTimeout(()=>go('first'),1700);return}
+ nextStep(st.free?[]:['Got it, I’ve noted that in your words.']);
+}
+function ffTo(id){
+ onbStart();S.o.q=[];S.o.busy=false;S.o.log=ST[0].ask().map(resolveMsg);
+ const target=stepIx(id);let guard=0;
+ while(S.o.i<target&&S.o.i<ST.length&&guard++<40){const st=ST[S.o.i];
+  if(st.id==='pairs'){S.pickLog=['Garden party','Long tables','Live band','Candlelight','Street food'];S.picks=S.pickLog.slice();S.pair=0;nextStep(st.on(),true)}
+  else answer(st.def,null,true)}
+ S.o.lastP='';go('onb');
+}
+function onbView(){
+ const st=ST[S.o.i];let lastMe=true;
+ const log=S.o.log.map((m,ix)=>{const fresh=ix>=(S.o.seen||0)?' fade':'';
+  if(m.me){lastMe=true;return `<div class="ub${fresh}">${esc(m.t)}</div>`}
+  if(m.moment){lastMe=true;return `<div class="moment${fresh}">${face(m.moment.ex,64)}<h2>${esc(m.moment.t)}</h2>${m.moment.s?`<p>${esc(m.moment.s)}</p>`:''}</div>`}
+  if(m.game){lastMe=true;return `<div class="mrow wide${fresh}"><span class="av"></span><div class="mcard">${gameCard()}</div></div>`}
+  const first=lastMe;lastMe=false;
+  return `<div class="mrow${first?' first':''}${m.wide?' wide':''}${fresh}"><span class="av">${first?face(m.ex||'happy',28):''}</span><div class="${m.html&&m.wide?'mcard':'mb'}">${m.html||esc(m.t)}</div></div>`}).join('');
+ S.o.seen=S.o.log.length;
+ const showP=S.o.i>=stepIx('four')||Object.keys(S.p).length;
+ let qr='';
+ if(!S.o.busy&&st){
+  if(st.ui)qr=st.ui();
+  else if(st.multi)qr=`<div class="qr">${st.opts().map(o=>`<button class="chip ${S.o.sel.includes(o)?'on':''}" data-m="${esc(o)}" aria-pressed="${S.o.sel.includes(o)}">${S.o.sel.includes(o)?'✓ ':''}${esc(o)}</button>`).join('')}<button class="chip go" data-mdone>${esc(S.o.sel.length?(st.done||'Done'):(st.none||'Skip'))}</button></div>`;
+  else qr=`<div class="qr">${st.opts().map(o=>`<button class="chip ${o==='Start our first session'?'go':''}" data-a="${esc(o)}">${o==='Start our first session'?'🎙 ':''}${esc(o)}</button>`).join('')}</div>`;
+ }
+ const out=`<div class="ohead">${face('happy',26)}<b>May</b><span>· your AI wedding planner</span><button class="link" data-ff="wrap" title="Skip to the end">Skip</button></div>
+ ${showP?pillarsPanel():''}
+ <div class="thread" id="thread"><div class="ohero">${face(S.o.busy?'thinking':'happy',88)}<h1>Hi, I’m May</h1></div>${log}${S.o.busy&&!(S.o.q[0]&&S.o.q[0].moment)?`<div class="mrow"><span class="av">${lastMe?face('thinking',28):''}</span><div class="mb typing"><span></span><span></span><span></span></div></div>`:''}</div>
+ <div class="composer">${qr}<div class="inrow"><form class="pillin" id="of"><input id="oi" placeholder="${st?'Type, or tap an answer':'Ask May anything…'}" aria-label="Type your answer" autocomplete="off"><button class="send" type="submit" aria-label="Send">${sendSvg}</button></form><button class="mic" data-go="callOnb" aria-label="Talk to May instead">${micSvg}</button></div></div>`;
+ S.o.lastP='';return out;
+}
+
+/* ---------- First planning session (voice) ---------- */
+const SESSION=[
+ ['may','Hi both, I’m May, your AI wedding planner. Think of this as our first planning session.',{topic:'Getting to know you'}],
+ ['may','Could you each say hello, so I learn your voices?'],
+ ['Sam','Hi May, I’m Sam.',{aff:'Sam’s voice',names:'Sam'}],
+ ['Josh','And I’m Josh!',{aff:'Josh’s voice',names:'Sam and Josh'}],
+ ['may','Lovely to meet you both. Four things shape everything: when, where, how many and how much. Rough answers are fine.',{topic:'The four pillars'}],
+ ['Sam','We’re thinking spring 2028. May, ideally.',{p:['when','Spring 2028'],aff:'Spring 2028'}],
+ ['Josh','Near home in London. Probably 120-ish people.',{p:['where','Near home, London'],p2:['people','About 120 guests'],aff:'London, about 120'}],
+ ['may','And roughly how much could you spend?'],
+ ['Sam','Around thirty-five thousand, with some help from family.',{p:['money','About £35k'],aff:'About £35k, family helping'}],
+ ['may','Perfect. I’ll have follow-ups on each, but we’ll get to those in your first few days.',{topic:'How it should feel'}],
+ ['Josh','Relaxed. Really good food, and lots of dancing.',{aff:'Relaxed, great food, dancing',feel:['Relaxed','Big party']}],
+ ['may','Love that. I’ve got plenty to start with. A couple of quick things on screen and you’re set.',{topic:'That’s a great start'}]];
+let sessTimer=null;
+function sessionScreen(){
+ S.vc={k:0,aff:[],topic:'Getting to know you',caps:[]};
+ setTimeout(()=>sessTick(),500);
+ return `<div class="sess fade"><div class="ohead"><span class="live"></span><b>First planning session</b><span id="stime">0:00</span></div>
+ <div id="spanel">${pillarsPanel()}</div>
+ <div class="sbody"><p class="eyebrow" style="margin:0">Now talking about</p><h2 id="stopic" class="fade">Getting to know you</h2>
+ <div class="orb" id="orb"><i></i><i></i><i></i><div id="sface">${face('happy',120)}</div></div>
+ <div class="affs" id="affs"></div>
+ <div class="scap" id="scap" aria-live="polite"></div></div>
+ <div class="ctl light"><button data-toast="Muted. May can’t hear you."><i>🔇</i>Mute</button><button data-go="onb"><i>⌨</i>Type</button><button class="end" data-endcall="onb"><i>✕</i>End</button></div></div>`;
+}
+function sessApply(fx){
+ if(!fx)return;
+ if(fx.topic){S.vc.topic=fx.topic;const t=$('#stopic');if(t){t.textContent=fx.topic;t.classList.remove('fade');void t.offsetWidth;t.classList.add('fade')}}
+ if(fx.names)S.names=fx.names;
+ [fx.p,fx.p2].forEach(p=>{if(p){S.p[p[0]]={v:p[1],s:'known'};S.o.lastP=p[0]}});
+ if(fx.feel)S.feel=fx.feel;
+ if(fx.aff){const a=$('#affs');if(a)a.insertAdjacentHTML('beforeend',`<span class="fade">✓ ${esc(fx.aff)}</span>`)}
+ const sp=$('#spanel');if(sp&&(fx.p||fx.p2)){sp.innerHTML=pillarsPanel();S.o.lastP=''}
+}
+function sessTick(){
+ clearInterval(sessTimer);let sec=0,k=0;
+ sessTimer=setInterval(()=>{if(cur!=='callOnb'){clearInterval(sessTimer);return}sec++;const T=$('#stime');if(T)T.textContent=`0:${String(sec).padStart(2,'0')}`;
+  if(sec%2===1){if(k>=SESSION.length){if(sec>SESSION.length*2+2){clearInterval(sessTimer);endSession()}return}
+   const [who,txt,fx]=SESSION[k++];const c=$('#scap');
+   if(c){c.innerHTML=`<p class="fade"><b class="${who==='may'?'sm':who==='Sam'?'s1':'s2'}">${who==='may'?'May':who}</b> ${esc(txt)}</p>`}
+   const f=$('#sface');if(f)f.innerHTML=face(who==='may'?'happy':'listening',120);const o=$('#orb');if(o)o.className='orb '+(who==='may'?'talk':'hear');
+   sessApply(fx)}},1000);
+}
+function endSession(){
+ clearInterval(sessTimer);
+ SESSION.forEach(([,,fx])=>{if(fx){if(fx.names)S.names=fx.names;[fx.p,fx.p2].forEach(p=>{if(p)S.p[p[0]]={v:p[1],s:'known'}});if(fx.feel)S.feel=fx.feel}});
+ S.path='We know what we want';S.o.q=[];S.o.busy=false;
+ S.o.log.push({moment:{ex:'celebrating',t:'From your first session',s:'Sam and Josh · 4 minutes'}},{html:`<div class="disc">${face('listening',30)}<div><b>What I heard</b><span>Spring 2028, near home in London, about 120 guests, around £35k with family helping. Relaxed, great food, lots of dancing. I know both your voices now.</span></div></div>`,wide:1});
+ if(S.o.i<=stepIx('feel')){S.o.i=stepIx('feel');nextStep(['Thanks both. A few quick things on screen, then you’re set.'])}else{const a=ST[S.o.i]?ST[S.o.i].ask().filter(m=>typeof m==='string'):[];queue(['Thanks both. Let’s carry on.',...a.slice(-1)])}
+ go('onb');
+}
+const VENDORS=[
+ {n:'Hair and makeup',s:3,tags:[['Needs you',1],['4 quotes']],m:'Glow & Co’s hold on 14 May ends Friday.',go:'cat'},
+ {n:'Photographer',s:4,tags:[['Needs you',1],['£300 over']],m:'You loved Ffion Hale. She’s £300 over, and I’ve found a way to cover it.',go:'budget'},
+ {n:'Coaches',s:1,tags:[['Needs you',1],['Finding']],m:'4 enquiries are ready for you to approve.',go:'drafts'},
+ {n:'Band',s:3,tags:[['2 quotes']],m:'Waiting on Lumière Trio. I chased them today.'},
+ {n:'Flowers',s:2,tags:[['3 contacted']],m:'Sent today. I’ll chase on Monday if it’s quiet.'},
+ {n:'Venue',s:5,tags:[['Booked']],m:'Brunswick House. Deposit paid 3 Nov. 14 photos from your tour.',go:'capture'},
+ {n:'Catering',s:5,tags:[['Booked']],m:'Included with the venue. Tasting on 3 March.'}];
+const QUOTES=[
+ {id:'petal',n:'Petal Room Bridal',p:1180,inc:'Trial included · travel +£40',tag:'May found an error',note:'Line items add up to £1,120. The total is £60 more.',ask:1,area:'Shoreditch · since 20 Nov',left:'Line items add up to £1,120, but the total says £1,180.',src:'Recommended by Ella, who wasn’t free'},
+ {id:'glow',n:'Glow & Co',p:1240,inc:'Trial included · travel included',tag:'Holding 14 May till Fri',hot:1,area:'Clapham · since 18 Nov',left:'They offered a trial on 12 Feb. You haven’t replied.',src:'Found by May: did hair at a Brunswick House wedding in 2025'},
+ {id:'bloom',n:'Studio Bloom',p:1260,plus:1,inc:'Trial price to come · travel included',tag:'Waiting on trial price',area:'Peckham · since 21 Nov',left:'May asked for the trial price on 3 Dec.',src:'Found by May: tagged at Brunswick House on Instagram'},
+ {id:'anna',n:'Anna Clarke Makeup',p:1520,inc:'Trial included · travel included',tag:'Over budget',area:'Islington · since 22 Nov',left:'Over your £1,400 cut-off. Keep or let go?'}];
+const GLOW_BODY=['Hi Lauren,','Thank you so much for holding the 14th for us. We’d love to go ahead!','12 February at 10am works perfectly for my trial. Could you send over the deposit details? I’m happy to pay this week.','Thanks again,<br>Sam'];
+const RELEASE_BODY=['Hi Lauren,','Thank you so much for holding Friday 14 May for us, and for getting back to us so quickly.','We’ve decided to go in a different direction, so please do release the date for another couple.','We really appreciated your help, and we’d happily recommend you.','Best wishes,<br>Sam'];
+const freshDrafts=()=>[
+ {id:'coach',t:'Enquiry to 4 coach companies',d:'London Wedding Coaches, Wedding Coaches London, Capital Coach Hire, Vauxhall Minibus Co.',warn:'Two of these names look almost the same. I’ve tagged them so their replies can’t get mixed up.',n:4},
+ {id:'glow',t:'Reply to Glow & Co',d:'Books your 12 Feb trial and confirms Friday 14 May',due:'Before Fri 18 Dec'},
+ {id:'anna',t:'Say no thanks to Anna Clarke Makeup',d:'Over your budget. A short, warm note so she isn’t left waiting.'}];
+const fresh=()=>({o:{i:0,log:[],sel:[],q:[],busy:false},p:{},path:'',feel:[],pair:0,picks:[],steer:{body:true,spend:true,family:false},budget:'',role:0,addons:[],autonomy:1,time:{},load:'',pro:'',src:[],gifts:'',share:[],
+ drafts:freshDrafts(),sent:[{t:'Chaser to Lumière Trio',w:'Today · sent by May, signed as your AI assistant'},{t:'3 florist enquiries',w:'Today · you approved them this morning'}],did:[['Sent 3 florist enquiries','2:14pm'],['Logged Glow & Co’s quote: £1,240','11:02am'],['Flagged a £60 error in Petal Room’s quote','10:40am'],['Chased Lumière Trio after 9 days with no reply','9:00am']],
+ shortlist:['glow','petal'],acts:[1,1,1],callDone:false,glowBody:GLOW_BODY.slice(),glowEdits:[],chat:[],call:0,swap:'',released:false,rec:'',sec:0});
+let S=fresh();
+try{const saved=JSON.parse(localStorage.getItem('wim-proto2')||'null');if(saved&&saved.drafts&&saved.o)S=Object.assign(fresh(),saved)}catch(e){}
+if(S.o.q&&S.o.q.length){S.o.log.push(...S.o.q);S.o.q=[]}S.o.busy=false;if(S.rec==='on')S.rec='';
+const save=()=>{try{localStorage.setItem('wim-proto2',JSON.stringify(S))}catch(e){}};
+
+/* ---------- Bits ---------- */
+const ICON={today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
+vendors:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h5M8 16h8"/></svg>',
+drafts:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6l8 6 8-6"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>',
+plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3v18"/><circle cx="6" cy="6" r="2" fill="currentColor"/><circle cx="6" cy="13" r="2"/><circle cx="6" cy="19" r="2"/><path d="M11 6h9M11 13h7M11 19h5"/></svg>',
+budget:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M7 6V4h10v2M16 15h2"/></svg>'};
+const micSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
+const sendSvg='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M6 11l6-6 6 6"/></svg>';
+const dock=(p='Ask May anything…')=>`<div class="dock"><button class="plus" data-go="capture" aria-label="Record a call or add photos">+</button><button class="pillin ask" data-talk><span>${esc(p)}</span></button><button class="mic" data-go="call" aria-label="Talk to May">${micSvg}</button></div>`;
+const tabs=a=>`<nav class="tabs">${[['today','Today'],['vendors','Vendors'],['drafts','Drafts'],['budget','Budget'],['plan','Plan']].map(([k,l])=>`<button data-go="${k}" aria-current="${a===k}">${ICON[k]}${l}${k==='drafts'&&S.drafts.length?`<span class="badge">${S.drafts.length}</span>`:''}</button>`).join('')}</nav>`;
+const stage=(n,of=5)=>`<div class="stage">${Array.from({length:of},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>`;
+const money=n=>'£'+n.toLocaleString('en-GB');
+const shell=(body,{dockP,tab,cls=''}={})=>`<div class="scr fade ${cls}">${body}</div>${dockP!==undefined?dock(dockP):''}${tab?tabs(tab):''}`;
+const back=(to,l)=>`<button class="link" data-go="${to}">‹ ${l}</button>`;
+const pairPic=(label,i)=>{const pal=[['#E0EBF6','#22446B'],['#FBF7EC','#7765B8'],['#ece8f7','#5992C6'],['#E0EBF6','#A593D6']][i%4];
+ return `<svg viewBox="0 0 160 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="190" fill="${pal[0]}"/><circle cx="${40+i*20%80}" cy="60" r="34" fill="${pal[1]}" opacity=".18"/><path d="M0 190 L0 130 Q40 ${100+i*7} 80 130 T160 120 L160 190z" fill="${pal[1]}" opacity=".85"/><circle cx="120" cy="40" r="10" fill="#A593D6"/></svg>`};
+
+/* ---------- Budget model ---------- */
+function forecastHTML(){
+ const g=S.fg||120,B=budgetModel();const extra=(g-120)*(60+8+5);const giftsLate=!S.giftsEarly;
+ const spend=B.cats.reduce((a,c)=>a+Math.max(c[1],c[4]||0),0)-600+extra+(S.swap==='yes'?-300:0);
+ const left=B.total-spend;const need=Math.round(B.booked*0.35+2400);
+ return `<div class="kv"><span>Guests</span><b id="fgv">${g}</b></div><input type="range" min="80" max="160" step="5" value="${g}" data-range="fg" aria-label="Number of guests"><div id="fout">${forecastOut()}</div>`}
+function forecastOut(){
+ const g=S.fg||120,B=budgetModel();const extra=(g-120)*(60+8+5);const giftsLate=!S.giftsEarly;
+ const spend=B.cats.reduce((a,c)=>a+Math.max(c[1],c[4]||0),0)-600+extra+(S.swap==='yes'?-300:0);
+ const left=B.total-spend;const need=Math.round(B.booked*0.35+2400);
+ return `<div class="kv" style="margin-top:6px"><span>Forecast spend</span><b>${money(spend)}</b></div>
+ <div class="sbar" style="margin:6px 0"><i class="${left<0?'ov':'bk'}" style="width:${Math.min(100,spend/B.total*100)}%"></i></div>
+ <p style="margin:0;font-size:14px;font-weight:600;color:${left<0?'var(--wtext)':'inherit'}">${left<0?`${money(-left)} over budget`:`${money(left)} left as buffer`}</p>
+ <p class="sub" style="font-size:13px;margin-top:4px">${g===120?'Each extra 10 guests adds about £730: food, drink, cake and favours.':g>120?`${g-120} more guests adds about ${money(extra)}.`:`${120-g} fewer guests saves about ${money(-extra)}.`}</p>
+ <div class="kv" style="margin-top:10px"><span>Due before March</span><b>${money(need)}</b></div><div class="kv"><span>In hand by then</span><b>${S.giftsEarly?'£28,000, if gifts come early':'£24,000 ✓'}</b></div>
+ <button class="toggle ${S.giftsEarly?'on':''}" data-gifts style="padding:10px 0 0" role="switch" aria-checked="${!!S.giftsEarly}"><span class="t"><b style="font-size:14px">Count gift money before the day</b><small>${giftsLate?'Off: May plans as if gifts arrive after':'On: £4,000 counted early. Riskier'}</small></span><span class="sw"></span></button>`;
+}
+const EST=[['Venue',8000,15000,'Venue hire, spring Saturday'],['Food and drink',8500,16000,'£70 to £130 a head'],['Photographer',2000,3500,''],['Band or DJ',1200,3000,''],['Flowers',1500,3500,''],['Outfits',2000,5000,'Both of you'],['Hair and makeup',800,1600,''],['Cake and stationery',800,1500,''],['Extras and buffer',1000,3000,'Favours, transport, surprises']];
+function bsTarget(){const v=pk('money','');return /£50k\+/.test(v)?55000:/30k to £50k/.test(v)?40000:/15k to £30k/.test(v)?25000:/Under/.test(v)?14000:/35k/.test(v)?35000:35000}
+function bsTotals(){const t=S.bs.reduce((a,b)=>a+b,0),tg=bsTarget();return `<div class="kv"><span>Your plan</span><b>${money(t)}</b></div><div class="sbar" style="margin:6px 0"><i class="${t>tg?'ov':'bk'}" style="width:${Math.min(100,t/tg*100)}%"></i></div><p style="margin:0;font-size:14px;font-weight:600">${t>tg?`${money(t-tg)} over your ${money(tg)}`:`${money(tg-t)} under your ${money(tg)}`}</p>`}
+function budgetModel(){
+ const callMove=S.callDone&&S.acts[1]?300:0, swap=S.swap==='yes'?300:0;
+ const cats=[['Venue',9500,9500,'Booked · Brunswick House'],['Catering',7200,7200,'Booked · with the venue'],['Outfits',3500,0,'Yours to track'],['Photographer',2800+swap,0,swap?'Ffion Hale · £3,100, fits now':'Ffion Hale quoted £3,100',3100],['Band',2500,0,'2 quotes: £2,200 to £2,650',2200],['Flowers',2000+callMove,0,'3 contacted'+(callMove?' · +£300 from your call':'')],['Hair and makeup',1400,0,'Glow & Co · £1,240',1240],['Cake and stationery',1000,0,'Not started'],['Favours',900-callMove-swap,0,'Not started'],['Coaches',600,0,'Finding'],['Buffer',600,0,'For surprises']];
+ return {cats,total:32000,booked:16700,quoted:3100+2200+1240};
+}
+/* ---------- Screens ---------- */
+const SCREENS={
+onb:{g:'onb',label:'Onboarding chat',why:'Onboarding is one conversation that scrolls up, like a chat. Answers sit right above the text box and the voice button, so tapping, typing and talking are the same move. The four pillars (when, where, how many, how much) come first because they shape everything after, and each has a “help me work it out” lane.',
+ r:()=>onbView()},
+callOnb:{g:'onb',label:'First planning session',why:'Onboarding can start as a voice call that feels like a first planning appointment. Each partner says hello so May learns both voices. A light animation shows May listening or talking, the header says what’s being discussed, and affirmations confirm what she’s captured. The four pillars fill in live.',
+ r:()=>sessionScreen()},
+first:{g:'onb',label:'First Today',why:'Day one stays short. Two things this week: set up the inbox and settle the four pillars (where comes last, because it depends on the rest). The venue is the first big task, broken into small steps. Decide-or-talk-about items sit apart, and everything further out lives in Plan.',
+ r:()=>{const nm=(S.names||'Sam').split(/,| and /)[0].replace(/^Just me, /,'');const P=planModel();const open=PORDER.filter(k=>S.p[k]?.s!=='known');const nxt=open[0];
+ const ask={when:'Help me decide when',people:'Help me work out guest numbers',money:'Help me build our budget',where:'Help me narrow down where'};
+ const pillarCard=`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">Settle your four pillars</b>${tt('decide')}</div>
+  <div class="p4mini">${PORDER.map(k=>`<span class="${S.p[k]?.s||''}">${PICON[k]}${S.p[k]?.s==='known'?'✓ '+esc(S.p[k].v):esc(PILL.find(p=>p[0]===k)[1])}</span>`).join('')}</div>
+  ${nxt?`<p class="sub" style="font-size:13px">${open.includes('where')&&open.length>1?'We’ll do where last, because it depends on the other three.':'Nearly there.'}</p><button class="btn sm" style="width:100%" ${nxt==='money'?'data-go="budgetSetup"':`data-talk="${ask[nxt]}"`}>${nxt==='money'?'Next: a budgeting session with May':nxt==='people'?'Next: plan a guest list night':'Next: '+PILL.find(p=>p[0]===nxt)[1].toLowerCase()}</button>`:'<p class="sub" style="font-size:13px">All four settled. On to your venue.</p>'}</div>`;
+ const v=P[1].items[0];
+ return shell(`<div class="hdr"><div><h1 class="big">Welcome, ${esc(nm)}</h1><p class="sub" style="margin-top:6px">${esc(wedDate().lab[0].toUpperCase()+wedDate().lab.slice(1))} · ${esc(pk('where','Place to explore'))}</p></div><button class="avatar" data-go="brief" aria-label="What May knows">${esc(nm[0]||'S')}</button></div>
+ <div class="note"><div class="who">${face('celebrating',30)}May</div>${nxt?`Let’s start with the basics. This week: set up your inbox, and settle ${open.length===1?'your last pillar':'the rest of your four pillars'}. Then we’ll find your venue.`:'Your four pillars are set. This week: set up your inbox, then we’ll start on your venue.'}</div>
+ <p class="eyebrow">This week</p>
+ <div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">${S.inbox==='Not yet'||!S.inbox?'Set up your wedding inbox':'Connect your wedding inbox'}</b>${tt('action')}</div><p class="sub" style="font-size:13px">So I can read vendor emails. Nothing else.</p><button class="btn ghost sm" style="width:100%" data-toast="Next you’d see Google’s permission screen, or May would create sam.and.josh@weddingsinmay.co.">${S.inbox==='Not yet'||!S.inbox?'Set it up':'Connect'}</button></div>
+ ${pillarCard}
+ <p class="eyebrow">Then your first big task</p><div class="card tcard ${nxt?'locked':''}">${planRow(v).replace('class="pi task"','class="pi"')}</div>
+ <p class="eyebrow">Also soon</p><div>${P[1].items.filter(i=>i[5]==='together'||i[5]==='budget').map(i=>`<button class="row" ${i[5]==='budget'?'data-go="budgetSetup"':'data-talk="Help me work out guest numbers"'}><span class="t"><b>${esc(i[1])}${i[5]==='together'?' <span class="tog">Together</span>':''}</b><small>${esc(i[2])}</small>${tt('task')}</span><span class="chev">›</span></button>`).join('')}</div>
+ ${P[1].items.some(i=>i[0]==='decide')?`<p class="eyebrow">To talk about when you’re ready</p><div>${P[1].items.filter(i=>i[0]==='decide').map(i=>`<button class="row" data-talk="Help me decide on a coordinator"><span class="t"><b>${esc(i[1])}</b><small>${esc(i[2])}</small></span>${tt('decide')}</button>`).join('')}</div>`:''}
+ <p class="eyebrow">Coming up</p><div class="tint">${P[2].items.slice(0,2).map(i=>`<div class="kv" style="justify-content:flex-start;padding:4px 0"><b style="width:120px;text-align:left;font-size:13px">${esc(P[2].when)}</b><span>${esc(i[1])}</span></div>`).join('')}<button class="link" style="min-height:32px;font-size:13px;font-weight:600;color:var(--ink)" data-go="plan">See your full plan ›</button></div>`,{dockP:'Ask May anything…',tab:'today'})}},
+today:{g:'app',label:'Today',why:'A daily briefing, not a dashboard: what needs you, what May did, what’s coming. Counts stay small so it never feels like an inbox. Everything here is tappable.',
+ r:()=>{const needs=[];if(S.drafts.find(d=>d.id==='coach'))needs.push(['Approve 4 coach enquiries','Drafted from your coach brief. Nothing sends until you say so.','drafts']);if(S.drafts.find(d=>d.id==='glow'))needs.push(['Glow & Co are holding 14 May until Friday','Book your trial, or let the date go.','glow']);if(!S.swap)needs.push(['Ffion Hale is £300 over your photographer budget','May has a trade-off for you to look at.','budget']);needs.push(['Pick a band: 2 quotes in, 1 to come','May has lined them up side by side.','band']);
+ return shell(`<div class="hdr"><div><h1 class="big">Good evening, Sam</h1><p class="sub" style="margin-top:6px">150 days to go · Friday 14 May 2027</p></div><button class="avatar" data-go="brief" aria-label="What May knows">S</button></div>
+ <div class="note"><div class="who">${face(needs.length>1?'happy':'celebrating',30)}May</div>${S.callDone?'Done: both bands know the first set is at 9pm, £300 moved to flowers, and Josh’s mum is down for hair only. ':'While you were at work I sent 3 florist enquiries, chased Lumière Trio and logged a new quote from Glow & Co. '}${needs.length>1?`${needs.length-1===1?'One thing needs':needs.length-1===2?'Two things need':'Three things need'} you before Friday.`:'Nothing urgent left. Enjoy your evening.'}</div>
+ <p class="eyebrow">Needs you · ${needs.length}</p><div>${needs.map(([t,s,g])=>`<button class="row" data-go="${g}"><span class="t"><b>${esc(t)}</b><small>${esc(s)}</small>${tt(g==='drafts'||g==='glow'?'action':'decide')}</span><span class="chev">›</span></button>`).join('')}</div>
+ <p class="eyebrow">What May did today</p><div>${S.did.map(([t,w])=>`<div class="row" style="padding:8px 0;border:0"><span class="dot dim"></span><span class="t"><span>${esc(t)}</span><small>${w}</small></span></div>`).join('')}</div>
+ <p class="eyebrow">Coming up</p><div class="tint">${[['Fri 18 Dec','Glow & Co’s hold on 14 May ends'],['Mon 21 Dec','Florist deposit due: £400'],['Fri 12 Feb','Hair and makeup trial, 10am']].map(([d,t])=>`<div class="kv" style="justify-content:flex-start;padding:4px 0"><b style="width:88px;text-align:left">${d}</b><span>${t}</span></div>`).join('')}<button class="link" style="min-height:32px;font-size:13px;font-weight:600;color:var(--ink)" data-go="plan">See the full plan ›</button></div>`,{dockP:'Ask May anything…',tab:'today'})}},
+call:{g:'app',label:'Call with May',why:'For thinking out loud: on the commute, or when you don’t know what you want yet. Live captions show May is following. Nothing changes until the call summary.',
+ r:()=>callScreen('app')},
+after:{g:'app',label:'After the call',why:'May plays back what she heard and asks before acting. Each action can be ticked or left, so a voice call never quietly changes the plan.',
+ r:()=>{const A=[['Tell both bands the first set starts at 9pm','Adds a line to 2 drafts for you to check'],['Move £300 from favours to flowers','Updates your budget'],['Update your hair and makeup party','Mother of the groom: hair only']];const n=S.acts.filter(Boolean).length;
+ return shell(`<div class="hdr"><h2>Call summary</h2><button class="link" data-go="today">Done</button></div><p class="sub">Tuesday 15 December · 6 minutes</p>
+ <div class="note"><div class="who">${face('happy',30)}What I heard</div><ul class="plain"><li>The band starts after the speeches, around 9pm</li><li>You’d rather spend more on flowers than on favours</li><li>Josh’s mum only needs her hair done</li></ul></div>
+ <p class="eyebrow">What I’ll do if you say yes</p><div>${A.map(([t,s],i)=>`<button class="check ${S.acts[i]?'on':''}" data-act="${i}" role="checkbox" aria-checked="${!!S.acts[i]}"><span class="box">${S.acts[i]?'✓':''}</span><span><b style="display:block">${t}</b><small style="color:var(--soft)">${s}</small></span></button>`).join('')}</div>
+ <div class="btns"><button class="btn" data-doacts ${n?'':'disabled style="opacity:.5"'}>${n?`Do ${n===3?'these 3':n===1?'this one':'these '+n}`:'Pick something'}</button><button class="btn ghost" data-go="today">Not yet</button></div>
+ <p class="sub">You can also say “just do it” on future calls. Change that under What May knows.</p>`,{tab:'today'})}},
+vendors:{g:'app',label:'Vendors',why:'One list for every vendor type. Each line says where it stands and what May is doing about it. Every type moves through the same five stages.',
+ r:()=>shell(`<div class="hdr"><h2>Vendors</h2><button class="link" data-talk="Can you find us a coach from the ceremony to Brunswick House? About 60 people.">+ Add</button></div>
+ <button style="display:block;width:100%;text-align:left" data-go="budget"><p style="margin:0 0 8px;font-size:14px">2 of 9 booked · <b>£16,700</b> committed of £32,000 ›</p>${stage(2,9)}</button>
+ <p class="sub" style="font-size:12px">Finding → Contacted → Quoted → Shortlisted → Booked</p>
+ <div class="tint" style="display:flex;gap:12px;align-items:center"><span style="flex:1"><b>Not started: cake and stationery</b><p class="sub" style="margin:2px 0 0;font-size:13px">Tell May what you want and she’ll find people who fit.</p></span><button class="btn ghost sm" data-talk>Start with May</button></div>
+ ${VENDORS.map(v=>`<button class="card" style="width:100%;text-align:left;display:block" data-go="${v.go||'vtoast'}"><div class="kv" style="align-items:center"><b style="font-size:17px;text-align:left">${v.n}</b><span style="display:flex;gap:6px">${v.tags.map(([t,h])=>`<span class="tag ${h?'hot':''}">${t}</span>`).join('')}</span></div>${stage(v.s)}<p style="margin:0;color:var(--soft);font-size:14px">May: ${esc(v.m)}</p></button>`).join('')}
+ `,{dockP:'Ask May anything…',tab:'vendors'})},
+cat:{g:'app',label:'Hair and makeup',why:'Every vendor card answers “who is this and where did we leave it?”, which fixes losing track across threads. Your brief sits on top so you always know what they’re quoting against.',
+ r:()=>shell(`<button class="link" data-go="vendors">‹ Vendors</button><h1 class="big" style="font-size:28px">Hair and makeup</h1>
+ <div class="tint"><div class="kv"><span style="font-weight:600;font-size:12px">Your brief</span><button class="link" style="min-height:0;font-size:13px" data-go="brief">Edit</button></div><p style="margin:6px 0 8px;font-size:14px">You with a trial, 2 bridesmaids, your mum, Josh’s mum (hair only). Friday 14 May, from 8am.</p><div class="kv"><span>Budget</span><b>Up to £1,400</b></div></div>
+ <div class="chips"><span class="chip sm on">Quoted 4</span><span class="chip sm">Waiting 2</span><span class="chip sm">Not for us 3</span></div>
+ <button class="btn ghost" style="width:100%" data-go="compare">Compare 4 quotes</button>
+ ${QUOTES.map(q=>`<button class="card" style="width:100%;text-align:left;display:block" data-go="${q.id==='glow'?'glow':'vtoast'}"><div class="vhead"><span class="logo">${q.n[0]}</span><span class="t"><b>${esc(q.n)}</b><small>${q.area}</small></span><span class="price">${money(q.p)}${q.plus?'+':''}</span></div><span class="tag ${q.hot?'hot':''}">${esc(q.tag)}</span><p style="margin:0;font-size:14px"><span style="color:var(--soft)">Where you left it:</span> ${esc(q.left)}</p>${q.src?`<p style="margin:0;font-size:12px;color:var(--soft)">${esc(q.src)}</p>`:''}</button>`).join('')}
+ <p class="eyebrow">Waiting · 2</p><div><div class="row"><span class="dot dim"></span><span class="t"><b>Rosie Lane Hair</b><small>Asked 26 Nov · May chases tomorrow</small></span></div><div class="row"><span class="dot dim"></span><span class="t"><b>Bridal Studio London</b><small>Asked 28 Nov · only an auto-reply so far</small></span></div></div>`,{dockP:'Ask May about hair and makeup…',tab:'vendors'})},
+glow:{g:'app',label:'Vendor: Glow & Co',why:'The thread, the quote and the next step in one place. Lookalike names are called out, because “which one was this?” was a real problem.',
+ r:()=>{const replied=!S.drafts.find(d=>d.id==='glow')&&!S.released;return shell(`<button class="link" data-go="cat">‹ Hair and makeup</button><h1 class="big" style="font-size:28px">Glow & Co</h1>
+ <div class="vhead"><span class="logo" style="width:56px;height:56px;font-size:22px">G</span><span class="t" style="font-size:14px">Bridal hair and makeup · Clapham, SW4<small>Lauren Hughes · glowandco.co.uk</small><small>First contact 18 Nov · ${replied?7:6} emails</small></span></div>
+ <div class="tint" style="font-size:13px;color:var(--soft)">Not Glow Bridal London, who haven’t replied. May tells them apart by email address.</div>
+ <div class="card" style="border:1.5px solid var(--plum)"><p class="eyebrow" style="margin:0">Where you left it</p><p style="font-size:16px;margin:10px 0 0">${S.released?(S.drafts.find(d=>d.id==='release')?'You’re letting 14 May go. Your note to Lauren is waiting in Drafts.':'You let 14 May go, and told Lauren so she can rebook the date.'):replied?'You confirmed 14 May and booked your trial for 12 February at 10am. Waiting for Lauren’s deposit details.':'They’re holding Friday 14 May until this Friday, and offered your trial on 12 February at 10am. You haven’t replied yet.'}</p>
+ ${replied||S.released?'':`<div class="btns"><button class="btn" data-go="draftGlow">Reply with May</button><button class="btn ghost" data-release>Let the date go</button></div><p class="sub" style="font-size:13px">Letting go? May drafts a kind note so Lauren can offer the date to someone else.</p>`}</div>
+ <div class="tint"><p class="eyebrow" style="margin:0 0 8px">Quote · 2 Dec</p>${[['Your trial','£180'],['You, on the day','£420'],['Bridesmaids × 2','£360'],['Your mum','£180'],['Josh’s mum, hair only','£100']].map(([a,b])=>`<div class="kv" style="padding:3px 0"><span>${a}</span><span style="color:var(--ink)">${b}</span></div>`).join('')}
+ <div class="kv" style="border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-size:15px"><b>Total</b><b>£1,240</b></div><div class="kv"><span>To hold the date</span><span style="color:var(--ink)">£300 deposit</span></div><p class="sub" style="font-size:13px;margin-top:8px">✓ May checked: line items add up, and the date, party and venue match your brief.</p></div>
+ <div class="kv" style="margin-top:22px"><span style="font-weight:600;font-size:12px">Calls and visits</span><button class="link" style="min-height:0;font-size:13px" data-go="capture">+ Record a call</button></div>
+ ${S.rec==='done'?`<div class="row"><span class="dot"></span><span class="t"><b>Call with Lauren · today · 0:${String(Math.max(S.sec,8)).padStart(2,'0')}</b><small>Recorded with May listening in. Touch-ups price held until Friday.</small></span></div>`:''}
+ <div class="row"><span class="dot dim"></span><span class="t"><b>Call with Lauren · 9 Dec · 12 min</b><small>Recorded with May listening in. You told Lauren at the start.</small></span><button class="link" style="min-height:0" data-toast="In the real app this plays the recording, with May’s notes beside it.">▶</button></div>
+ <p class="eyebrow">What you’ve talked about</p><ul class="plain"><li>They arrive at 8am at the getting-ready flat <small style="color:var(--soft)">· call, 9 Dec</small></li><li>Touch-ups until 2pm are £80 extra (you haven’t decided) <small style="color:var(--soft)">· call, 9 Dec</small></li><li>Josh’s mum can be hair only: yes <small style="color:var(--soft)">· email, 2 Dec</small></li></ul>`,{dockP:'Ask May about Glow & Co…',tab:'vendors'})}},
+compare:{g:'app',label:'Compare quotes',why:'Quotes arrive as emails, PDFs and portals. May pulls them into one shape, matched to your party, so the comparison is fair. The budget cut-off is a line, not a filter. Tap cards to shortlist.',
+ r:()=>shell(`<button class="link" data-go="cat">‹ Hair and makeup</button><h1 class="big" style="font-size:28px">Compare quotes</h1>
+ <p class="sub">Matched to your party: you with a trial, 2 bridesmaids and both mums. Sorted by price.</p>
+ ${QUOTES.map((q,i)=>`${q.p>1400?'<div class="cut"><i></i>Your cut-off: £1,400<i></i></div>':''}<div class="card ${q.p>1400?'faded':''} ${S.shortlist.includes(q.id)?'sel':''}" role="button" tabindex="0" data-sl="${q.id}" aria-pressed="${S.shortlist.includes(q.id)}"><div class="vhead"><span style="color:var(--soft);font-weight:600">${i+1}</span><span class="t"><b>${esc(q.n)}</b><small>${q.inc}</small></span><span class="price" style="font-size:19px">${money(q.p)}${q.plus?'+':''}</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag ${q.hot?'hot':''}">${esc(q.tag)}</span>${S.shortlist.includes(q.id)?'<span class="tag" style="background:var(--plum);color:#fff">Shortlisted</span>':''}</div>${q.note?`<p style="margin:0;font-size:13px">${q.note}</p>`:''}${q.ask?'<button class="btn ghost sm" data-toast="Drafted a friendly question to Petal Room about the £60. It’s in Drafts." data-stop>Ask Petal Room</button>':''}</div>`).join('')}
+ <div class="btns"><button class="btn" data-toast="${S.shortlist.length} shortlisted. I’ll let the others know you’ve gone another way, once you’ve booked.">Shortlist ${S.shortlist.length}</button><button class="btn ghost" data-talk="Which would you pick?">Which would May pick?</button></div>`,{dockP:'Ask May which to pick…',tab:'vendors'})},
+drafts:{g:'app',label:'Drafts',why:'May drafts, you decide. One queue for everything May wants to send, with a reason for each. Batch approve when you trust it, open one when you don’t. Drafts is the only tab with a badge.',
+ r:()=>shell(`<div class="hdr"><h2>Drafts</h2></div><p class="sub">${S.drafts.length?`May writes, you send. ${S.drafts.length} draft${S.drafts.length>1?'s are':' is'} waiting for you.`:'All clear. Nothing is waiting for you.'}</p>
+ <button class="tint" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center" data-go="brief"><span style="flex:1"><b style="font-size:13px;display:block">How much May does on her own</b><small style="color:var(--soft)">${['Asks before anything sends.','Sends chasers. Asks before everything else.','Sends enquiries and chasers. Booking and paying need you.'][S.autonomy]} Anything she sends is signed as your AI assistant.</small></span><b style="font-size:13px;color:var(--soft)">Change</b></button>
+ ${S.drafts.length?'':`<div class="center" style="padding:20px 0">${face('celebrating',120)}<p class="sub">I’ll tell you the moment anyone replies.</p></div>`}
+ ${S.drafts.map(d=>`<div class="card fade"><b style="font-size:16px;display:block">${esc(d.t)}</b><p class="sub" style="font-size:13px">${esc(d.d)}</p>${d.warn?`<div class="tint" style="font-size:13px">${esc(d.warn)}</div>`:''}${d.due?`<span class="tag hot">${d.due}</span>`:''}<div class="btns"><button class="btn ghost sm" data-go="${d.id==='glow'?'draftGlow':d.id==='release'?'draftRelease':'vtoast'}">${d.n?'Review each':'Review'}</button><button class="btn sm" data-send="${d.id}">${d.n?'Send all '+d.n:'Send'}</button></div></div>`).join('')}
+ <p class="eyebrow">Sent this week</p><div>${S.sent.map(s=>`<div class="row" style="padding:8px 0"><span class="dot dim"></span><span class="t"><span>${esc(s.t)}</span><small>${esc(s.w)}</small></span></div>`).join('')}</div>`,{dockP:'Ask May anything…',tab:'drafts'})},
+draftGlow:{g:'app',label:'Draft: reply to Glow & Co',why:'Written in your voice from everything May knows. “Why it reads like this” makes her reasoning visible, and quick tweaks avoid a blank-page edit. Try them.',
+ r:()=>{const live=S.drafts.find(d=>d.id==='glow');return shell(`<div class="hdr"><button class="link" data-go="drafts">‹ Drafts</button><button class="link" data-toast="In the real app you can edit every word.">Edit</button></div><h1 class="big" style="font-size:28px">Reply to Glow & Co</h1>
+ <div class="mail"><div class="kv"><span>To</span>Lauren Hughes, Glow & Co</div><div class="kv"><span>From</span>Your wedding inbox</div><div class="kv" style="border-bottom:1px solid var(--line);padding-bottom:10px"><span>Subject</span>Re: Bridal hair and makeup, 14 May 2027</div>
+ <div style="margin-top:14px" class="fade">${S.glowBody.map(p=>`<p>${p}</p>`).join('')}</div></div>
+ <div class="note"><div class="who">${face('happy',28)}Why it reads like this</div><ul class="plain" style="font-size:14px"><li>Confirms the date before their hold ends on Friday</li><li>${S.glowEdits.includes('formal')?'More formal, as you asked':'Warm and direct, like your other emails'}</li><li>${S.glowEdits.includes('touch')?'Asks about touch-ups, as you asked':'Leaves out touch-ups, since you haven’t decided'}</li></ul></div>
+ <div class="chips">${[['short','Make it shorter'],['touch','Ask about touch-ups too'],['formal','More formal']].map(([k,l])=>`<button class="chip sm ${S.glowEdits.includes(k)?'on':''}" data-tweak="${k}">${l}</button>`).join('')}${S.glowEdits.length?'<button class="chip sm" data-tweak="undo">Undo changes</button>':''}</div>
+ ${live?`<div class="btns"><button class="btn ghost" data-go="drafts">Not now</button><button class="btn" data-send="glow">Send</button></div>`:'<div class="tint"><b>Sent.</b> Replies come back to Glow & Co’s card.</div>'}
+ <p class="sub" style="font-size:13px">Nothing sends without your tap. Replies come back to Glow & Co’s card.</p>`,{tab:'drafts'})}},
+brief:{g:'app',label:'What May knows',why:'The brief May writes from. Every fact shows where it came from, and changing one updates future emails. Venue rules carry into every brief automatically.',
+ r:()=>shell(`${back('today','Today')}<div class="hdr"><h2>What May knows</h2></div><p class="sub">May keeps this up to date as you talk, email and decide. You only need it to check or correct something.</p>
+ <p class="eyebrow">The basics</p><div class="tint">${[['Dates','Fri 14 and Sat 15 May 2027'],['Friday','Ceremony and dinner'],['Saturday','Reception at Brunswick House'],['Budget',S.p.money?.s==='skip'?'Not set yet':'£32,000']].map(([a,b])=>`<div class="kv" style="padding:4px 0"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+ <div class="kv" style="margin-top:22px"><span style="font-weight:600;font-size:12px">Venue rules · Brunswick House</span><button class="link" style="min-height:0;font-size:13px" data-talk="I want to add a venue rule">+ Add</button></div>
+ <div>${[['Cellar: no full drum kit. Snare with brushes or rods only.','From Brunswick House · email, 3 Nov'],['Baby grand piano available for dinner','From your call with May · 8 Dec'],['Coaches can drop off but not park','From Brunswick House · email, 3 Nov']].map(([a,b])=>`<div class="row" style="flex-direction:column;gap:2px"><span>${a}</span><small style="color:var(--soft);font-size:12px">${b}</small></div>`).join('')}</div>
+ <p class="eyebrow">Your people</p><div class="row" style="flex-direction:column;gap:2px"><span>Getting ready: you (with a trial), 2 bridesmaids, your mum, Josh’s mum (hair only)</span><small style="color:var(--soft);font-size:12px">${S.callDone?'Updated from your call with May · today':'From your chat with May · 18 Nov'}</small></div>
+ <p class="eyebrow">How you like to plan</p><div class="tint">${[['Time',S.time.hours||'A few hours a week'],['When',(S.time.when&&S.time.when.length?S.time.when:['Weekday evenings','Weekends']).join(', ')],['Sharing the load',S.load||'Shared with Josh'],['Pro help',S.pro||'Maybe a day-of coordinator']].map(([a,b])=>`<div class="kv" style="padding:4px 0"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+ <p class="eyebrow">How you write</p><div class="row" style="flex-direction:column;gap:2px"><span>Warm and direct. Ask about bundles with enthusiasm rather than haggling. Offer a call.</span><small style="color:var(--soft);font-size:12px">Learned from 12 emails you edited</small></div>
+ <p class="eyebrow">Steer clear of</p><div>${STEER.map(([k,t,s])=>`<button class="toggle ${S.steer[k]?'on':''}" data-steer="${k}" role="switch" aria-checked="${S.steer[k]}"><span class="t"><b>${t}</b><small>${s}</small></span><span class="sw"></span></button>`).join('')}</div>
+ <p class="eyebrow">How much May does on her own</p><div>${['Ask before anything sends','Send chasers, ask before everything else','Send enquiries and chasers'].map((t,i)=>`<button class="opt ${S.autonomy===i?'on':''}" data-set="autonomy" data-v="${i}"><span class="r"></span><span><b>${t}</b>${S.autonomy===i?'<small>Current setting</small>':''}</span></button>`).join('')}</div>
+ <p class="sub">Booking and paying always need you.</p>
+ <div class="disc">${face('happy',30)}<div><b>How May introduces herself</b><span>“May, Sam’s AI planning assistant.” This is always on: anything May sends on her own says she’s an AI.</span></div></div>`,{dockP:'Tell May something new…',tab:'today'})},
+budget:{g:'app',label:'Budget',why:'The fourth tab. Not a spreadsheet: where the money comes from (and how sure it is), what’s booked against what’s planned, and the trade-offs, shown before and after so the couple decides. Gift money is kept as expected, never booked against.',
+ r:()=>{const B=budgetModel(),free=B.total-B.booked-B.quoted;const pc=n=>(n/B.total*100).toFixed(1)+'%';
+ const src=[['Your savings',18000,'In hand','in'],['Sam’s parents',6000,'In hand','in'],['Josh’s parents',4000,'Promised for March','pr'],['Gift money',4000,'Expected after the day','ex']];
+ const cats=B.cats;
+ return shell(`<div class="hdr"><h2>Budget</h2><button class="link" data-toast="In the real app you’d pick your Google Sheet or Excel budget and May maps the columns for you.">Import spreadsheet</button></div>
+ <div><p class="sub" style="margin:0">Total budget</p><p class="big" style="margin:2px 0 10px">${money(B.total)}</p>
+ <div class="sbar"><i class="bk" style="width:${pc(B.booked)}"></i><i class="qt" style="width:${pc(B.quoted)}"></i><i class="fr" style="width:${pc(free)}"></i></div>
+ <div class="legend"><span><i class="bk"></i>Booked ${money(B.booked)}</span><span><i class="qt"></i>Favourite quotes ${money(B.quoted)}</span><span><i class="fr"></i>Still free ${money(free)}</span></div></div>
+ ${S.swap?`<div class="note fade"><div class="who">${face(S.swap==='yes'?'celebrating':'happy',28)}May</div>${S.swap==='yes'?'Done. Photographer is now £3,100 and favours are '+money(cats.find(c=>c[0]==='Favours')[1])+'. Want me to draft Ffion’s booking reply?':'Okay, favours stay as they are. I’ll ask Ffion whether 6 hours instead of 8 brings her under £2,800.'}${S.swap==='yes'?'<div class="btns" style="margin-top:10px"><button class="btn sm" data-toast="Drafted. It’s in Drafts for you to check.">Draft it</button><button class="btn ghost sm" data-swap="undo">Undo</button></div>':''}</div>`:
+ `<div class="card trade"><p class="eyebrow" style="margin:0">A trade-off to look at</p><b style="font-size:17px;display:block">Ffion Hale is £300 over your photographer budget</b><p class="sub">You loved her work. One way to cover it: take £300 from favours, which you said matter least.</p><div class="balegend"><span><i style="background:light-dark(#c9d8ea,#34485f)"></i>Now</span><span><i style="background:var(--wis)"></i>After the swap</span></div>
+ ${[['Photographer',2800,3100],['Favours',cats.find(c=>c[0]==='Favours')[1],cats.find(c=>c[0]==='Favours')[1]-300]].map(([n,a,b])=>`<div class="ba"><span>${n}</span><div class="bab"><i class="b4" style="width:${a/35}%"></i><i class="af" style="width:${b/35}%"></i></div><b>${money(a)} → ${money(b)}</b></div>`).join('')}
+ <div class="btns"><button class="btn sm" data-swap="yes">Make the swap</button><button class="btn ghost sm" data-swap="no">Not worth it</button></div><button class="link" style="min-height:30px;font-size:13px" data-talk="What else could cover the photographer?">See other ways to cover it</button></div>`}
+ <p class="eyebrow">Forecast</p><div class="card" id="fcard">${forecastHTML()}</div>
+ <button class="tint" style="width:100%;text-align:left;display:flex;gap:12px;align-items:center" data-go="budgetSetup"><span style="flex:1"><b style="font-size:14px;display:block">Budgeting session with May</b><small style="color:var(--soft)">Re-plan any category from local estimates</small></span><b style="font-size:13px;color:var(--soft)">Open ›</b></button>
+ <p class="eyebrow">Where the money comes from</p><div class="card">${src.map(([n,v,t,c])=>`<div class="src"><span class="t"><b>${n}</b><small>${t}</small></span><b>${money(v)}</b></div><div class="sbar thin"><i class="${c}" style="width:${v/320}%"></i></div>`).join('')}
+ <div class="src"><span class="t"><b>Credit card</b><small>Backup only. May flags anything that would go on it</small></span><b>£0</b></div></div>
+ <div class="note"><div class="who">${face('thinking',28)}Why May plans it this way</div>Gift money usually arrives after the wedding, so I don’t book against that £4,000. Deposits come from savings first, then family money once it lands in March.</div>
+ <p class="eyebrow">Where it’s going</p><div>${cats.map(([n,a,bk,t,q])=>`<div class="cat"><div class="kv"><b style="text-align:left">${n}</b><span style="color:var(--ink)">${money(a)}</span></div><div class="cbar"><i class="${bk?'bk':'qt'}" style="width:${Math.min(100,(bk||q||0)/a*100)}%"></i>${q&&q>a?'<em></em>':''}</div><small class="${q&&q>a?'over':''}">${t}${q&&q>a?` · ${money(q-a)} over`:''}</small></div>`).join('')}</div>`,{dockP:'Ask May about the budget…',tab:'budget'})}},
+plan:{g:'app',label:'Plan',why:'A fifth tab, for now. A rough timeline working back from the date, or from “sometime in 2028” if there isn’t one yet. It fills in as decisions are made, and holds the later things (hen do, beauty plan, honeymoon) so Today stays uncluttered. Built from the onboarding answers.',
+ r:()=>{const P=planModel(),d=wedDate();return shell(`<div class="hdr"><h2>Plan</h2></div><p class="sub">Working back from ${esc(d.lab)}.${d.exact?'':' It gets more exact once you pick a date.'} I’ll fill this in as you decide things.</p>
+ <div class="legend2">${['action','task','decide','info','idea'].map(tt).join('')}</div>
+ <div class="tl">${P.map((ph,i)=>`<div class="ph ${i<2?'now':''}"><div class="phh"><b>${esc(ph.lab)}</b>${ph.when?`<span>${esc(ph.when)}</span>`:''}</div>${ph.items.map(planRow).join('')}</div>`).join('')}</div>`,{dockP:'Ask May about the plan…',tab:'plan'})}},
+budgetSetup:{g:'app',label:'Budgeting session',why:'A to-do on the first Today. Once where and when are set, May pulls rough local estimates for each category, suggests a split, and the couple drags each one to what they want to spend. The total updates against their figure as they go. Estimates here are illustrative.',
+ r:()=>{if(!S.bs){const tg=bsTarget(),lo=EST.reduce((a,e)=>a+e[1],0),hi=EST.reduce((a,e)=>a+e[2],0),f=Math.max(0,Math.min(1,(tg-lo)/(hi-lo)));S.bs=EST.map(e=>Math.round((e[1]+(e[2]-e[1])*f)/100)*100)}
+ return shell(`${back('budget','Budget')}<h1 class="big" style="font-size:28px">Budgeting session</h1>
+ <div class="note"><div class="who">${face('thinking',28)}May</div>For ${esc(pk('where','London'))}, ${esc(wedDate().lab)}, about ${esc((pk('people','120').match(/\d+/)||['120'])[0])} guests, here’s what couples usually spend. I’ve suggested a split that fits your figure. Drag anything to what feels right.</div>
+ <div class="card" id="bstot">${bsTotals()}</div>
+ <div>${EST.map(([n,lo,hi,note],i)=>`<div class="cat"><div class="kv"><b style="text-align:left">${n}</b><b id="bsv${i}">${money(S.bs[i])}</b></div><input type="range" min="${Math.round(lo*0.6/100)*100}" max="${hi+1000}" step="100" value="${S.bs[i]}" data-range="bs" data-i="${i}" aria-label="${n}"><small>Usually ${money(lo)} to ${money(hi)}${note?' · '+note:''}</small></div>`).join('')}</div>
+ <p class="sub" style="font-size:12px">Prototype estimates only. In the real app May would use local quotes and price data, and update them as real quotes come in.</p>
+ <div class="btns"><button class="btn" data-bssave>Save as our budget</button><button class="btn ghost" data-bsreset>Reset to May’s split</button></div>`,{dockP:'Ask May about a category…',tab:'budget'})}},
+capture:{g:'app',label:'May in the room',why:'May can listen in. Record a call with a vendor, or add photos and videos from a venue tour, and May keeps the details on the right vendor’s page, so you never have to repeat yourself. Recording always starts with letting the other person know.',
+ r:()=>shell(`${back('today','Back')}<h1 class="big" style="font-size:28px">May in the room</h1><p class="sub">Record a call with a vendor, or add photos and videos from a visit. I’ll keep the details so you don’t have to repeat them.</p>
+ <div class="card"><b style="font-size:17px;display:block">Record a call</b>
+ ${S.rec==='on'?`<div class="center" style="margin-top:6px"><div class="ring rec">${face('listening',90)}</div><p style="margin:8px 0 0;font-weight:600" id="rtime">Recording · 0:${String(S.sec).padStart(2,'0')}</p></div><div class="tint" id="rnotes" style="font-size:14px"><b style="display:block;font-size:12px;color:var(--soft)">May is noting</b></div><button class="btn" style="width:100%" data-rec="stop">Stop and save</button>`
+ :S.rec==='done'?`<div class="note fade"><div class="who">${face('celebrating',28)}Saved to Glow & Co</div><ul class="plain" style="font-size:14px"><li>Touch-ups until 2pm: £80. Lauren will hold that price until Friday</li><li>They can start at 7:30am if you need</li><li>Deposit is £300 by bank transfer</li></ul></div><div class="btns"><button class="btn sm" data-go="glow">See Glow & Co</button><button class="btn ghost sm" data-rec="reset">Record another</button></div>`
+ :`<p class="sub" style="margin-top:4px">Who’s it with?</p><div class="chips"><span class="chip sm on">Glow & Co</span><span class="chip sm">Brunswick House</span><span class="chip sm">Ffion Hale</span></div>
+ <div class="tint" style="font-size:14px">Let them know first. I can say it for you at the start: <i>“Just so you know, I’m recording so my AI planning assistant can take notes.”</i></div><button class="btn" style="width:100%" data-rec="start">Start recording</button>`}</div>
+ <div class="card"><div class="kv"><b style="font-size:17px;text-align:left">From a visit</b><button class="link" style="min-height:0;font-size:13px" data-toast="In the real app you’d pick photos and videos from your camera roll.">+ Add</button></div>
+ <p style="margin:0;font-size:14px">Brunswick House tour · 14 Nov · 14 photos, 2 videos</p>
+ <div class="thumbs">${['Cellar','Garden','Bar','Loading bay','Long room','Video: first dance spot'].map((t,i)=>`<div>${pairPic(t,i+1)}<span>${t}</span></div>`).join('')}</div>
+ <p class="sub" style="font-size:13px">I tagged each one by room. Ask me things like “where did the band set up?” or “show me the cellar next to Studio 9”.</p></div>`,{dockP:'Ask May about a call or visit…',tab:'vendors'})},
+draftRelease:{g:'app',label:'Draft: let the date go',why:'Most vendors never hear back once a couple goes elsewhere, so they hold dates and chase. A kind, clear release frees the date to rebook. May helps vendors as well as couples: it fills a gap, and doesn’t take anything away from them.',
+ r:()=>{const live=S.drafts.find(d=>d.id==='release');return shell(`${back('drafts','Drafts')}<h1 class="big" style="font-size:28px">Let the date go</h1>
+ <div class="mail"><div class="kv"><span>To</span>Lauren Hughes, Glow & Co</div><div class="kv" style="border-bottom:1px solid var(--line);padding-bottom:10px"><span>Subject</span>Re: Bridal hair and makeup, 14 May 2027</div>
+ <div style="margin-top:14px">${RELEASE_BODY.map(p=>`<p>${p}</p>`).join('')}</div></div>
+ <div class="note"><div class="who">${face('happy',28)}Why send this</div><ul class="plain" style="font-size:14px"><li>Most vendors never hear back. Lauren can offer 14 May to another couple straight away</li><li>No reason needed, and no chasing for either of you</li><li>Leaves the door open if you need someone later</li></ul></div>
+ ${live?`<div class="btns"><button class="btn ghost" data-go="drafts">Not now</button><button class="btn" data-send="release">Send</button></div>`:'<div class="tint"><b>Sent.</b> Lauren can rebook the date.</div>'}`,{tab:'drafts'})}}
+};
+
+/* ---------- Call screen (shared by onboarding and the app) ---------- */
+const CAPS={onb:[['may','Tell me what you picture. A big party, a tiny elopement, somewhere sunny…','happy'],['you','Something relaxed, probably London. Really good food, and lots of dancing.','listening'],['may','Love that. Dancing tells me a lot. I’ll add relaxed, London and great food to your notes.','happy']],
+ app:[['you','…and the band should start after the speeches, not during dinner.','listening'],['may','Got it. I’ll tell Lumière Trio and The Night Owls the first set starts around 9pm.','happy'],['you','Also I’d rather spend more on flowers than favours. And Josh’s mum only wants her hair done.','listening'],['may','Noted, all three. I’ll play them back before I change anything.','thinking']]};
+let callTimer=null;
+function callScreen(mode){
+ const lines=CAPS[mode];S.call=0;
+ setTimeout(()=>tick(mode,lines),600);
+ return `<div class="scr call fade" style="padding-top:40px"><div class="center"><div class="ring" id="ring">${face('listening',180)}</div><h2 style="font-size:28px;margin:16px 0 0">May</h2><p id="ctime" style="color:#c9d8ea;margin:4px 0 0">Listening · 0:00</p>
+ <div class="caps" id="caps" aria-live="polite"><p style="color:#c9d8ea;font-size:12px;font-weight:600;margin-bottom:10px">Live captions</p></div>
+ <div class="ctl"><button data-toast="Muted. May can’t hear you."><i>🔇</i>Mute</button><button data-go="${mode==='onb'?'onb':'talk'}" data-talkfromcall><i>⌨</i>Type</button><button class="end" data-endcall="${mode}"><i>✕</i>End call</button></div></div></div>`;
+}
+function tick(mode,lines){
+ clearInterval(callTimer);let sec=0,k=0;const t=$('#ctime');
+ callTimer=setInterval(()=>{const T=$('#ctime');if(!T){clearInterval(callTimer);return}sec++;T.textContent=`${lines[Math.min(k,lines.length-1)]?.[0]==='you'?'Listening':'Talking'} · 0:${String(sec).padStart(2,'0')}`;
+  if(sec%2===0&&k<lines.length){const [who,txt,ex]=lines[k++];const c=$('#caps');if(c){c.insertAdjacentHTML('beforeend',`<p class="${who==='you'?'you':''} fade">${who==='you'?'You':'May'}: ${esc(txt)}</p>`);$('#ring').innerHTML=face(ex,180)}}},1000);
+}
+
+/* ---------- Talk to May sheet ---------- */
+function openTalk(seed){
+ const sh=$('#sheet');
+ sh.innerHTML=`<div class="status" style="visibility:hidden"><span>9:41</span></div><div class="hdr" style="padding:0 20px"><h2>May</h2><button class="link" id="closeTalk">Done</button></div><p class="sub" style="padding:0 20px">Your wedding planner · knows your brief, venue rules and every vendor thread</p><div class="msgs" id="msgs"></div>
+ <div class="chips" style="padding:0 16px 10px" id="sugg">${['What’s next on my list?','Who hasn’t replied?','Compare hair and makeup','Find us a coach'].map(s=>`<button class="chip sm" data-say="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ <form class="compose" id="cf"><input id="ci" placeholder="Message May…" aria-label="Message May" autocomplete="off"><button class="mic" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>`;
+ sh.classList.add('open');renderChat();
+ if(seed)setTimeout(()=>say(seed),250);
+}
+function renderChat(){const m=$('#msgs');if(!m)return;m.innerHTML=S.chat.map(c=>c.me?`<div class="me">${esc(c.t)}</div>`:`<div class="her">${face(c.ex||'happy',26)}<div>${c.html||esc(c.t)}</div></div>`).join('');m.scrollTop=m.scrollHeight}
+function reply(text){
+ const t=text.toLowerCase();
+ if(/one coach|perfect/.test(t))return [{html:`Here’s what I’ll ask for. I’ve added Brunswick House’s drop-off rule so nobody quotes for parking.<div class="card" style="margin-top:10px;color:var(--ink)"><p class="eyebrow" style="margin:0">Coach brief</p>${[['When','Fri 14 May, 3:45pm'],['Guests','60, one coach'],['To','Brunswick House, Vauxhall'],['Venue rule','Drop-off only']].map(([a,b])=>`<div class="kv"><span>${a}</span><b>${b}</b></div>`).join('')}<div class="btns"><button class="btn sm" data-findco>Find companies</button><button class="btn ghost sm" data-say="Change something">Change something</button></div></div>`}];
+ if(/coach|bus|transport/.test(t))return [{t:'Yes. Your ceremony ends around 3:30pm, so I’d plan pick-up at 3:45. Does that work?',quick:['Perfect. One coach if it fits everyone.']}];
+ if(/change something/.test(t))return [{t:'Of course. What should I change: the time, the number of people, or where it picks up?'}];
+ if(/next|list/.test(t))return [{t:`Three things, in order: ${S.drafts.find(d=>d.id==='glow')?'reply to Glow & Co before Friday so you keep 14 May, ':''}${S.drafts.find(d=>d.id==='coach')?'approve the 4 coach enquiries, ':''}and pick a band once Lumière Trio reply.`}];
+ if(/repl/.test(t))return [{t:'Two hair and makeup people: Rosie Lane Hair (asked 26 Nov, I’ll chase tomorrow) and Bridal Studio London (only an auto-reply so far). Lumière Trio too, but I chased them this morning.'}];
+ if(/compare|hair/.test(t))return [{html:'I’ve lined up all four, matched to your party. <button class="btn sm" style="margin-top:8px" data-go="compare" data-closetalk>Open the comparison</button>'}];
+ if(/pick/.test(t))return [{t:'Glow & Co. They’re £60 more than Petal Room on paper, but Petal Room’s total has a £60 error, so they’re really the same. Glow & Co include travel, have worked at Brunswick House, and are holding your date. I’d book them.',ex:'thinking'}];
+ if(/guest numbers/.test(t))return [{t:'Here’s an idea: make it a night in. Order a takeaway, open the shared list I’ve set up, and add names together. I’ll keep count, sort people into circles, and show what each extra table costs. Want me to put it in your calendars?',quick:['Yes, this Friday','Maybe the weekend']}];
+ if(/this friday|weekend/.test(t))return [{t:'Done. I’ve sent you both an invite: “Guest list night”. Bring snacks.',ex:'celebrating'}];
+ if(/explore venues/.test(t))return [{html:'Here are three to start with, all fitting your feel and numbers. Tap the ones you like and I’ll ask them about spring dates.<div class="card" style="margin-top:10px;color:var(--ink)">'+[['Brunswick House','Vauxhall · 140 guests · £££'],['The Grain Store','King’s Cross · 160 guests · ££'],['Petersham Nurseries','Richmond · 120 guests · £££']].map(([a,b])=>`<div class="kv"><b style="text-align:left">${a}</b><span>${b}</span></div>`).join('')+'</div>'}];
+ if(/who’s who/.test(t))return [{t:'Lovely. Start with whoever comes up most: parents, the wedding party, anyone helping you plan. Names and one line each is plenty.'}];
+ if(/coordinator/.test(t))return [{t:'Quick version: a full planner runs everything from now. A day-of coordinator takes over in the last month and runs the day itself, usually £800 to £1,500 in London. Lots of couples pair me with a day-of coordinator. Want me to find a few?'}];
+ if(/decide|narrow|work out|build|style/.test(t))return [{t:'Let’s do it. One question at a time, and you can stop whenever you like. First: what matters most to you here?'}];
+ if(/cover|else/.test(t))return [{t:'Three ways: take £300 from favours, take it from your £600 buffer, or ask Ffion for 6 hours instead of 8, which she quoted at £2,750. I’d ask Ffion first, then use favours.',ex:'thinking'}];
+ if(/band set up|cellar|tour/.test(t))return [{t:'In the long room, by the bay window. It’s in photos 6 and 7 from your 14 Nov tour, and the venue manager said the cellar can’t take a full drum kit.'}];
+ if(/budget|money|afford/.test(t))return [{html:'You’ve booked £16,700 of £32,000. Your favourite quotes would add £6,540, which leaves £8,760 free. <button class="btn sm" style="margin-top:8px" data-go="budget" data-closetalk>Open the budget</button>'}];
+ if(/rule/.test(t))return [{t:'What’s the rule, and where did you hear it? I’ll add it to the brief and carry it into every vendor email from now on.'}];
+ return [{t:'Got it. I’ve added that to what I know, and I’ll use it from now on. Anything else?'}];
+}
+function say(text){
+ if(!text.trim())return;S.chat.push({me:1,t:text});renderChat();
+ const m=$('#msgs');m.insertAdjacentHTML('beforeend',`<div class="her" id="typ">${face('thinking',26)}<div class="typing"><span></span><span></span><span></span></div></div>`);m.scrollTop=m.scrollHeight;
+ setTimeout(()=>{$('#typ')?.remove();const r=reply(text);r.forEach(x=>S.chat.push(x));renderChat();const q=r[r.length-1].quick;$('#sugg').innerHTML=(q||['What’s next on my list?','Who hasn’t replied?','Which would you pick?']).map(s=>`<button class="chip sm" data-say="${esc(s)}">${esc(s)}</button>`).join('');save()},900);
+}
+
+/* ---------- Router and events ---------- */
+let cur='onb',recTimer=null;
+const OLD={welcome:'onb',path:'onb',feel:'onb',game:'onb',basics:'onb',steer:'onb',role:'onb',inbox:'onb',writing:'onb',playback:'onb'};
+function go(id){
+ if(id==='talk'){openTalk();return}
+ if(id==='band'||id==='vtoast'){toast('That screen isn’t in this prototype yet.','thinking');return}
+ id=OLD[id]||id;if(!SCREENS[id])id='onb';
+ if(id==='onb'&&!S.o.log.length&&!S.o.busy){cur='onb';onbStart();if(cur==='onb'&&$('#thread'))return}
+ if(cur!==id)clearInterval(callTimer);
+ cur=id;if(id!=='capture'||S.rec!=='on')clearInterval(recTimer);
+ $('#sheet').classList.remove('open');
+ $('#view').innerHTML=SCREENS[id].r();
+ const th=$('#thread');if(th)th.scrollTop=th.scrollHeight;
+ const p=$('#phone');p.classList.toggle('dark-call',id==='call'||id==='callOnb');
+ $('#notes').innerHTML=`<h2>${esc(SCREENS[id].label)}</h2><div class="why"><b>What this screen is for</b>${esc(SCREENS[id].why)}</div><ul><li>Sample content uses Sam’s wedding as a case study, with made-up vendors.</li><li>Your taps are remembered in this browser. Use “Start again” to reset.</li></ul>`;
+ document.querySelectorAll('.jump button').forEach(b=>b.setAttribute('aria-current',(b.dataset.go||'')===id||(id==='onb'&&b.dataset.ff&&ST[S.o.i]&&chapOf(S.o.i)===b.dataset.ff)));
+ if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
+ save();
+}
+function chapOf(i){for(let k=i;k>=0;k--)if(ST[k].chap)return ST[k].id;return 'hello'}
+let tTimer;function toast(msg,ex="happy"){const t=$("#toast");t.innerHTML=face(ex,30)+"<span>"+esc(msg)+"</span>";t.classList.add("show");clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+const REC_NOTES=['Touch-ups until 2pm: £80','Lauren will hold that price until Friday','They can start at 7:30am if needed','Deposit: £300 by bank transfer'];
+function recTick(){clearInterval(recTimer);recTimer=setInterval(()=>{if(cur!=='capture'||S.rec!=='on'){clearInterval(recTimer);return}S.sec++;const t=$('#rtime');if(t)t.textContent='Recording · 0:'+String(S.sec).padStart(2,'0');const n=$('#rnotes');if(n&&S.sec%2===0&&S.sec/2<=REC_NOTES.length)n.insertAdjacentHTML('beforeend',`<div class="fade">· ${esc(REC_NOTES[S.sec/2-1])}</div>`)},1000)}
+
+$('#jOnb').innerHTML=ST.filter(s=>s.chap).map(s=>`<button data-ff="${s.id}">${esc(s.chap)}</button>`).join('')+`<button data-go="callOnb">First planning session</button><button data-go="first">First Today</button>`;
+$('#jApp').innerHTML=Object.entries(SCREENS).filter(([,s])=>s.g==='app').map(([k,s])=>`<button data-go="${k}">${esc(s.label)}</button>`).join('');
+$('#reset').onclick=()=>{S=fresh();save();cur='';go('onb')};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-sl],[data-go]');if(!b)return;const d=b.dataset;
+ if(d.stop!==undefined)e.stopPropagation();
+ if(d.closetalk!==undefined)$('#sheet').classList.remove('open');
+ if(d.toast){toast(d.toast);return}
+ if(d.say){say(d.say);return}
+ /* onboarding chat */
+ if(d.ff){ffTo(d.ff);return}
+ if(d.a!==undefined){if(S.o.busy)return;answer(d.a);if(cur==='onb')go('onb');return}
+ if(d.m!==undefined){const v=d.m,sel=S.o.sel;if(v==='Not sure yet'||v==='Not sure yet')S.o.sel=sel.includes(v)?[]:[v];else{S.o.sel=sel.filter(x=>x!=='Not sure yet');S.o.sel=sel.includes(v)?S.o.sel.filter(x=>x!==v):[...S.o.sel,v]}go('onb');return}
+ if(d.mdone!==undefined){if(S.o.busy)return;answer(S.o.sel.slice());go('onb');return}
+ if(d.pick&&cur==='onb'){if(S.o.busy)return;const p=PAIRS[S.pair];const lab=d.pick==='both'?p[0]:d.pick==='neither'?'Neither':d.pick;S.pickLog=S.pickLog||[];S.pickLog[S.pair]=d.pick==='both'?'Both':lab;if(d.pick!=='neither')S.picks.push(d.pick==='both'?p.join(' and '):lab);S.pair++;if(S.pair>=PAIRS.length){S.pair=0;nextStep(ST[S.o.i].on())}go('onb');return}
+ /* app */
+ if(d.findco!==undefined){if(!S.drafts.find(x=>x.id==='coach'))S.drafts.unshift(freshDrafts()[0]);S.chat.push({t:'Done. I found 4 companies who’ve driven to Brunswick House, and drafted an enquiry to each. They’re waiting in Drafts. Nothing sends until you say so.',ex:'celebrating'});renderChat();save();setTimeout(()=>go('drafts'),1400);return}
+ if(d.talk!==undefined){openTalk(d.talk||'');return}
+ if(b.id==='closeTalk'){$('#sheet').classList.remove('open');if(cur==='call')go('today');return}
+ if(d.talkfromcall!==undefined&&cur==='call'){clearInterval(callTimer);go('today');openTalk();return}
+ if(d.endcall){clearInterval(callTimer);if(d.endcall==='onb'){clearInterval(sessTimer);endSession()}else go('after');return}
+ if(d.go){go(d.go);return}
+ if(d.set){S[d.set]=+d.v;go(cur);toast('Saved. May will use this from now on.');return}
+ if(d.steer){S.steer[d.steer]=!S.steer[d.steer];go(cur);return}
+ if(d.act){S.acts[d.act]=S.acts[d.act]?0:1;go(cur);return}
+ if(d.doacts!==undefined){S.callDone=true;S.did.unshift(['Updated your plan from tonight’s call','just now']);toast('Done. I’ve updated your plan.','celebrating');go('today');return}
+ if(d.gifts!==undefined){S.giftsEarly=!S.giftsEarly;$('#fout').innerHTML=forecastOut();save();return}
+ if(d.bssave!==undefined){S.budgetSet=true;if(S.p.money?.s!=='known')S.p.money={v:'About '+money(Math.round(S.bs.reduce((a,b)=>a+b,0)/1000)*1000),s:'known'};S.did.unshift(['Set up your budget in a session with you','just now']);toast('Saved. I’ll track every quote against these.','celebrating');go('budget');return}
+ if(d.bsreset!==undefined){S.bs=null;go('budgetSetup');return}
+ if(d.swap){S.swap=d.swap==='undo'?'':d.swap;if(d.swap==='yes'){S.did.unshift(['Moved £300 from favours to the photographer','just now']);toast('Swapped. Ffion fits your budget now.','celebrating')}go('budget');return}
+ if(d.rec){if(d.rec==='start'){S.rec='on';S.sec=0;go('capture');recTick()}else if(d.rec==='stop'){S.rec='done';clearInterval(recTimer);S.did.unshift(['Saved notes from your call with Glow & Co','just now']);go('capture')}else{S.rec='';go('capture')}return}
+ if(d.release!==undefined){S.released=true;S.drafts=S.drafts.filter(x=>x.id!=='glow');if(!S.drafts.find(x=>x.id==='release'))S.drafts.unshift({id:'release',t:'Let Glow & Co know 14 May is free',d:'A kind note so Lauren can offer the date to another couple.'});go('draftRelease');return}
+ if(d.sl){if(e.target.closest('[data-stop]'))return;S.shortlist=S.shortlist.includes(d.sl)?S.shortlist.filter(x=>x!==d.sl):[...S.shortlist,d.sl];go(cur);return}
+ if(d.send){const dr=S.drafts.find(x=>x.id===d.send);if(!dr)return;S.drafts=S.drafts.filter(x=>x.id!==d.send);S.sent.unshift({t:dr.t,w:'Just now · you sent it'});S.did.unshift([dr.t.replace(/^Reply/,'Replied').replace(/^Enquiry/,'Sent enquiry').replace(/^Say/,'Said').replace(/^Let Glow & Co know/,'Told Glow & Co'),'just now']);
+  toast(d.send==='glow'?'Sent. I’ll watch for Lauren’s deposit details.':d.send==='coach'?'Sent all 4. I’ll chase on Friday if it’s quiet.':d.send==='release'?'Sent. Lauren can rebook the 14th now.':'Sent. That thread is closed kindly.','celebrating');go(cur==='draftGlow'||cur==='draftRelease'?'drafts':cur);return}
+ if(d.tweak){if(d.tweak==='undo'){S.glowEdits=[];S.glowBody=GLOW_BODY.slice()}else if(!S.glowEdits.includes(d.tweak)){S.glowEdits.push(d.tweak);
+  if(d.tweak==='short')S.glowBody=['Hi Lauren,','Yes please to the 14th! 12 Feb at 10am is perfect for the trial. Could you send the deposit details?','Thanks,<br>Sam'];
+  if(d.tweak==='formal')S.glowBody=S.glowBody.map(p=>p.replace('Hi Lauren,','Dear Lauren,').replace('Thank you so much for holding the 14th for us. We’d love to go ahead!','Thank you for holding Friday 14 May for us. We would like to confirm the booking.').replace('Thanks again,','Kind regards,').replace('Thanks,','Kind regards,'));
+  if(d.tweak==='touch')S.glowBody.splice(S.glowBody.length-1,0,'One more thing: could we add touch-ups until 2pm? I saw that’s £80 extra.')}go(cur);return}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.range==='fg'){S.fg=+t.value;const v=+t.value;$('#fgv').textContent=t.value;$('#fout').innerHTML=forecastOut();save()}
+ if(t.dataset.range==='bs'){S.bs[+t.dataset.i]=+t.value;$('#bsv'+t.dataset.i).textContent=money(+t.value);$('#bstot').innerHTML=bsTotals();save()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sl],div[data-go]')){e.preventDefault();e.target.click()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&SCREENS[h])go(h)});
+{const h=location.hash.slice(1);go(SCREENS[h]||OLD[h]?h:'onb');if(cur==='capture'&&S.rec==='on')recTick()}
+}
+</script>
+</body>
+</html>
