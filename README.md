@@ -23,6 +23,7 @@ Use the panel on the left (on desktop) to jump to any part. "Start again" resets
 - **Task types:** Action needed, Task, Decide or talk about, For info, Later.
 - **Vendor touches:** "Let the date go" release emails, and May in the room for recorded vendor calls and venue tour photos.
 - **AI disclosure:** May always says she is an AI.
+- **May herself** is the `<may-avatar>` web component (a lavender halftone portrait whose dots animate), inlined in `index.html`. Its states are idle, listening, thinking, ok and pointing.
 
 `palettes.html` is the colour exploration behind the chosen palette:
 - white background
