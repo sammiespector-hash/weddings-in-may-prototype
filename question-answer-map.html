@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weddings in May · Object map</title>
+<title>Weddings in May · Question x answer map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -117,8 +117,8 @@ body.focus path.w:not(.hot){opacity:.04}
 <header class="top">
  <div class="row1">
   <div>
-   <a class="back" href="index.html">‹ Back to the prototype</a>
-   <h1>Object map</h1>
+   <a class="back" href="index.html" target="_top">‹ All files</a>
+   <h1>Question x answer map</h1>
    <p class="sub">Every onboarding question on the left, every moment it can change on the right. Pick answers, or a preset route, to see which lines light up and what the couple would actually see. Names show as placeholders (<span class="tok">Partner 1</span>, <span class="tok">Partner 2</span>, <span class="tok">Family member</span>), filled in from the names answer. Hover anything to trace it. Click a moment to mark whether it’s designed.</p>
   </div>
   <div class="stats">
@@ -141,7 +141,7 @@ body.focus path.w:not(.hot){opacity:.04}
  <div class="mid"></div>
  <div class="col" id="mcol"><p class="colh">What changes</p></div>
 </div>
-<p class="foot">Built from the prototype’s onboarding as of 16 Dec 2026, including the elopement and micro wedding path. When a question, answer or screen changes in the prototype, update the lists at the top of this file’s script. Design status and notes are saved in this browser only.</p>
+<p class="foot">Built from Prototype 1’s onboarding (frozen 16 Dec 2026), including the elopement and micro wedding path. When a question, answer or screen changes in the prototype, update the lists at the top of this file’s script. Design status and notes are saved in this browser only.</p>
 
 <div class="panel" id="panel"></div>
 
@@ -450,7 +450,7 @@ function render(){
  h='<p class="colh">What changes</p>';let lastS='';
  M.forEach(([s,g,list])=>{
   if(surfF!=='all'&&surfF!==s)return;
-  if(s!==lastS){h+=`<div class="surf"><span class="sw" style="background:${SURF[s].c}"></span>${esc(SURF[s].l)}<a href="index.html#${SURF[s].scr}" target="_blank">Open ↗</a></div>`;lastS=s}
+  if(s!==lastS){h+=`<div class="surf"><span class="sw" style="background:${SURF[s].c}"></span>${esc(SURF[s].l)}<a href="prototype-1.html#${SURF[s].scr}" target="_blank">Open ↗</a></div>`;lastS=s}
   h+=`<div class="sub2">${esc(g)}</div>`;
   list.forEach(([id])=>{const m=MO[id],st=STATUS[id]?.s;
    h+=`<button class="mo ${L.has(id)?'lit':'dim'} ${focusId===id?'sel':''}" style="--c:${SURF[s].c}" data-m="${id}" id="m-${id}"><span class="port"></span><span class="t">${tk(m.l)}${m.pre?' <span class="pre">· preset only</span>':''}</span>${st?`<span class="st ${st}">${{done:'Designed',work:'Needs work'}[st]}</span>`:''}</button>`});
@@ -512,7 +512,7 @@ function showPanel(id){
  <div class="lbl">Reached from</div><ul>${from.length?from.map(f=>`<li class="${f.k}">${tk(f.t)} <span style="color:var(--soft)">· ${esc(f.q)}</span>${f.k?' (only via the preset today)':''}</li>`).join(''):'<li>Every route</li>'}${pre?`<li>The “${esc(pre[1])}” preset</li>`:''}</ul>
  <div class="lbl">Design status</div><div class="seg">${[['','Not reviewed'],['done','Designed'],['work','Needs work']].map(([k,l])=>`<button class="${(st.s||'')===k?'on':''}" data-st="${k}">${l}</button>`).join('')}</div>
  <div class="lbl">Notes</div><textarea id="stNote" placeholder="What needs to change here?">${esc(st.n||'')}</textarea>
- <a class="open" href="index.html#${m.pre?'fork-'+m.pre:m.scr}" target="_blank">Open in the prototype ↗</a>`;
+ <a class="open" href="prototype-1.html#${m.pre?'fork-'+m.pre:m.scr}" target="_blank">Open in Prototype 1 ↗</a>`;
  P.classList.add('show');
 }
 
