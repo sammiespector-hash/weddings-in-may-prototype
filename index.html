@@ -56,7 +56,6 @@ a{color:inherit}
 <aside class="side">
  <div class="file"><b>Weddings in May</b><small>Prototypes and explorations · Sam and Harjit</small></div>
  <div id="pages"></div>
- <div class="sec"><h3>To build next</h3><ul class="todo" id="todo"></ul></div>
 </aside>
 <main class="main">
  <div class="bar"><b id="bt"></b><span class="sub" id="bs"></span><a id="open" href="#" target="_blank">Open full page ↗</a></div>
@@ -67,31 +66,25 @@ a{color:inherit}
 const FIGJAM='https://www.figma.com/board/TZxzZryPE2pfG3O8HtlvRH/Weddings-in-May?node-id=125-458';
 const SECTIONS=[
  ['Prototypes',[
-  ['p2','prototype-2.html','Prototype 2','Branched from 1 on 16 Dec. New work goes here.','work','Working'],
-  ['p1','prototype-1.html','Prototype 1','Everything up to 16 Dec, frozen as it was.','frozen','Frozen 16 Dec'],
+  ['p2','prototype-2.html','Prototype 2','Branched from 1 on 16 Dec. New work goes here.','work','16 Dec'],
+  ['p1','prototype-1.html','Prototype 1','Everything up to 16 Dec, frozen as it was.','frozen','16 Dec'],
   ['p0','prototype-0-baseline.html','Baseline','The first build from the wireframes.','frozen','15 Dec']]],
  ['Explorations',[
-  ['map','question-answer-map.html','Question x answer map','Every onboarding answer and what it changes. Built from Prototype 1.','explore','16 Dec'],
-  ['views','one-data-many-views.html','One data point, many views','Plan, Vendors and Budget as views of one set of data.','explore','16 Dec'],
+  ['objmap','wedding-object-map.html','Object map','The wedding as cards: what sits inside each one, what links out, and the jobs each one builds.','explore','16 Dec'],
   ['timeline','timeline-from-the-day.html','Timeline from the day','Start with the day, add things, and the plan grows backwards.','explore','16 Dec'],
-  ['cards',FIGJAM,'Object cards (FigJam)','Cards on a table: what kind of thing is each object?','ext','Exercise']]],
- ['Design',[
+  ['cards',FIGJAM,'Object cards (FigJam)','Cards on a table: what kind of thing is each object?','ext','16 Dec']]],
+ ['Archive',[
+  ['map','question-answer-map.html','Question x answer map','The first object map: every onboarding answer and what it changes. Built from Prototype 1.','frozen','16 Dec'],
+  ['views','one-data-many-views.html','One data point, many views','Plan, Vendors and Budget as views of one set of data.','frozen','16 Dec'],
   ['palette','palettes.html','Colour palette','The palette options and the one we chose.','frozen','15 Dec']]]
 ];
-const TODO=[
- ['Elopement path','Started in Prototype 1. Needs its own timeline and questions.'],
- ['Hotel accommodation','Room blocks, booking links, release dates.'],
- ['Changing names','Who’s changing, and the admin after the day.'],
- ['Wedding party','Who they are, what they need, hen and stag dos.'],
- ['Object model','Run the FigJam card exercise, then make it a page here.']];
 const ALL=SECTIONS.flatMap(s=>s[1]);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ICON={work:'◇',frozen:'▢',explore:'◎',ext:'↗'};
 function show(id){
  const p=ALL.find(x=>x[0]===id)||ALL[0];
- $('#pages').innerHTML=SECTIONS.map(([h,ps])=>`<div class="sec"><h3>${esc(h)}</h3>${ps.map(([k,f,n,d,t,l])=>`<button class="pg ${k===p[0]?'on':''}" data-p="${k}"><span class="ic">${ICON[t]}</span><span class="t"><b>${esc(n)}</b><small>${esc(d)}</small></span><span class="tag t-${t}">${esc(l)}</span></button>`).join('')}</div>`).join('');
- $('#todo').innerHTML=TODO.map(([t,s])=>`<li><span>${esc(t)}<small>${esc(s)}</small></span></li>`).join('');
+ $('#pages').innerHTML=SECTIONS.map(([h,ps])=>`<div class="sec"><h3>${esc(h)}</h3>${ps.map(([k,f,n,d,t,l])=>`<button class="pg ${k===p[0]?'on':''}" data-p="${k}"><span class="ic">${ICON[t]}</span><span class="t"><b>${esc(n)}</b></span><span class="tag t-${t}">${esc(l)}</span></button>`).join('')}</div>`).join('');
  $('#bt').textContent=p[2];$('#bs').textContent=p[3];$('#open').href=p[1];$('#fl').textContent=p[2];
  $('#frame').innerHTML=p[4]==='ext'?`<div class="ext"><div><h2>${esc(p[2])}</h2><p>This one lives in FigJam, so you and Harjit can move the cards around together. Each card is one object. Group them, stack them, and decide which ones belong inside others.</p><a href="${p[1]}" target="_blank">Open in FigJam ↗</a></div></div>`:`<iframe src="${p[1]}" title="${esc(p[2])}"></iframe>`;
  if(location.hash.slice(1)!==p[0])history.replaceState(null,'','#'+p[0]);

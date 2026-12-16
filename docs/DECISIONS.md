@@ -21,7 +21,8 @@ These come from Sam's three rounds of feedback on the prototype.
 - Money questions cover where the money comes from: savings, family, gift money (and how much they're relying on it) and credit.
 
 ## App
-- Tabs: Today, Vendors, Drafts, Budget, Plan. The sitemap may be redesigned later.
+- Tabs (Prototype 2, 16 Dec): Today, Plan, Vendors, Budget, Call May. Today is home. There is no Drafts tab: drafted emails and anything that needs action sit in Today's "Needs you", and Today shows the current stretch of the Plan in more detail. The persistent "Ask May anything" bar is gone from the tab screens; Call May is the fifth tab.
+- Vendors is one card per big thing in the wedding (venue, dinner, hair and makeup, photographer, flowers, band, coach, cake, invitations, outfits, rings, guest hotel rooms, teeth whitening). Cards are filled in once sorted and outlined while still to do. Each card holds contacts, details, money and what's next; enquiries are folded away inside, and actions surface on Today. "Vendors" is a working name.
 - "What May knows" (the brief) lives behind the profile avatar, not in the tabs. May keeps it up to date herself.
 - First Today has two parts:
   - This week: set up the inbox and settle the pillars, with where/venue last.
