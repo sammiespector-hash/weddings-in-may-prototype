@@ -314,7 +314,13 @@ div.pi[data-go]{cursor:pointer;border-color:var(--hero)}
 .capbar{flex:none;height:92px;padding:10px 24px 0;border-top:1px solid var(--line);display:flex;justify-content:center;background:light-dark(rgba(255,255,255,.7),rgba(15,24,36,.6))}
 .capbar .scap{min-height:0;font-size:15px;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .ctl.light{padding:10px 0 16px}
-@media(max-height:760px){.orb{width:160px;height:160px}.orb>div{transform:scale(.75)}}
+@media(max-height:760px){.orb{width:160px;height:160px}.orb .mav{width:140px!important;height:140px!important}.orb may-avatar{width:140px!important}}
+
+.qr .chip.other{border-style:dashed;color:var(--soft)}
+.qr .chip.micchip{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%;background:var(--plum);border-color:var(--plum);display:grid;place-items:center}
+.qr .chip.micchip svg{width:17px;height:17px}
+.typing-row{flex-wrap:nowrap}.typing-row .pillin{min-height:44px}
+.qr .chip.xchip{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%}
 </style>
 </head>
 <body>
@@ -721,7 +727,7 @@ function onbView(){
   return `<div class="mrow${first?' first':''}${m.wide?' wide':''}${fresh}"><span class="av">${first?face(m.ex||'happy',28):''}</span><div class="${m.html&&m.wide?'mcard':'mb'}">${m.html||esc(m.t)}</div></div>`}).join('');
  S.o.seen=S.o.log.length;
  const showP=S.o.i>=stepIx('four')||Object.keys(S.p).length;
- let qr='';
+ let qr='';const extra=`<button class="chip other" data-typeopen>${st?'Type an answer':'Ask May anything'}</button><button class="chip micchip" data-go="callOnb" aria-label="Talk to May instead">${micSvg}</button>`;
  if(!S.o.busy&&st){
   if(st.ui)qr=st.ui();
   else if(st.multi)qr=`<div class="qr">${st.opts().map(o=>`<button class="chip ${S.o.sel.includes(o)?'on':''}" data-m="${esc(o)}" aria-pressed="${S.o.sel.includes(o)}">${S.o.sel.includes(o)?'✓ ':''}${esc(o)}</button>`).join('')}<button class="chip go" data-mdone>${esc(S.o.sel.length?(st.done||'Done'):(st.none||'Skip'))}</button></div>`;
@@ -730,7 +736,7 @@ function onbView(){
  const out=`<div class="ohead">${face('happy',26)}<b>May</b><span>· your AI wedding planner</span><button class="link" data-ff="wrap" title="Skip to the end">Skip</button></div>
  ${showP?pillarsPanel():''}
  <div class="thread" id="thread"><div class="ohero">${face(S.o.busy?'thinking':'happy',150,S.o.log.length<2,true)}<h1>Hi, I’m May</h1></div>${log}${S.o.busy&&!(S.o.q[0]&&S.o.q[0].moment)?`<div class="mrow"><span class="av">${lastMe?face('thinking',28):''}</span><div class="mb typing"><span></span><span></span><span></span></div></div>`:''}</div>
- <div class="composer">${qr}<div class="inrow"><form class="pillin" id="of"><input id="oi" placeholder="${st?'Type, or tap an answer':'Ask May anything…'}" aria-label="Type your answer" autocomplete="off"><button class="send" type="submit" aria-label="Send">${sendSvg}</button></form><button class="mic" data-go="callOnb" aria-label="Talk to May instead">${micSvg}</button></div></div>`;
+ <div class="composer">${S.o.busy?'':S.o.typing?`<div class="qr typing-row"><form class="pillin" id="of"><input id="oi" placeholder="${st?'Type your answer':'Ask May anything…'}" aria-label="Type your answer" autocomplete="off"><button class="send" type="submit" aria-label="Send">${sendSvg}</button></form><button class="chip xchip" data-typeclose aria-label="Back to the answers">✕</button></div>`:qr.replace(/<\/div>\s*$/,extra+'</div>')||`<div class="qr">${extra}</div>`}</div>`;
  S.o.lastP='';return out;
 }
 
@@ -1155,7 +1161,9 @@ document.addEventListener('click',e=>{
  if(d.idone){const x=IDEAS.find(i=>i.id===d.idone);if(x)ideaPut(Object.assign({},x,{done:!x.done}));return}
  if(d.idel){ideaDel(d.idel);return}
  if(d.ff){S.fork='';ffTo(d.ff);return}
- if(d.a!==undefined){if(S.o.busy)return;answer(d.a);if(cur==='onb')go('onb');return}
+ if(d.typeopen!==undefined){S.o.typing=true;go('onb');setTimeout(()=>$('#oi')?.focus(),30);return}
+ if(d.typeclose!==undefined){S.o.typing=false;go('onb');return}
+ if(d.a!==undefined){if(S.o.busy)return;S.o.typing=false;answer(d.a);if(cur==='onb')go('onb');return}
  if(d.m!==undefined){const v=d.m,sel=S.o.sel;if(v==='Not sure yet'||v==='Not sure yet')S.o.sel=sel.includes(v)?[]:[v];else{S.o.sel=sel.filter(x=>x!=='Not sure yet');S.o.sel=sel.includes(v)?S.o.sel.filter(x=>x!==v):[...S.o.sel,v]}go('onb');return}
  if(d.mdone!==undefined){if(S.o.busy)return;answer(S.o.sel.slice());go('onb');return}
  if(d.pick&&cur==='onb'){if(S.o.busy)return;const p=PAIRS[S.pair];const lab=d.pick==='both'?p[0]:d.pick==='neither'?'Neither':d.pick;S.pickLog=S.pickLog||[];S.pickLog[S.pair]=d.pick==='both'?'Both':lab;if(d.pick!=='neither')S.picks.push(d.pick==='both'?p.join(' and '):lab);S.pair++;if(S.pair>=PAIRS.length){S.pair=0;nextStep(ST[S.o.i].on())}go('onb');return}
@@ -1187,7 +1195,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.range==='fg'){S.fg=+t.value;const v=+t.value;$('#fgv').textContent=t.value;$('#fout').innerHTML=forecastOut();save()}
  if(t.dataset.range==='bs'){S.bs[+t.dataset.i]=+t.value;$('#bsv'+t.dataset.i).textContent=money(+t.value);$('#bstot').innerHTML=bsTotals();save()}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sl],div[data-go]')){e.preventDefault();e.target.click()}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ideaf'){const t=$('#ideat'),v=t.value.trim();if(!v)return;if(!whoAmI()){toast('Pick Sam or Harjit first, so we know who wrote it.','thinking');return}ideaPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),who:whoAmI(),text:v.slice(0,2000),screen:cur,label:SCREENS[cur]?.label||cur,at:Date.now(),done:false});t.value='';return}if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ideaf'){const t=$('#ideat'),v=t.value.trim();if(!v)return;if(!whoAmI()){toast('Pick Sam or Harjit first, so we know who wrote it.','thinking');return}ideaPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),who:whoAmI(),text:v.slice(0,2000),screen:cur,label:SCREENS[cur]?.label||cur,at:Date.now(),done:false});t.value='';return}if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;S.o.typing=false;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&SCREENS[h])go(h)});
 {const h=location.hash.slice(1);go(SCREENS[h]||OLD[h]?h:'onb');if(cur==='capture'&&S.rec==='on')recTick()}
 }
