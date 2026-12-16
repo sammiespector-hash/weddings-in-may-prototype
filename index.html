@@ -305,6 +305,16 @@ div.pi[data-go]{cursor:pointer;border-color:var(--hero)}
 .idea{border-top:1px solid var(--line);padding:10px 0}.idea p{margin:4px 0;font-size:14px;white-space:pre-wrap}
 .idea .kv span{font-size:12px}.idea.done p{text-decoration:line-through;color:var(--soft)}
 .iact{display:flex;gap:14px}.iact .link{min-height:0;font-size:12px}
+
+/* voice session: captions in their own strip */
+.sbody{overflow:hidden;justify-content:flex-start;padding:10px 20px 4px;min-height:0}
+.sbody h2{margin:2px 0 6px}
+.orb{width:220px;height:220px;flex:0 1 auto;min-height:0}
+.affs{margin:6px 0 0;min-height:28px;max-height:64px;overflow:hidden}
+.capbar{flex:none;height:92px;padding:10px 24px 0;border-top:1px solid var(--line);display:flex;justify-content:center;background:light-dark(rgba(255,255,255,.7),rgba(15,24,36,.6))}
+.capbar .scap{min-height:0;font-size:15px;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.ctl.light{padding:10px 0 16px}
+@media(max-height:760px){.orb{width:160px;height:160px}.orb>div{transform:scale(.75)}}
 </style>
 </head>
 <body>
@@ -745,9 +755,9 @@ function sessionScreen(){
  return `<div class="sess fade"><div class="ohead"><span class="live"></span><b>First planning session</b><span id="stime">0:00</span></div>
  <div id="spanel">${pillarsPanel()}</div>
  <div class="sbody"><p class="eyebrow" style="margin:0">Now talking about</p><h2 id="stopic" class="fade">Getting to know you</h2>
- <div class="orb" id="orb"><i></i><i></i><i></i><div id="sface">${face('happy',230,true,true)}</div></div>
- <div class="affs" id="affs"></div>
- <div class="scap" id="scap" aria-live="polite"></div></div>
+ <div class="orb" id="orb"><i></i><i></i><i></i><div id="sface">${face('happy',190,true,true)}</div></div>
+ <div class="affs" id="affs"></div></div>
+ <div class="capbar"><div class="scap" id="scap" aria-live="polite"></div></div>
  <div class="ctl light"><button data-toast="Muted. May can’t hear you."><i>🔇</i>Mute</button><button data-go="onb"><i>⌨</i>Type</button><button class="end" data-endcall="onb"><i>✕</i>End</button></div></div>`;
 }
 function sessApply(fx){
@@ -756,7 +766,7 @@ function sessApply(fx){
  if(fx.names)S.names=fx.names;
  [fx.p,fx.p2].forEach(p=>{if(p){S.p[p[0]]={v:p[1],s:'known'};S.o.lastP=p[0]}});
  if(fx.feel)S.feel=fx.feel;
- if(fx.aff){const a=$('#affs');if(a)a.insertAdjacentHTML('beforeend',`<span class="fade">✓ ${esc(fx.aff)}</span>`)}
+ if(fx.aff){const a=$('#affs');if(a){a.insertAdjacentHTML('beforeend',`<span class="fade">✓ ${esc(fx.aff)}</span>`);while(a.children.length>4)a.firstElementChild.remove()}}
  const sp=$('#spanel');if(sp&&(fx.p||fx.p2)){sp.innerHTML=pillarsPanel();S.o.lastP=''}
 }
 function sessTick(){
