@@ -43,3 +43,15 @@ These come from Sam's three rounds of feedback on the prototype.
 ## Principles
 - May fills the gap between couples, vendors and planners, and doesn't replace any of them.
 - The human approves anything that sends, books or pays, unless they've chosen to let May send chasers or enquiries on her own.
+
+## Round 5 (16 Dec)
+- May's copy should be plain language, not AI-sounding. Cut lines like "Everything else builds on this" or "not the other way round". Every new line gets checked for this.
+- May's value proposition, in one line: "I do the chasing, comparing and remembering. You make the decisions."
+- The four pillars intro is now "Four answers shape your day".
+- In big moments (the voice session, the chat opening and section breaks), May has no circle frame. She's built from the dots in the background. Small avatars keep the circle.
+- First Today has two sections:
+  - Set up: the inbox, and inviting others (partner, family or planner).
+  - This week: the pillars, then the first big task.
+- The task type "Decide or talk about" is now "Decide or discuss".
+- The left panel has a "Forks in the conversation" section. Each fork is a preset that shows how a big difference in answers changes what comes next: voice start, knows nothing yet, has the date and venue, halfway there, planning alone, has a planner, not ready to talk money, relying on gift money.
+- A "Comments and ideas" box sits under the screen notes, for Sam and Harjit. In the shared Claude artifact it's stored for everyone who can open it. Opened from this repo, it saves in that browser only.

@@ -294,14 +294,26 @@ input[type=range]{width:100%;accent-color:var(--plum);margin:6px 0 2px}
 .tog{display:inline-block;font-size:11px;font-weight:600;background:var(--tint);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:2px}
 div.pi[data-go]{cursor:pointer;border-color:var(--hero)}
 .mav{display:inline-block;border-radius:50%;overflow:hidden;background:#E0EBF6;flex:none;vertical-align:middle}.mav may-avatar{display:block}.pillin .mav{flex:none}
+
+/* ---- Round 5 ---- */
+.mav.bare{border-radius:0;background:none;overflow:visible}.mav.bare may-avatar{mix-blend-mode:multiply}@media(prefers-color-scheme:dark){.mav.bare may-avatar{mix-blend-mode:normal}}
+.ohero{padding:8px 0 6px}.moment{padding-top:16px}
+.orb{width:260px;height:260px}
+.why.fork{background:var(--blush);border-color:transparent;color:#172F4C;margin-bottom:10px}.why.fork b{color:#40597a}
+.ideas{margin-top:14px}
+.ideas textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:14px/1.45 Inter,sans-serif;background:var(--tint);color:var(--ink);resize:vertical}
+.idea{border-top:1px solid var(--line);padding:10px 0}.idea p{margin:4px 0;font-size:14px;white-space:pre-wrap}
+.idea .kv span{font-size:12px}.idea.done p{text-decoration:line-through;color:var(--soft)}
+.iact{display:flex;gap:14px}.iact .link{min-height:0;font-size:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <aside class="side">
     <h1>Weddings in May</h1>
-    <p>Early interactive prototype, round 1 of Sam’s feedback. Onboarding is now one conversation with May. Tap through it like the real app, or jump to any part.</p>
+    <p>Early interactive prototype for Sam and Harjit. Tap through it like the real app, jump to any part, or try a fork to see how answers change what comes next.</p>
     <h3>Onboarding</h3><div class="jump" id="jOnb"></div>
+    <h3>Forks in the conversation</h3><div class="jump" id="jFork"></div>
     <h3>Five months in</h3><div class="jump" id="jApp"></div>
     <button class="reset" id="reset">Start again from the beginning</button>
   </aside>
@@ -311,7 +323,7 @@ div.pi[data-go]{cursor:pointer;border-color:var(--hero)}
     <div class="sheet" id="sheet"></div>
     <div class="toast" id="toast"></div>
   </div>
-  <section class="notes" id="notes"></section>
+  <section class="notes"><div id="notes"></div><div id="ideas"></div></section>
 </div>
 <script>
 /* <may-avatar> : May, lightly animated. Self-contained web component.
@@ -504,9 +516,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- May's face: one drawing, six expressions ---------- */
-function face(ex='happy',size=44,intro=false){
+function face(ex='happy',size=44,intro=false,bare=false){
  const st={happy:'idle',listening:'listening',thinking:'thinking',celebrating:'ok',concerned:'idle',sorry:'idle',pointing:'pointing'}[ex]||'idle';
- return `<span class="face mav" style="width:${size}px;height:${size}px" aria-hidden="true"><may-avatar state="${st}" crop="${size>=100?'full':'face'}"${intro?' intro':''} style="width:${size}px"></may-avatar></span>`;
+ return `<span class="face mav${bare?' bare':''}" style="width:${size}px;height:${size}px" aria-hidden="true"><may-avatar state="${st}" crop="${size>=100?'full':'face'}"${intro?' intro':''} style="width:${size}px"></may-avatar></span>`;
 }
 
 /* ---------- Data (sample content: Sam's wedding as a case study, made-up vendors) ---------- */
@@ -533,9 +545,9 @@ const ST=[
 {id:'hello',chap:'Hello',def:'Let’s type instead',
  ask:()=>['I’m your AI wedding planner. I’ll help you work out what you want, find the right people and keep track of everything, right up to the thank-you cards.','The best way to start is a first planning session: a 10-minute call with you and anyone planning with you. Or we can type it here.'],
  opts:()=>['Start our first session','Book it for later','Let’s type instead'],
- on:v=>v==='Book it for later'?['Of course. In the real app you’d pick a time and I’d call you both. For now, let’s type.']:['Lovely. Let’s go.']},
+ on:v=>v==='Book it for later'?['Of course. In the real app you’d pick a time and I’d call you both. For now, let’s type.']:['Great, let’s start.']},
 {id:'names',def:'Sam and Josh',
- ask:()=>['First, who’s planning? Tell me names, so I can talk like a person rather than a form.'],
+ ask:()=>['First, who’s planning? What should I call you?'],
  opts:()=>['Sam and Josh','Just me, Sam','Sam, Josh and Sam’s mum'],
  on:v=>{S.names=v;return [`Lovely to meet you${/Josh/.test(v)?', Sam and Josh':', Sam'}. And congratulations!`]},free:t=>{S.names=t}},
 {id:'path',def:'We know what we want',
@@ -543,7 +555,7 @@ const ST=[
  opts:()=>['We’ve just got engaged','We know what we want','We’re halfway there'],
  on:v=>{S.path=v;return []}},
 {id:'four',chap:'Four pillars',def:'Spring 2028',
- ask:()=>[{moment:{ex:'happy',t:'Four things shape everything',s:'When, where, how many and how much. Rough answers are fine.'}},'One quick question on each. I’ll have follow-ups, but we’ll get to those over your first few days.','When are you thinking?'],
+ ask:()=>[{moment:{ex:'happy',t:'Four answers shape your day',s:'Tell me the specifics of where and when, how many people, and how much you plan to spend. If you don’t know yet, I’ll help you decide together.'}},'One quick question on each. I’ll come back with more later in the week.','When are you thinking?'],
  opts:()=>['Spring 2028','Summer 2028','Later in 2028','We have a date',NOT],
  on:pillarOn('when',{'We have a date':'Sat 13 May 2028'}),free:t=>{S.p.when={v:t,s:'known'};S.o.lastP='when'}},
 {id:'where',def:'Near home',
@@ -558,52 +570,52 @@ const ST=[
  ask:()=>['And roughly how much could you spend?'],
  opts:()=>['Under £15k','£15k to £30k','£30k to £50k','£50k+',NOT],
  on:v=>{pillarOn('money')(v);const open=PILL.filter(([k])=>S.p[k]?.s!=='known').map(([,l])=>l.toLowerCase());
-  return [open.length?`That’s your foundation. We’ll explore ${open.join(' and ')} together in your first few days. Often one answer settles another.`:'That’s your foundation, all four. Everything else builds on this.']},
+  return [open.length?`Thanks. We’ll work out ${open.join(' and ')} together this week.`:'Thanks, that’s all four.']},
  free:t=>{S.p.money={v:t,s:'known'};S.o.lastP='money'}},
 {id:'feel',chap:'The feel',multi:1,none:'Skip for now',def:['Relaxed','Big party'],
  ask:()=>[{moment:{ex:'celebrating',t:'How it should feel',s:'The fun part.'}},'Pick as many as you like.'],
  opts:()=>FEELS,
- on:v=>{S.feel=v.filter(x=>x!==NOT);return [S.feel.length?'Love that.':'No problem. We’ll find it together.']}},
+ on:v=>{S.feel=v.filter(x=>x!==NOT);return [S.feel.length?'Got it.':'No problem. We’ll work it out as we go.']}},
 {id:'pairs',def:'pairs',
  ask:()=>['Quick game: this or that. Go with your gut.',{game:1}],
  ui:()=>{const p=PAIRS[S.pair]||PAIRS[0];return `<div class="pics sm">${p.map((l,i)=>`<button class="pic" data-pick="${esc(l)}">${pairPic(l,S.pair*2+i)}<b>${esc(l)}</b></button>`).join('')}</div><div class="qr" style="padding-top:8px"><span class="qn">${S.pair+1} of ${PAIRS.length}</span><button class="chip" data-pick="both">Both</button><button class="chip" data-pick="neither">Neither</button></div>`},
- on:()=>['Got it. That’s a lovely start on your style.']},
+ on:()=>['Thanks. I’ll use these when I look at venues and suppliers.']},
 {id:'steer',multi:1,none:'None of these',def:[STEER[0][1],STEER[1][1]],
  ask:()=>['Is there anything you’d like me to steer clear of? Some people find these stressful.'],
  opts:()=>STEER.map(s=>s[1]),
  on:v=>{STEER.forEach(([k,t])=>S.steer[k]=v.includes(t));return [v.length?'Done. I won’t bring those up.':'Okay. Tell me any time if that changes.']}},
 {id:'time',chap:'Working together',def:'A few hours',
- ask:()=>[{moment:{ex:'listening',t:'How we’ll work together',s:'So I fit around your life, not the other way round.'}},'Realistically, how much time can you give it each week?'],
+ ask:()=>[{moment:{ex:'listening',t:'How we’ll work together',s:'I do the chasing, comparing and remembering. You make the decisions.'}},'Realistically, how much time can you give it each week?'],
  opts:()=>['An hour or two','A few hours','Most evenings','It changes week to week'],
- on:v=>{S.time.hours=v;return [v==='An hour or two'?'Then I’ll do the legwork and bring you decisions, not to-dos.':'Good to know. I’ll pace things so it never piles up.']}},
+ on:v=>{S.time.hours=v;return [v==='An hour or two'?'Then I’ll do the research and only bring you the decisions.':'Okay. I’ll keep each week to a few small jobs.']}},
 {id:'timeWhen',multi:1,none:'It varies',def:['Weekday evenings','Weekends'],
  ask:()=>['And when do you usually get to it?'],
  opts:()=>['Weekday evenings','Lunch breaks','On the commute','Weekends'],
- on:v=>{S.time.when=v;return [v.length?'I’ll save decisions for then.':'Then I’ll keep things short, so they fit wherever.']}},
+ on:v=>{S.time.when=v;return [v.length?'I’ll save decisions for then.':'Then I’ll keep things short.']}},
 {id:'load',def:'Shared with my partner',
  ask:()=>['Is it mostly one of you doing the planning, or shared?'],
  opts:()=>['Mostly me','Shared with my partner','Family or a friend is helping too','A mix'],
- on:v=>{S.load=v;return [v==='Mostly me'?'Then I’ll make sure nothing waits on you alone.':'Lovely. I’ll split things by who’s best at what.']}},
+ on:v=>{S.load=v;return [v==='Mostly me'?'Okay. I’ll keep your list short and tell you what can wait.':'Good. I can give each of you your own jobs.']}},
 {id:'pro',def:'Not sure yet',
  ask:()=>['Will you have a planner, or a coordinator on the day?'],
  opts:()=>['A day-of coordinator','A planner','No, just us',NOT],
- on:v=>{S.pro=v;return [{'A day-of coordinator':'Great. I’ll keep everything in one place so the handover is easy.','A planner':'I work well alongside planners, and I’ll keep them in the loop.','No, just us':'Got it.'}[v]||'No problem. We’ll come back to it.']}},
+ on:v=>{S.pro=v;return [{'A day-of coordinator':'Good. I’ll keep notes they can pick up from.','A planner':'Good. I’ll copy them in, so you’re not passing messages back and forth.','No, just us':'Got it.'}[v]||'No problem. We’ll come back to it.']}},
 {id:'role',chap:'May’s role',def:ROLES[1][0],
  ask:()=>['How much should I do on my own?',{html:`<div class="disc">${face('happy',30)}<div><b>I’m an AI assistant, and I always say so.</b><span>Anything I send on my own is signed “May, Sam’s AI planning assistant”, so vendors always know who they’re talking to.</span></div></div>`,wide:1},'I can draft everything for you to send, or send some things myself. Booking and paying always need you.'],
  opts:()=>ROLES.map(r=>r[0]),
- on:v=>{S.role=Math.max(0,ROLES.findIndex(r=>r[0]===v));S.autonomy=S.role;return ['Perfect. You can change this any time.']}},
+ on:v=>{S.role=Math.max(0,ROLES.findIndex(r=>r[0]===v));S.autonomy=S.role;return ['Done. You can change this in settings.']}},
 {id:'share',multi:1,none:'Just us for now',def:['Family, view only'],
  ask:()=>['Anyone else who should see the plan?'],
  opts:()=>['Family, view only','Our wedding party','A planner or coordinator'],
  on:v=>{S.share=v;return [v.length?'I’ll send the invites once you’re set up.':'Easy to change later.']}},
 {id:'moneySrc',chap:'Money',multi:1,none:'Rather not say',def:['Our savings','Family is helping','Gift money from guests'],
- ask:()=>['Last thing on money. Where is it coming from? No judgement, it helps me plan what to pay for when.'],
+ ask:()=>['Where is the money coming from? It helps me work out when you can pay for things.'],
  opts:()=>['Our savings','Family is helping','Gift money from guests','Credit card or loan'],
  on:v=>{S.src=v;const r=[];if(v.includes('Family is helping'))r.push('I’ll keep track of what family have offered, and when it lands.');if(v.includes('Credit card or loan'))r.push('Noted. I’ll flag anything that would go on a card, so it’s always your choice.');return r}},
 {id:'gifts',skip:()=>!(S.src||[]).includes('Gift money from guests'),def:'A little',
  ask:()=>['How much are you counting on gift money to pay for the day itself?'],
  opts:()=>['None, it’s a bonus','A little','A fair bit','Most of it'],
- on:v=>{S.gifts=v;return [/fair|Most/.test(v)?'Okay. Gifts usually arrive after the wedding, so I’ll treat that money as expected, not in hand.':'Sensible. I’ll treat gifts as a bonus.']}},
+ on:v=>{S.gifts=v;return [/fair|Most/.test(v)?'Okay. Gifts usually arrive after the wedding, so I won’t count that money until it’s in.':'Okay. I’ll treat gifts as extra.']}},
 {id:'inbox',chap:'Inbox',def:'Not yet',
  ask:()=>['Have you set up a separate email for the wedding yet?'],
  opts:()=>['Yes, we have one','Not yet','We’ll use our own'],
@@ -614,7 +626,7 @@ const ST=[
  on:v=>{S.addons=v;return [{moment:{ex:'celebrating',t:'Your plan is ready',s:'Let’s start exploring.'}}]}}
 ];
 const stepIx=id=>ST.findIndex(s=>s.id===id);
-const TT={action:'Action needed',task:'Task',decide:'Decide or talk about',info:'For info',idea:'Later'};
+const TT={action:'Action needed',task:'Task',decide:'Decide or discuss',info:'For info',idea:'Later'};
 const tt=k=>`<span class="tt ${k}">${TT[k]}</span>`;
 const PORDER=['when','people','money','where'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -625,7 +637,7 @@ function planModel(){
  const venueSteps=['Research','Narrow down','Outreach','Visit','Confirm','Deposit'];
  return [
   {lab:'This week',items:[['action','Set up your wedding inbox','So May can read vendor emails'],['decide','Settle your four pillars',known===4?'All four settled':`${known} of 4 settled. Where comes last`,PORDER.map(k=>PILL.find(p=>p[0]===k)[1]),known]]},
-  {lab:'Next few weeks',items:[['task','Find your venue',known===4?'Step 1: research. May has ideas ready':'Starts once your pillars are settled',venueSteps,known===4?0:-1],['task','Draft your guest list together',S.p.people?.s==='known'?'A shared list you can both add to':'One night in, with a takeaway. May sets up a shared list and keeps count',null,-1,'together'],['task','Budgeting session with May','Set what you want to spend, from May’s local estimates',null,-1,'budget'],['task','Tell May who’s who','Parents, wedding party, anyone helping'],...(!S.pro||S.pro===NOT?[['decide','Planner or day-of coordinator?','May explains the options']]:[])]},
+  {lab:'Next few weeks',items:[pk('where','')==='Brunswick House'?['task','Book your photographer','Your venue’s booked. Photographers book up 12 months ahead',['Research','Shortlist','Outreach','Compare quotes','Book'],0]:['task','Find your venue',known===4?'Step 1: research. May has ideas ready':'Starts once your pillars are settled',venueSteps,known===4?0:-1],['task','Draft your guest list together',S.p.people?.s==='known'?'A shared list you can both add to':'One night in, with a takeaway. May sets up a shared list and keeps count',null,-1,'together'],['task',S.fork==='nomoney'?'Budgeting session, when you’re ready':'Budgeting session with May',S.fork==='nomoney'?'No figures anywhere until you start it':'Set what you want to spend, from May’s local estimates',null,-1,'budget'],['task','Tell May who’s who','Parents, wedding party, anyone helping'],...(!S.pro||S.pro===NOT?[['decide','Planner or day-of coordinator?','May explains the options']]:[])]},
   {lab:'12 months before',when:at(12),items:[['task','Photographer and caterer','Book the ones that get busy first'],['info','Save the dates','May suggests sending around now']]},
   {lab:'9 months before',when:at(9),items:[['task','Band or DJ, and flowers',''],['task','Outfits',on('Outfits and fittings')?'Switched on: May plans fittings':'Start looking'],[on('Hen and stag dos')?'task':'idea','Hen and stag dos','Start thinking about dates and who organises']]},
   {lab:'6 months before',when:at(6),items:[['task','Invitations, hair and makeup',''],[on('Beauty prep')?'task':'idea','Beauty plan','Add one if you’d like'],[on('Honeymoon')?'task':'idea','Honeymoon','Book flights'],...(S.pro&&/coordinator|planner/i.test(S.pro)?[['info','Book your '+(/planner/i.test(S.pro)?'planner':'day-of coordinator'),'']]:[])]},
@@ -693,7 +705,7 @@ function onbView(){
  const st=ST[S.o.i];let lastMe=true;
  const log=S.o.log.map((m,ix)=>{const fresh=ix>=(S.o.seen||0)?' fade':'';
   if(m.me){lastMe=true;return `<div class="ub${fresh}">${esc(m.t)}</div>`}
-  if(m.moment){lastMe=true;return `<div class="moment${fresh}">${face(m.moment.ex,64)}<h2>${esc(m.moment.t)}</h2>${m.moment.s?`<p>${esc(m.moment.s)}</p>`:''}</div>`}
+  if(m.moment){lastMe=true;return `<div class="moment${fresh}">${face(m.moment.ex,110,false,true)}<h2>${esc(m.moment.t)}</h2>${m.moment.s?`<p>${esc(m.moment.s)}</p>`:''}</div>`}
   if(m.game){lastMe=true;return `<div class="mrow wide${fresh}"><span class="av"></span><div class="mcard">${gameCard()}</div></div>`}
   const first=lastMe;lastMe=false;
   return `<div class="mrow${first?' first':''}${m.wide?' wide':''}${fresh}"><span class="av">${first?face(m.ex||'happy',28):''}</span><div class="${m.html&&m.wide?'mcard':'mb'}">${m.html||esc(m.t)}</div></div>`}).join('');
@@ -707,7 +719,7 @@ function onbView(){
  }
  const out=`<div class="ohead">${face('happy',26)}<b>May</b><span>· your AI wedding planner</span><button class="link" data-ff="wrap" title="Skip to the end">Skip</button></div>
  ${showP?pillarsPanel():''}
- <div class="thread" id="thread"><div class="ohero">${face(S.o.busy?'thinking':'happy',88,S.o.log.length<2)}<h1>Hi, I’m May</h1></div>${log}${S.o.busy&&!(S.o.q[0]&&S.o.q[0].moment)?`<div class="mrow"><span class="av">${lastMe?face('thinking',28):''}</span><div class="mb typing"><span></span><span></span><span></span></div></div>`:''}</div>
+ <div class="thread" id="thread"><div class="ohero">${face(S.o.busy?'thinking':'happy',150,S.o.log.length<2,true)}<h1>Hi, I’m May</h1></div>${log}${S.o.busy&&!(S.o.q[0]&&S.o.q[0].moment)?`<div class="mrow"><span class="av">${lastMe?face('thinking',28):''}</span><div class="mb typing"><span></span><span></span><span></span></div></div>`:''}</div>
  <div class="composer">${qr}<div class="inrow"><form class="pillin" id="of"><input id="oi" placeholder="${st?'Type, or tap an answer':'Ask May anything…'}" aria-label="Type your answer" autocomplete="off"><button class="send" type="submit" aria-label="Send">${sendSvg}</button></form><button class="mic" data-go="callOnb" aria-label="Talk to May instead">${micSvg}</button></div></div>`;
  S.o.lastP='';return out;
 }
@@ -718,14 +730,14 @@ const SESSION=[
  ['may','Could you each say hello, so I learn your voices?'],
  ['Sam','Hi May, I’m Sam.',{aff:'Sam’s voice',names:'Sam'}],
  ['Josh','And I’m Josh!',{aff:'Josh’s voice',names:'Sam and Josh'}],
- ['may','Lovely to meet you both. Four things shape everything: when, where, how many and how much. Rough answers are fine.',{topic:'The four pillars'}],
+ ['may','Nice to meet you both. First, four big answers: when, where, how many people and how much. Rough is fine.',{topic:'The four answers'}],
  ['Sam','We’re thinking spring 2028. May, ideally.',{p:['when','Spring 2028'],aff:'Spring 2028'}],
  ['Josh','Near home in London. Probably 120-ish people.',{p:['where','Near home, London'],p2:['people','About 120 guests'],aff:'London, about 120'}],
  ['may','And roughly how much could you spend?'],
  ['Sam','Around thirty-five thousand, with some help from family.',{p:['money','About £35k'],aff:'About £35k, family helping'}],
- ['may','Perfect. I’ll have follow-ups on each, but we’ll get to those in your first few days.',{topic:'How it should feel'}],
+ ['may','Thanks. I’ll have more questions later in the week. How do you want it to feel?',{topic:'How it should feel'}],
  ['Josh','Relaxed. Really good food, and lots of dancing.',{aff:'Relaxed, great food, dancing',feel:['Relaxed','Big party']}],
- ['may','Love that. I’ve got plenty to start with. A couple of quick things on screen and you’re set.',{topic:'That’s a great start'}]];
+ ['may','That helps a lot. A few quick things on screen and you’re done.',{topic:'Nearly done'}]];
 let sessTimer=null;
 function sessionScreen(){
  S.vc={k:0,aff:[],topic:'Getting to know you',caps:[]};
@@ -733,7 +745,7 @@ function sessionScreen(){
  return `<div class="sess fade"><div class="ohead"><span class="live"></span><b>First planning session</b><span id="stime">0:00</span></div>
  <div id="spanel">${pillarsPanel()}</div>
  <div class="sbody"><p class="eyebrow" style="margin:0">Now talking about</p><h2 id="stopic" class="fade">Getting to know you</h2>
- <div class="orb" id="orb"><i></i><i></i><i></i><div id="sface">${face('happy',120)}</div></div>
+ <div class="orb" id="orb"><i></i><i></i><i></i><div id="sface">${face('happy',230,true,true)}</div></div>
  <div class="affs" id="affs"></div>
  <div class="scap" id="scap" aria-live="polite"></div></div>
  <div class="ctl light"><button data-toast="Muted. May can’t hear you."><i>🔇</i>Mute</button><button data-go="onb"><i>⌨</i>Type</button><button class="end" data-endcall="onb"><i>✕</i>End</button></div></div>`;
@@ -753,7 +765,7 @@ function sessTick(){
   if(sec%2===1){if(k>=SESSION.length){if(sec>SESSION.length*2+2){clearInterval(sessTimer);endSession()}return}
    const [who,txt,fx]=SESSION[k++];const c=$('#scap');
    if(c){c.innerHTML=`<p class="fade"><b class="${who==='may'?'sm':who==='Sam'?'s1':'s2'}">${who==='may'?'May':who}</b> ${esc(txt)}</p>`}
-   const f=$('#sface');if(f)f.innerHTML=face(who==='may'?'happy':'listening',120);const o=$('#orb');if(o)o.className='orb '+(who==='may'?'talk':'hear');
+   const f=$('#sface'),av=f&&f.querySelector('may-avatar');if(av)av.state=who==='may'?'idle':'listening';const o=$('#orb');if(o)o.className='orb '+(who==='may'?'talk':'hear');
    sessApply(fx)}},1000);
 }
 function endSession(){
@@ -761,7 +773,7 @@ function endSession(){
  SESSION.forEach(([,,fx])=>{if(fx){if(fx.names)S.names=fx.names;[fx.p,fx.p2].forEach(p=>{if(p)S.p[p[0]]={v:p[1],s:'known'}});if(fx.feel)S.feel=fx.feel}});
  S.path='We know what we want';S.o.q=[];S.o.busy=false;
  S.o.log.push({moment:{ex:'celebrating',t:'From your first session',s:'Sam and Josh · 4 minutes'}},{html:`<div class="disc">${face('listening',30)}<div><b>What I heard</b><span>Spring 2028, near home in London, about 120 guests, around £35k with family helping. Relaxed, great food, lots of dancing. I know both your voices now.</span></div></div>`,wide:1});
- if(S.o.i<=stepIx('feel')){S.o.i=stepIx('feel');nextStep(['Thanks both. A few quick things on screen, then you’re set.'])}else{const a=ST[S.o.i]?ST[S.o.i].ask().filter(m=>typeof m==='string'):[];queue(['Thanks both. Let’s carry on.',...a.slice(-1)])}
+ if(S.o.i<=stepIx('feel')){S.o.i=stepIx('feel');nextStep(['Thanks both. A few quick things on screen and you’re done.'])}else{const a=ST[S.o.i]?ST[S.o.i].ask().filter(m=>typeof m==='string'):[];queue(['Thanks both. Let’s carry on.',...a.slice(-1)])}
  go('onb');
 }
 const VENDORS=[
@@ -839,21 +851,24 @@ onb:{g:'onb',label:'Onboarding chat',why:'Onboarding is one conversation that sc
  r:()=>onbView()},
 callOnb:{g:'onb',label:'First planning session',why:'Onboarding can start as a voice call that feels like a first planning appointment. Each partner says hello so May learns both voices. A light animation shows May listening or talking, the header says what’s being discussed, and affirmations confirm what she’s captured. The four pillars fill in live.',
  r:()=>sessionScreen()},
-first:{g:'onb',label:'First Today',why:'Day one stays short. Two things this week: set up the inbox and settle the four pillars (where comes last, because it depends on the rest). The venue is the first big task, broken into small steps. Decide-or-talk-about items sit apart, and everything further out lives in Plan.',
- r:()=>{const nm=(S.names||'Sam').split(/,| and /)[0].replace(/^Just me, /,'');const P=planModel();const open=PORDER.filter(k=>S.p[k]?.s!=='known');const nxt=open[0];
+first:{g:'onb',label:'First Today',why:'Day one stays short. Two things this week: set up the inbox and settle the four pillars (where comes last, because it depends on the rest). The venue is the first big task, broken into small steps. Decide-or-discuss items sit apart, and everything further out lives in Plan.',
+ r:()=>{const nm=(S.names||'Sam').replace(/^Just me, /,'').split(/,| and /)[0];const P=planModel();const open=PORDER.filter(k=>S.p[k]?.s!=='known');const nxt=open[0];
  const ask={when:'Help me decide when',people:'Help me work out guest numbers',money:'Help me build our budget',where:'Help me narrow down where'};
  const pillarCard=`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">Settle your four pillars</b>${tt('decide')}</div>
   <div class="p4mini">${PORDER.map(k=>`<span class="${S.p[k]?.s||''}">${PICON[k]}${S.p[k]?.s==='known'?'✓ '+esc(S.p[k].v):esc(PILL.find(p=>p[0]===k)[1])}</span>`).join('')}</div>
   ${nxt?`<p class="sub" style="font-size:13px">${open.includes('where')&&open.length>1?'We’ll do where last, because it depends on the other three.':'Nearly there.'}</p><button class="btn sm" style="width:100%" ${nxt==='money'?'data-go="budgetSetup"':`data-talk="${ask[nxt]}"`}>${nxt==='money'?'Next: a budgeting session with May':nxt==='people'?'Next: plan a guest list night':'Next: '+PILL.find(p=>p[0]===nxt)[1].toLowerCase()}</button>`:'<p class="sub" style="font-size:13px">All four settled. On to your venue.</p>'}</div>`;
  const v=P[1].items[0];
  return shell(`<div class="hdr"><div><h1 class="big">Welcome, ${esc(nm)}</h1><p class="sub" style="margin-top:6px">${esc(wedDate().lab[0].toUpperCase()+wedDate().lab.slice(1))} · ${esc(pk('where','Place to explore'))}</p></div><button class="avatar" data-go="brief" aria-label="What May knows">${esc(nm[0]||'S')}</button></div>
- <div class="note"><div class="who">${face('celebrating',30)}May</div>${nxt?`Let’s start with the basics. This week: set up your inbox, and settle ${open.length===1?'your last pillar':'the rest of your four pillars'}. Then we’ll find your venue.`:'Your four pillars are set. This week: set up your inbox, then we’ll start on your venue.'}</div>
+ <div class="note"><div class="who">${face('celebrating',30)}May</div>${S.fork==='halfway'?'I’ve read your vendor emails and caught up. Check what I found first, then we’ll pick up where you left off. ':''}${S.fork==='blank'?'No answers yet is a normal place to start. We’ll take them one at a time. ':''}${nxt?`Let’s start with the basics. This week: set up your inbox, and settle ${open.length===1?'your last pillar':'the rest of your four pillars'}. Then we’ll find your venue.`:'Your four pillars are set. This week: set up your inbox, then we’ll start on your venue.'}</div>
+ <p class="eyebrow">Set up</p>
+ ${S.fork==='halfway'?`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">Check what I found in your inbox</b>${tt('action')}</div><p class="sub" style="font-size:13px">3 venues contacted, 2 quotes and a florist who’s waiting to hear back.</p><button class="btn sm" style="width:100%" data-toast="In the real app this opens a summary of every vendor thread May found.">See what I found</button></div>`:''}
+ <div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">${S.inbox==='Yes, we have one'||S.fork==='halfway'?'Connect your wedding inbox':'Set up your wedding inbox'}</b>${tt(S.fork==='halfway'?'info':'action')}</div><p class="sub" style="font-size:13px">${S.fork==='halfway'?'Connected. I’m watching for replies.':'So I can read vendor emails. Nothing else.'}</p>${S.fork==='halfway'?'':`<button class="btn ghost sm" style="width:100%" data-toast="Next you’d see Google’s permission screen, or May would create sam.and.josh@weddingsinmay.co.">${S.inbox==='Yes, we have one'?'Connect':'Set it up'}</button>`}</div>
+ <div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">${S.pro==='A planner'?'Invite your planner':/Josh/.test(S.names||'Josh')&&S.fork!=='solo'?'Invite Josh to May':'Invite others to May'}</b>${tt('task')}</div><p class="sub" style="font-size:13px">${S.pro==='A planner'?'They’ll see the plan and get copied in on vendor emails.':S.fork==='solo'?'Planning on your own is fine. Add someone later if you want a second opinion.':'They can answer questions, approve drafts and add to the guest list. Family can see the plan without changing it.'}</p><button class="btn ghost sm" style="width:100%" data-toast="In the real app you’d pick people and choose what each can do.">Invite</button></div>
  <p class="eyebrow">This week</p>
- <div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">${S.inbox==='Not yet'||!S.inbox?'Set up your wedding inbox':'Connect your wedding inbox'}</b>${tt('action')}</div><p class="sub" style="font-size:13px">So I can read vendor emails. Nothing else.</p><button class="btn ghost sm" style="width:100%" data-toast="Next you’d see Google’s permission screen, or May would create sam.and.josh@weddingsinmay.co.">${S.inbox==='Not yet'||!S.inbox?'Set it up':'Connect'}</button></div>
  ${pillarCard}
- <p class="eyebrow">Then your first big task</p><div class="card tcard ${nxt?'locked':''}">${planRow(v).replace('class="pi task"','class="pi"')}</div>
+ <div class="card tcard ${nxt?'locked':''}">${planRow(v).replace('class="pi task"','class="pi"')}</div>${S.fork==='gifts'?`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">The gift money gap</b>${tt('info')}</div><p class="sub" style="font-size:13px">You’re counting on gifts for a lot of this, and they usually arrive after the day. I’ll plan deposits from savings and show you the gap before anything’s booked.</p></div>`:''}
  <p class="eyebrow">Also soon</p><div>${P[1].items.filter(i=>i[5]==='together'||i[5]==='budget').map(i=>`<button class="row" ${i[5]==='budget'?'data-go="budgetSetup"':'data-talk="Help me work out guest numbers"'}><span class="t"><b>${esc(i[1])}${i[5]==='together'?' <span class="tog">Together</span>':''}</b><small>${esc(i[2])}</small>${tt('task')}</span><span class="chev">›</span></button>`).join('')}</div>
- ${P[1].items.some(i=>i[0]==='decide')?`<p class="eyebrow">To talk about when you’re ready</p><div>${P[1].items.filter(i=>i[0]==='decide').map(i=>`<button class="row" data-talk="Help me decide on a coordinator"><span class="t"><b>${esc(i[1])}</b><small>${esc(i[2])}</small></span>${tt('decide')}</button>`).join('')}</div>`:''}
+ ${P[1].items.some(i=>i[0]==='decide')?`<p class="eyebrow">To decide or discuss</p><div>${P[1].items.filter(i=>i[0]==='decide').map(i=>`<button class="row" data-talk="Help me decide on a coordinator"><span class="t"><b>${esc(i[1])}</b><small>${esc(i[2])}</small></span>${tt('decide')}</button>`).join('')}</div>`:''}
  <p class="eyebrow">Coming up</p><div class="tint">${P[2].items.slice(0,2).map(i=>`<div class="kv" style="justify-content:flex-start;padding:4px 0"><b style="width:120px;text-align:left;font-size:13px">${esc(P[2].when)}</b><span>${esc(i[1])}</span></div>`).join('')}<button class="link" style="min-height:32px;font-size:13px;font-weight:600;color:var(--ink)" data-go="plan">See your full plan ›</button></div>`,{dockP:'Ask May anything…',tab:'today'})}},
 today:{g:'app',label:'Today',why:'A daily briefing, not a dashboard: what needs you, what May did, what’s coming. Counts stay small so it never feels like an inbox. Everything here is tappable.',
  r:()=>{const needs=[];if(S.drafts.find(d=>d.id==='coach'))needs.push(['Approve 4 coach enquiries','Drafted from your coach brief. Nothing sends until you say so.','drafts']);if(S.drafts.find(d=>d.id==='glow'))needs.push(['Glow & Co are holding 14 May until Friday','Book your trial, or let the date go.','glow']);if(!S.swap)needs.push(['Ffion Hale is £300 over your photographer budget','May has a trade-off for you to look at.','budget']);needs.push(['Pick a band: 2 quotes in, 1 to come','May has lined them up side by side.','band']);
@@ -1031,6 +1046,59 @@ function say(text){
  setTimeout(()=>{$('#typ')?.remove();const r=reply(text);r.forEach(x=>S.chat.push(x));renderChat();const q=r[r.length-1].quick;$('#sugg').innerHTML=(q||['What’s next on my list?','Who hasn’t replied?','Which would you pick?']).map(s=>`<button class="chip sm" data-say="${esc(s)}">${esc(s)}</button>`).join('');save()},900);
 }
 
+/* ---------- Forks: the biggest branches in the experience ---------- */
+const FORKS=[
+ ['voice','Starts with a voice call','Onboarding as a first planning session. Both partners say hello, the four answers fill in live, and the chat picks up after the call.'],
+ ['blank','Knows nothing yet','Every pillar answered “not sure”. Nothing is asked twice: the pillars become this week’s work, one at a time, and the venue waits.'],
+ ['sorted','Has the date and venue','All four answers known, venue already booked. The pillars card is done, so the first big task skips ahead to the photographer.'],
+ ['halfway','Halfway there','Already planning, with emails to catch up on. May reads the inbox first, so the top of Today is what she found.'],
+ ['solo','Planning alone','One person doing the planning. No partner invite: the invite card is gentler and May keeps the list short.'],
+ ['planner','Has a planner','A planner is booked. May invites them and copies them in, and there’s no coordinator question to decide.'],
+ ['nomoney','Not ready to talk money','Budget skipped. No figures anywhere, and the budgeting session waits until they open it.'],
+ ['gifts','Relying on gift money','Most of the budget depends on gifts and some on credit. May flags the timing gap before anything gets booked.']];
+function applyFork(id){
+ S=fresh();save();cur='';
+ if(id==='voice'){onbStart();S.o.q=[];S.o.busy=false;S.o.log=ST[0].ask().map(resolveMsg);S.o.log.push({me:1,t:'Start our first session'});S.fork='voice';go('callOnb');return}
+ ffTo('wrap');answer([],null,true);S.fork=id;
+ const all=v=>{PILL.forEach(([k])=>S.p[k]={v:'To explore',s:'explore'})};
+ if(id==='blank'){all();S.path='We’ve just got engaged';S.pro=NOT;S.src=[];S.feel=[]}
+ if(id==='sorted'){S.p={when:{v:'Sat 13 May 2028',s:'known'},where:{v:'Brunswick House',s:'known'},people:{v:'120+ guests',s:'known'},money:{v:'£30k to £50k',s:'known'}};S.inbox='Yes, we have one';S.pro='A day-of coordinator'}
+ if(id==='halfway'){S.path='We’re halfway there';S.inbox='Yes, we have one';S.p.where={v:'To explore',s:'explore'}}
+ if(id==='solo'){S.names='Just me, Sam';S.load='Mostly me';S.share=[]}
+ if(id==='planner'){S.pro='A planner';S.share=['A planner or coordinator']}
+ if(id==='nomoney'){S.p.money={v:'Not yet',s:'explore'};S.src=[];S.gifts=''}
+ if(id==='gifts'){S.src=['Our savings','Gift money from guests','Credit card or loan'];S.gifts='Most of it'}
+ go('first');
+}
+
+/* ---------- Comments and ideas (shared with everyone who can open the prototype) ---------- */
+let IDEAS=[],ideaDb=null,ideaAll=false;
+const whoAmI=()=>{try{return localStorage.getItem('wim-who')||''}catch(e){return ''}};
+function ideaForm(){
+ const who=whoAmI();
+ $('#ideas').innerHTML=`<div class="why ideas"><b>Comments and ideas</b>
+ <div class="chips" style="margin:6px 0 8px">${['Sam','Harjit'].map(n=>`<button class="chip sm ${who===n?'on':''}" data-who="${n}">${who===n?'✓ ':''}${n}</button>`).join('')}<span class="sub" style="font-size:12px;align-self:center">${who?'':'Who’s writing?'}</span></div>
+ <form id="ideaf"><textarea id="ideat" rows="3" placeholder="A comment or idea about this screen…" aria-label="Comment or idea"></textarea><div class="btns" style="margin-top:6px"><button class="btn sm" type="submit">Add</button></div></form>
+ <div class="kv" style="margin-top:12px"><span id="ideaCount"></span><button class="link" style="min-height:0;font-size:13px" data-ideaall>${ideaAll?'This screen only':'Show all screens'}</button></div>
+ <div id="ideaList"></div><p class="sub" id="ideaWhere" style="font-size:12px;margin-top:8px"></p></div>`;
+ renderIdeas();
+}
+function renderIdeas(){
+ const L=$('#ideaList');if(!L)return;const list=IDEAS.filter(x=>ideaAll||x.screen===cur);
+ $('#ideaCount').textContent=`${list.length} on ${ideaAll?'all screens':'this screen'}`;
+ L.innerHTML=list.map(x=>`<div class="idea ${x.done?'done':''}"><div class="kv"><b style="text-align:left">${esc(x.who||'Someone')}${ideaAll?` · <span style="font-weight:400;color:var(--soft)">${esc(x.label||x.screen||'')}</span>`:''}</b><span>${new Date(x.at||0).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span></div><p>${esc(x.text)}</p><div class="iact"><button class="link" data-idone="${esc(x.id)}">${x.done?'Reopen':'Mark done'}</button><button class="link" data-idel="${esc(x.id)}">Delete</button></div></div>`).join('')||'<p class="sub" style="font-size:13px">Nothing yet.</p>';
+ $('#ideaWhere').textContent=ideaDb?'Saved for everyone who can open this prototype.':'Saved in this browser only. Open the shared prototype link to see each other’s notes.';
+}
+function saveLocalIdeas(){try{localStorage.setItem('wim-ideas',JSON.stringify(IDEAS))}catch(e){}}
+async function ideaPut(x){if(ideaDb){try{await ideaDb.doc('ideas/'+x.id).set(x)}catch(e){toast('Couldn’t save that. Try again in a moment.','sorry')}}else{IDEAS=[x,...IDEAS.filter(i=>i.id!==x.id)].sort((a,b)=>b.at-a.at);saveLocalIdeas();renderIdeas()}}
+async function ideaDel(id){if(ideaDb){try{await ideaDb.doc('ideas/'+id).delete()}catch(e){}}else{IDEAS=IDEAS.filter(i=>i.id!==id);saveLocalIdeas();renderIdeas()}}
+function initIdeas(){
+ try{IDEAS=JSON.parse(localStorage.getItem('wim-ideas')||'[]')}catch(e){IDEAS=[]}
+ ideaForm();
+ if(window.claude&&window.claude.use){window.claude.use('db').then(db=>{if(!db)return;ideaDb=db;
+  db.collection('ideas').onSnapshot(snap=>{IDEAS=snap.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>(b.at||0)-(a.at||0));renderIdeas()},()=>{ideaDb=null;renderIdeas()});renderIdeas()}).catch(()=>{})}
+}
+
 /* ---------- Router and events ---------- */
 let cur='onb',recTimer=null;
 const OLD={welcome:'onb',path:'onb',feel:'onb',game:'onb',basics:'onb',steer:'onb',role:'onb',inbox:'onb',writing:'onb',playback:'onb'};
@@ -1045,8 +1113,10 @@ function go(id){
  $('#view').innerHTML=SCREENS[id].r();
  const th=$('#thread');if(th)th.scrollTop=th.scrollHeight;
  const p=$('#phone');p.classList.toggle('dark-call',id==='call'||id==='callOnb');
- $('#notes').innerHTML=`<h2>${esc(SCREENS[id].label)}</h2><div class="why"><b>What this screen is for</b>${esc(SCREENS[id].why)}</div><ul><li>Sample content uses Sam’s wedding as a case study, with made-up vendors.</li><li>Your taps are remembered in this browser. Use “Start again” to reset.</li></ul>`;
+ const fk=S.fork&&FORKS.find(f=>f[0]===S.fork)&&(id==='first'||id==='onb'||id==='callOnb');
+ $('#notes').innerHTML=`<h2>${esc(SCREENS[id].label)}</h2>${fk?`<div class="why fork"><b>Fork: ${esc(FORKS.find(f=>f[0]===S.fork)[1])}</b>${esc(FORKS.find(f=>f[0]===S.fork)[2])}</div>`:''}<div class="why"><b>What this screen is for</b>${esc(SCREENS[id].why)}</div><ul><li>Sample content uses Sam’s wedding as a case study, with made-up vendors.</li><li>Your taps are remembered in this browser. Use “Start again” to reset.</li></ul>`;
  document.querySelectorAll('.jump button').forEach(b=>b.setAttribute('aria-current',(b.dataset.go||'')===id||(id==='onb'&&b.dataset.ff&&ST[S.o.i]&&chapOf(S.o.i)===b.dataset.ff)));
+ renderIdeas();
  if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id);
  save();
 }
@@ -1057,7 +1127,10 @@ function recTick(){clearInterval(recTimer);recTimer=setInterval(()=>{if(cur!=='c
 
 $('#jOnb').innerHTML=ST.filter(s=>s.chap).map(s=>`<button data-ff="${s.id}">${esc(s.chap)}</button>`).join('')+`<button data-go="callOnb">First planning session</button><button data-go="first">First Today</button>`;
 $('#jApp').innerHTML=Object.entries(SCREENS).filter(([,s])=>s.g==='app').map(([k,s])=>`<button data-go="${k}">${esc(s.label)}</button>`).join('');
+initIdeas();
+$('#jFork').innerHTML=FORKS.map(([k,l])=>`<button data-fork="${k}">${esc(l)}</button>`).join('');
 $('#reset').onclick=()=>{S=fresh();save();cur='';go('onb')};
+document.querySelectorAll('#jOnb [data-ff], #jOnb [data-go]').forEach(b=>b.addEventListener('click',()=>{S.fork=''}));
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-sl],[data-go]');if(!b)return;const d=b.dataset;
@@ -1066,7 +1139,12 @@ document.addEventListener('click',e=>{
  if(d.toast){toast(d.toast);return}
  if(d.say){say(d.say);return}
  /* onboarding chat */
- if(d.ff){ffTo(d.ff);return}
+ if(d.fork){applyFork(d.fork);return}
+ if(d.who){try{localStorage.setItem('wim-who',d.who)}catch(e){}ideaForm();return}
+ if(d.ideaall!==undefined){ideaAll=!ideaAll;ideaForm();return}
+ if(d.idone){const x=IDEAS.find(i=>i.id===d.idone);if(x)ideaPut(Object.assign({},x,{done:!x.done}));return}
+ if(d.idel){ideaDel(d.idel);return}
+ if(d.ff){S.fork='';ffTo(d.ff);return}
  if(d.a!==undefined){if(S.o.busy)return;answer(d.a);if(cur==='onb')go('onb');return}
  if(d.m!==undefined){const v=d.m,sel=S.o.sel;if(v==='Not sure yet'||v==='Not sure yet')S.o.sel=sel.includes(v)?[]:[v];else{S.o.sel=sel.filter(x=>x!=='Not sure yet');S.o.sel=sel.includes(v)?S.o.sel.filter(x=>x!==v):[...S.o.sel,v]}go('onb');return}
  if(d.mdone!==undefined){if(S.o.busy)return;answer(S.o.sel.slice());go('onb');return}
@@ -1099,7 +1177,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.range==='fg'){S.fg=+t.value;const v=+t.value;$('#fgv').textContent=t.value;$('#fout').innerHTML=forecastOut();save()}
  if(t.dataset.range==='bs'){S.bs[+t.dataset.i]=+t.value;$('#bsv'+t.dataset.i).textContent=money(+t.value);$('#bstot').innerHTML=bsTotals();save()}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sl],div[data-go]')){e.preventDefault();e.target.click()}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ideaf'){const t=$('#ideat'),v=t.value.trim();if(!v)return;if(!whoAmI()){toast('Pick Sam or Harjit first, so we know who wrote it.','thinking');return}ideaPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),who:whoAmI(),text:v.slice(0,2000),screen:cur,label:SCREENS[cur]?.label||cur,at:Date.now(),done:false});t.value='';return}if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&SCREENS[h])go(h)});
 {const h=location.hash.slice(1);go(SCREENS[h]||OLD[h]?h:'onb');if(cur==='capture'&&S.rec==='on')recTick()}
 }

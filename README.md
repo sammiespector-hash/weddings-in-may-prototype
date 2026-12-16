@@ -31,4 +31,6 @@ Use the panel on the left (on desktop) to jump to any part. "Start again" resets
 - cream `#FBF7EC` as an accent
 - wisteria `#A593D6`, with `#7765B8` wherever there's white text
 
+On desktop, the panel on the right also has a **Comments and ideas** box. Notes are shared through the Claude artifact version of the prototype; opened from this repo, they stay in your browser. The left panel has a **Forks in the conversation** section that jumps to the biggest branches.
+
 See `docs/DECISIONS.md` for the product decisions so far.
