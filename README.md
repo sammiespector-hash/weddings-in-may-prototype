@@ -25,6 +25,8 @@ Use the panel on the left (on desktop) to jump to any part. "Start again" resets
 - **AI disclosure:** May always says she is an AI.
 - **May herself** is the `<may-avatar>` web component (a lavender halftone portrait whose dots animate), inlined in `index.html`. Its states are idle, listening, thinking, ok and pointing.
 
+`map.html` is the **object map**: every onboarding question and answer on the left, every moment it changes on the right (chat, First Today, Plan, Budget, What May knows), joined by lines. Pick answers or a preset route to see which moments light up, switch on "Show gaps" to see answers that don't follow through yet, and mark each moment as designed or needing work (saved in that browser). Its data lists sit at the top of its script, so update them when the onboarding changes. `index.html#fork-<id>` opens any fork directly.
+
 `palettes.html` is the colour exploration behind the chosen palette:
 - white background
 - blues `#E0EBF6`, `#5992C6` and `#22446B`

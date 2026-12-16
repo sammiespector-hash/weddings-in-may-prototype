@@ -385,6 +385,7 @@ h1,h2,.serif,.q,.big,.moment h2,.ohero h1,.notes h2,.side h1,.sbody h2{font-fami
     <p>Early interactive prototype for Sam and Harjit. Tap through it like the real app, jump to any part, or try a fork to see how answers change what comes next.</p>
     <h3>Onboarding</h3><div class="jump" id="jOnb"></div>
     <h3>Forks in the conversation</h3><div class="jump" id="jFork"></div>
+    <a href="map.html" style="display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none">See every route on the object map ›</a>
     <h3>Five months in</h3><div class="jump" id="jApp"></div>
     <button class="reset" id="reset">Start again from the beginning</button>
   </aside>
@@ -1255,7 +1256,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.range==='fg'
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sl],div[data-go]')){e.preventDefault();e.target.click()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ideaf'){const t=$('#ideat'),v=t.value.trim();if(!v)return;if(!whoAmI()){toast('Pick Sam or Harjit first, so we know who wrote it.','thinking');return}ideaPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),who:whoAmI(),text:v.slice(0,2000),screen:cur,label:SCREENS[cur]?.label||cur,at:Date.now(),done:false});t.value='';return}if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;S.o.typing=false;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&SCREENS[h])go(h)});
-{const h=location.hash.slice(1);go(SCREENS[h]||OLD[h]?h:'onb');if(cur==='capture'&&S.rec==='on')recTick()}
+{const h=location.hash.slice(1),fk=h.startsWith('fork-')&&FORKS.some(f=>f[0]===h.slice(5))?h.slice(5):'';if(fk)applyFork(fk);else go(SCREENS[h]||OLD[h]?h:'onb');if(cur==='capture'&&S.rec==='on')recTick()}
 }
 </script>
 </body>

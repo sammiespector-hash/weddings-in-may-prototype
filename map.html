@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weddings in May · Object map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22446B;--blue:#5992C6;--sky:#E0EBF6;--tint:#F4F7FB;--wis:#A593D6;--wisd:#7765B8;--cream:#FBF7EC;--soft:#5E6F84;--line:#E3E9F1;--gap:#C4524F;
+ --chat:#5992C6;--first:#7765B8;--plan:#22446B;--budget:#3E8E84;--brief:#8A96A8;--shadow:0 1px 2px rgba(34,68,107,.06),0 4px 14px rgba(34,68,107,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--ink)}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:18px 28px 14px}
+.top .row1{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.top h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.top p.sub{margin:4px 0 0;color:var(--soft);max-width:760px}
+.back{font-weight:600;font-size:13px;text-decoration:none;color:var(--soft)}
+.stats{margin-left:auto;display:flex;gap:10px}
+.stat{background:var(--tint);border-radius:14px;padding:8px 14px;min-width:118px}
+.stat b{display:block;font:800 20px 'Plus Jakarta Sans',sans-serif}
+.stat span{font-size:12px;color:var(--soft)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.ctrl .lab{font-size:12px;font-weight:600;color:var(--soft);margin-right:4px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.pill:hover{border-color:var(--blue)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill.gapbtn.on{background:var(--gap);border-color:var(--gap)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--gap) 0 4px,transparent 4px 7px)!important}
+.legend i.and{background:repeating-linear-gradient(90deg,var(--soft) 0 2px,transparent 2px 5px)!important}
+
+.board{position:relative;display:grid;grid-template-columns:minmax(300px,360px) minmax(260px,1fr) minmax(320px,380px);gap:0;padding:20px 28px 80px;min-width:1100px}
+svg#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.col{position:relative;z-index:2}
+.colh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:0 0 10px}
+.chap{font:800 13px 'Plus Jakarta Sans',sans-serif;color:var(--wisd);margin:22px 0 6px;display:flex;align-items:center;gap:8px}
+.chap:first-of-type{margin-top:0}
+.chap::after{content:"";flex:1;height:1px;background:var(--line)}
+.q{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:10px 10px 8px 14px;margin-bottom:10px;transition:opacity .2s}
+.q.skipped{opacity:.4}
+.q h3{font-size:14px;font-weight:700;margin:0 0 2px}
+.q .qn{font-size:12px;color:var(--soft);margin:0 0 6px}
+.q .note{font-size:12px;color:var(--gap);margin:4px 0 6px;display:none}
+body.showgaps .q .note{display:block}
+.ans{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:4px 6px;margin:1px 0;font-size:13px;position:relative}
+.ans:hover{background:var(--tint)}
+.ans .mk{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--wis);flex:none}
+.ans.multi .mk{border-radius:4px}
+.ans.on .mk{background:var(--wis);box-shadow:inset 0 0 0 2px #fff}
+.ans.on{font-weight:600}
+.ans .t{flex:1}
+.ans .flag{display:none;font-size:11px;font-weight:600;color:var(--gap);background:#FBEDEC;border-radius:999px;padding:1px 7px}
+body.showgaps .ans .flag{display:inline}
+.ans .port{position:absolute;right:-10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;border:1.5px solid var(--line)}
+.ans.on .port{border-color:var(--wis);background:var(--wis)}
+.ans.hot{background:var(--sky)}
+
+.mid{display:flex;align-items:flex-start;justify-content:center;padding:0 24px}
+
+.surf{margin:22px 0 6px;display:flex;align-items:center;gap:8px;font:800 13px 'Plus Jakarta Sans',sans-serif}
+.surf:first-of-type{margin-top:0}
+.surf .sw{width:10px;height:10px;border-radius:3px}
+.surf small{font:500 12px Inter,sans-serif;color:var(--soft)}
+.surf a{margin-left:auto;font:600 12px Inter,sans-serif;color:var(--soft);text-decoration:none}
+.surf a:hover{color:var(--ink)}
+.sub2{font-size:11px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px 2px}
+.mo{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid transparent;border-radius:12px;box-shadow:var(--shadow);padding:7px 10px;margin:0 0 6px;font-size:13px;position:relative;transition:opacity .2s,background .2s}
+.mo .port{position:absolute;left:-5px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;border:1.5px solid var(--c,var(--line))}
+.mo .t{flex:1}
+.mo .st{font-size:11px;font-weight:600;border-radius:999px;padding:1px 8px;background:var(--tint);color:var(--soft);white-space:nowrap}
+.mo .st.done{background:#E5F2EF;color:#2F6E66}
+.mo .st.work{background:#F1EDFA;color:var(--wisd)}
+.mo .pre{font-size:11px;font-weight:600;color:var(--gap)}
+.mo.lit{border-color:var(--c)}
+.mo.lit .port{background:var(--c)}
+.mo.dim{opacity:.38}
+.mo.sel{background:var(--tint);border-color:var(--ink)}
+.mo.hot{background:var(--sky)}
+
+path.w{fill:none;stroke-width:1.3;opacity:.12;transition:opacity .15s,stroke-width .15s}
+path.w.lit{opacity:.75;stroke-width:2}
+path.w.and{stroke-dasharray:2 4}
+path.w.gap{stroke:var(--gap)!important;stroke-dasharray:5 4}
+path.w.gap{opacity:0}
+body.showgaps path.w.gap{opacity:.55}
+path.w.hot{opacity:1!important;stroke-width:2.6}
+path.w.cond{stroke:var(--wisd);stroke-dasharray:4 4;opacity:.7}
+body.focus path.w:not(.hot){opacity:.04}
+
+.panel{position:fixed;right:430px;bottom:20px;width:360px;max-height:70vh;overflow:auto;background:#fff;border-radius:20px;box-shadow:0 8px 40px rgba(34,68,107,.2);padding:18px 18px 16px;z-index:30;display:none}
+.panel.show{display:block}
+.panel h2{font-size:18px;font-weight:800;margin:4px 0 6px;padding-right:24px}
+.panel .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:20px;color:var(--soft)}
+.panel .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px}
+.panel p{margin:6px 0;color:var(--soft);font-size:13px}
+.panel ul{margin:6px 0 10px;padding-left:18px;font-size:13px}
+.panel ul li{margin:2px 0}
+.panel ul li.g{color:var(--gap)}
+.panel .lbl{font-size:12px;font-weight:700;margin-top:12px}
+.seg{display:flex;gap:6px;margin-top:6px}
+.seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 4px;font-size:12px;font-weight:600}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:13px Inter,sans-serif;min-height:60px;resize:vertical;color:var(--ink)}
+.open{display:block;text-align:center;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:9px;font-weight:600;font-size:13px}
+.foot{padding:0 28px 40px;color:var(--soft);font-size:12px;min-width:1100px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="row1">
+  <div>
+   <a class="back" href="index.html">‹ Back to the prototype</a>
+   <h1>Object map</h1>
+   <p class="sub">Every onboarding question on the left, every moment it can change on the right. Pick answers, or a preset route, to see which lines light up and what the couple would actually see. Hover anything to trace it. Click a moment to mark whether it’s designed.</p>
+  </div>
+  <div class="stats">
+   <div class="stat"><b id="sMo">0</b><span>moments on this route</span></div>
+   <div class="stat"><b id="sDes">0</b><span>designed overall</span></div>
+   <div class="stat"><b id="sGap">0</b><span>gaps to look at</span></div>
+  </div>
+ </div>
+ <div class="ctrl"><span class="lab">Route</span><span id="presets"></span></div>
+ <div class="ctrl"><span class="lab">Show</span>
+  <button class="pill on" data-surf="all">All screens</button><span id="surfBtns"></span>
+  <button class="pill gapbtn" id="gapBtn">Show gaps</button>
+ </div>
+ <div class="legend" id="legend"></div>
+</header>
+
+<div class="board" id="board">
+ <svg id="wires"></svg>
+ <div class="col" id="qcol"><p class="colh">What May asks</p></div>
+ <div class="mid"></div>
+ <div class="col" id="mcol"><p class="colh">What changes</p></div>
+</div>
+<p class="foot">Built from the prototype’s onboarding as of 16 Dec 2026. When a question, answer or screen changes in the prototype, update the lists at the top of this file’s script. Design status and notes are saved in this browser only.</p>
+
+<div class="panel" id="panel"></div>
+
+<script>
+/* ===================== Data =====================
+   SURF: the places a moment can show up.
+   M: moments (things the couple sees). pre = only reachable through a preset right now (a gap).
+   Q: questions in onboarding order. Each answer lists the moments it leads to:
+     'id'            a direct effect
+     '&id'           counts only together with other answers (eg all four pillars known)
+     '!id'           a gap: you'd expect this answer to lead there, but today only the preset does
+     '?qid'          this answer opens another question
+*/
+const SURF={
+ chat:{l:'Onboarding chat',c:'var(--chat)',scr:'onb'},
+ first:{l:'First Today',c:'var(--first)',scr:'first'},
+ plan:{l:'Plan',c:'var(--plan)',scr:'plan'},
+ budget:{l:'Budget',c:'var(--budget)',scr:'budgetSetup'},
+ brief:{l:'What May knows',c:'var(--brief)',scr:'brief'}};
+
+const M=[
+ // Onboarding chat
+ ['chat','How it starts',[
+  ['c_session','First planning session (voice call)','A 10-minute call. Both partners say hello so May learns their voices, and the pillars fill in live.','callOnb'],
+  ['c_booklater','“You’d pick a time and I’d call you both”','May explains booking, then carries on typing.'],
+  ['c_typed','Typed onboarding chat','The chat that scrolls up, with answer pills.'],
+  ['c_greet_two','“Lovely to meet you, Sam and Josh”','Any names that include a partner.'],
+  ['c_greet_one','“Lovely to meet you, Sam”','One person planning.']]],
+ ['chat','Four pillars',[
+  ['p_known','Pillar card filled in','White card with a filled wisteria dot and the answer.'],
+  ['p_explore','Pillar card says “To explore”','Open dot. Becomes work for the first week, never a follow-up now.'],
+  ['c_wrap_open','“We’ll work out … together this week”','After the money question, if any pillar is unsure. Names the open ones.'],
+  ['c_wrap_all','“Thanks, that’s all four”','Only when all four pillars are known.']]],
+ ['chat','May’s replies',[
+  ['c_feel_none','“We’ll work it out as we go”','No feel picked.'],
+  ['c_game','This-or-that game card','One visual card that fills as they pick.'],
+  ['c_steer_yes','“Done. I won’t bring those up.”',''],
+  ['c_steer_none','“Tell me any time if that changes”',''],
+  ['c_time_light','“I’ll do the research and only bring you the decisions”','For an hour or two a week.'],
+  ['c_time_jobs','“I’ll keep each week to a few small jobs”',''],
+  ['c_when_saved','“I’ll save decisions for then”',''],
+  ['c_when_short','“Then I’ll keep things short”',''],
+  ['c_load_short','“I’ll keep your list short”','Mostly one person.'],
+  ['c_load_jobs','“I can give each of you your own jobs”',''],
+  ['c_pro_coord','“I’ll keep notes they can pick up from”','Day-of coordinator.'],
+  ['c_pro_planner','“I’ll copy them in”','A planner.'],
+  ['c_pro_none','“Got it.”','No planner. Might deserve more than two words.'],
+  ['c_pro_later','“We’ll come back to it”',''],
+  ['c_disclosure','“I’m an AI assistant, and I always say so”','Always shown with the role question.'],
+  ['c_share_invite','“I’ll send the invites once you’re set up”',''],
+  ['c_share_none','“Easy to change later”',''],
+  ['c_src_family','“I’ll keep track of what family have offered”',''],
+  ['c_src_credit','“I’ll flag anything that would go on a card”',''],
+  ['c_gifts_extra','“I’ll treat gifts as extra”',''],
+  ['c_gifts_wait','“I won’t count that money until it’s in”','Counting on a fair bit or most of it.'],
+  ['c_inbox_make','“I can make one for you”',''],
+  ['c_inbox_connect','“Connecting it will be the first thing on your Today”',''],
+  ['c_ready','“Your plan is ready”','The last big moment before First Today.']]],
+ ['chat','Your brief (playback card)',[
+  ['pb_people','Planning: their names',''],
+  ['pb_feel','The feel, and what they leaned to in the game',''],
+  ['pb_steer','Steer clear of',''],
+  ['pb_time','Your time',''],
+  ['pb_money','Money: where it comes from',''],
+  ['pb_money_none','Money: “To talk about”',''],
+  ['pb_gifts','“Gifts as expected, not in hand”',''],
+  ['pb_role','My role','']]],
+ // First Today
+ ['first','Header and May’s note',[
+  ['h_date_exact','“Saturday 13 May 2028”',''],
+  ['h_date_season','“Spring 2028” (or summer, or later)',''],
+  ['h_date_none','“Sometime in 2028”',''],
+  ['h_place','Place shown under the welcome',''],
+  ['h_noplace','“Place to explore”',''],
+  ['f_blank','“No answers yet is a normal place to start”','May’s note. Only appears through the “Knows nothing yet” preset.','first','blank']]],
+ ['first','Set up',[
+  ['f_halfway','Check what I found in your inbox','3 venues, 2 quotes and a florist waiting. Only through the “Halfway there” preset.','first','halfway'],
+  ['t_inbox_setup','Set up your wedding inbox',''],
+  ['t_inbox_connect','Connect your wedding inbox',''],
+  ['t_invite_josh','Invite Josh to May',''],
+  ['t_invite_others','Invite others to May',''],
+  ['f_solo','“Planning on your own is fine”','Gentler invite copy. Only through the “Planning alone” preset.','first','solo'],
+  ['t_invite_planner','Invite your planner','']]],
+ ['first','This week',[
+  ['n_when','Pillars card: “Next: when”','The button points at the first unsettled pillar, in the order when, how many, how much, where.'],
+  ['n_people','Pillars card: “Next: plan a guest list night”',''],
+  ['n_money','Pillars card: “Next: a budgeting session with May”',''],
+  ['n_where','Pillars card: “Next: where”','Where comes last because it depends on the others.'],
+  ['t_pillars_done','Pillars card: “All four settled”',''],
+  ['t_venue_locked','Find your venue (locked)','Waits until the pillars are settled.'],
+  ['t_venue_ready','Find your venue, step 1 ready','“May has ideas ready.”'],
+  ['t_photographer','Book your photographer','Replaces the venue task when the venue’s already booked.'],
+  ['f_gifts','The gift money gap','Only through the “Relying on gift money” preset.','first','gifts']]],
+ ['first','Also soon, and to decide',[
+  ['t_guest_night','Guest list: “One night in, with a takeaway”','When guest numbers aren’t known.'],
+  ['t_guest_shared','Guest list: “A shared list you can both add to”',''],
+  ['t_budget','Budgeting session with May','Always on First Today.'],
+  ['f_nomoney','“Budgeting session, when you’re ready”','No figures anywhere. Only through the “Not ready to talk money” preset.','first','nomoney'],
+  ['t_decide_pro','Decide: planner or day-of coordinator?','']]],
+ // Plan
+ ['plan','Timeline',[
+  ['pl_exact','Dates are exact','Working back from the date.'],
+  ['pl_around','Dates say “around”','Working back from the season.'],
+  ['pl_2028','Works back from “sometime in 2028”',''],
+  ['pl_book_pro','6 months: book your planner or coordinator',''],
+  ['pl_outfits','9 months: outfits, with fittings planned',''],
+  ['pl_hen','9 months: hen and stag dos become a task','Otherwise sits as “Later”.'],
+  ['pl_beauty','6 months: beauty plan becomes a task',''],
+  ['pl_honey','6 months: honeymoon becomes a task','']]],
+ // Budget
+ ['budget','Budgeting session',[
+  ['b_target','The figure they’re aiming for','Set from the money answer.'],
+  ['b_local','Local estimates for their place and guest count','Uses where and how many.']]],
+ // Brief
+ ['brief','What May knows',[
+  ['br_how','How you like to plan','Time, when, who shares the load, pro help.'],
+  ['br_steer','Steer clear of switches',''],
+  ['br_auto','How much May does on her own','']]]
+];
+
+const NOT='Not sure yet';
+const Q=[
+ {id:'hello',chap:'Hello',q:'How do you want to start?',a:[
+  ['Start our first session',['c_session']],
+  ['Book it for later',['c_booklater','c_typed'],'Only a line for now. Is there a booked-call moment to design?'],
+  ['Let’s type instead',['c_typed'],null,1]]},
+ {id:'names',q:'What should I call you?',a:[
+  ['Sam and Josh',['c_greet_two','t_invite_josh','pb_people'],null,1],
+  ['Just me, Sam',['c_greet_one','t_invite_others','pb_people','!f_solo']],
+  ['Sam, Josh and Sam’s mum',['c_greet_two','t_invite_josh','pb_people'],'The mum isn’t invited or mentioned anywhere after this.']]},
+ {id:'path',q:'Where are you with planning?',note:'No answer here changes anything yet. The “Halfway there” and “Knows nothing yet” presets fake it.',a:[
+  ['We’ve just got engaged',['!f_blank'],'Changes nothing yet'],
+  ['We know what we want',[],'Changes nothing yet',1],
+  ['We’re halfway there',['!f_halfway'],'Changes nothing yet']]},
+ {id:'when',chap:'Four pillars',q:'When are you thinking?',a:[
+  ['Spring 2028',['p_known','h_date_season','pl_around','&c_wrap_all','&t_pillars_done','&t_venue_ready'],null,1],
+  ['Summer 2028',['p_known','h_date_season','pl_around','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  ['Later in 2028',['p_known','h_date_season','pl_around','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  ['We have a date',['p_known','h_date_exact','pl_exact','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  [NOT,['p_explore','h_date_none','pl_2028','c_wrap_open','n_when','t_venue_locked']]]},
+ {id:'where',q:'Where?',a:[
+  ['Near home',['p_known','h_place','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],null,1],
+  ['Somewhere meaningful',['p_known','h_place','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],'Same as near home after this. Where is meaningful?'],
+  ['Abroad',['p_known','h_place','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],'Same as near home after this. Abroad likely needs its own path.'],
+  ['We have a venue',['p_known','h_place','b_local','t_photographer','&c_wrap_all','&t_pillars_done']],
+  [NOT,['p_explore','h_noplace','c_wrap_open','n_where','t_venue_locked']]]},
+ {id:'people',q:'Roughly how many people?',a:[
+  ['Just us',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],'Still gets a guest list task and estimates for 120 guests.'],
+  ['Under 50',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],'Budget estimates use 50 guests'],
+  ['50 to 120',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  ['120+',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],null,1],
+  [NOT,['p_explore','c_wrap_open','n_people','t_guest_night','t_venue_locked']]]},
+ {id:'money',q:'Roughly how much could you spend?',a:[
+  ['Under £15k',['p_known','b_target','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  ['£15k to £30k',['p_known','b_target','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  ['£30k to £50k',['p_known','b_target','&c_wrap_all','&t_pillars_done','&t_venue_ready'],null,1],
+  ['£50k+',['p_known','b_target','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  [NOT,['p_explore','c_wrap_open','n_money','t_venue_locked','b_target','!f_nomoney'],'Budget session still assumes £35k']]},
+ {id:'feel',chap:'The feel',multi:1,q:'How should it feel?',note:'Only shows up in the playback so far. Venue ideas don’t use it yet.',a:[
+  ['Relaxed',['pb_feel'],null,1],['Elegant',['pb_feel']],['Intimate',['pb_feel']],['Big party',['pb_feel'],null,1],['Traditional',['pb_feel']],['Outdoorsy',['pb_feel']],['Romantic',['pb_feel']],['A bit quirky',['pb_feel']],
+  [NOT,['c_feel_none']]]},
+ {id:'pairs',q:'This or that game',a:[['Plays all five pairs',['c_game','pb_feel'],null,1]]},
+ {id:'steer',multi:1,q:'Anything I should steer clear of?',a:[
+  ['Body, weight or fitness talk',['c_steer_yes','pb_steer','br_steer'],null,1],
+  ['Ways to spend more',['c_steer_yes','pb_steer','br_steer'],null,1],
+  ['Family dynamics',['c_steer_yes','pb_steer','br_steer']],
+  ['None of these',['c_steer_none','pb_steer']]]},
+ {id:'time',chap:'Working together',q:'How much time each week?',a:[
+  ['An hour or two',['c_time_light','pb_time','br_how']],
+  ['A few hours',['c_time_jobs','pb_time','br_how'],null,1],
+  ['Most evenings',['c_time_jobs','pb_time','br_how']],
+  ['It changes week to week',['c_time_jobs','pb_time','br_how']]]},
+ {id:'timeWhen',multi:1,q:'When do you usually get to it?',a:[
+  ['Weekday evenings',['c_when_saved','pb_time','br_how'],null,1],
+  ['Lunch breaks',['c_when_saved','pb_time','br_how']],
+  ['On the commute',['c_when_saved','pb_time','br_how'],'A cue for calls with May?'],
+  ['Weekends',['c_when_saved','pb_time','br_how'],null,1],
+  ['It varies',['c_when_short','pb_time']]]},
+ {id:'load',q:'Mostly one of you, or shared?',a:[
+  ['Mostly me',['c_load_short','br_how','!f_solo']],
+  ['Shared with my partner',['c_load_jobs','br_how'],null,1],
+  ['Family or a friend is helping too',['c_load_jobs','br_how'],'Who? Nothing asks or invites them.'],
+  ['A mix',['c_load_jobs','br_how']]]},
+ {id:'pro',q:'A planner, or a coordinator on the day?',a:[
+  ['A day-of coordinator',['c_pro_coord','pl_book_pro','br_how']],
+  ['A planner',['c_pro_planner','t_invite_planner','pl_book_pro','br_how']],
+  ['No, just us',['c_pro_none','br_how']],
+  [NOT,['c_pro_later','t_decide_pro','br_how'],null,1]]},
+ {id:'role',chap:'May’s role',q:'How much should I do on my own?',a:[
+  ['Draft everything, you send',['c_disclosure','pb_role','br_auto']],
+  ['Send chasers on my own',['c_disclosure','pb_role','br_auto'],null,1],
+  ['Send enquiries and chasers',['c_disclosure','pb_role','br_auto']]]},
+ {id:'share',multi:1,q:'Anyone else who should see the plan?',note:'These don’t change the invite card on First Today yet.',a:[
+  ['Family, view only',['c_share_invite'],null,1],
+  ['Our wedding party',['c_share_invite']],
+  ['A planner or coordinator',['c_share_invite']],
+  ['Just us for now',['c_share_none']]]},
+ {id:'moneySrc',chap:'Money',multi:1,q:'Where is the money coming from?',note:'The Budget tab’s “where the money comes from” doesn’t use these yet.',a:[
+  ['Our savings',['pb_money'],null,1],
+  ['Family is helping',['c_src_family','pb_money'],null,1],
+  ['Gift money from guests',['pb_money','?gifts'],null,1],
+  ['Credit card or loan',['c_src_credit','pb_money']],
+  ['Rather not say',['pb_money_none']]]},
+ {id:'gifts',q:'How much are you counting on gift money?',cond:'Only asked if they pick “Gift money from guests”.',a:[
+  ['None, it’s a bonus',['c_gifts_extra']],
+  ['A little',['c_gifts_extra'],null,1],
+  ['A fair bit',['c_gifts_wait','pb_gifts','!f_gifts']],
+  ['Most of it',['c_gifts_wait','pb_gifts','!f_gifts']]]},
+ {id:'inbox',chap:'Inbox',q:'A separate email for the wedding?',a:[
+  ['Yes, we have one',['c_inbox_connect','t_inbox_connect']],
+  ['Not yet',['c_inbox_make','t_inbox_setup'],null,1],
+  ['We’ll use our own',['c_inbox_connect','t_inbox_setup'],'May says “connect”, but the card says “Set up”.']]},
+ {id:'wrap',chap:'Your brief',multi:1,q:'Want help with any of these too?',a:[
+  ['Website and RSVPs',['c_ready'],'Nothing in the Plan for this yet'],
+  ['Outfits and fittings',['c_ready','pl_outfits']],
+  ['Beauty prep',['c_ready','pl_beauty']],
+  ['Hen and stag dos',['c_ready','pl_hen']],
+  ['Honeymoon',['c_ready','pl_honey']],
+  ['Looks right',['c_ready']]]}
+];
+
+/* Preset routes. These mirror the prototype’s “Forks in the conversation”. */
+const PRESETS=[
+ ['default','May’s default answers',{}],
+ ['voice','Starts with a voice call',{hello:['Start our first session']}],
+ ['blank','Knows nothing yet',{path:['We’ve just got engaged'],when:[NOT],where:[NOT],people:[NOT],money:[NOT],feel:[NOT],pro:[NOT],moneySrc:['Rather not say']}],
+ ['sorted','Has the date and venue',{when:['We have a date'],where:['We have a venue'],people:['120+'],money:['£30k to £50k'],inbox:['Yes, we have one'],pro:['A day-of coordinator']}],
+ ['halfway','Halfway there',{path:['We’re halfway there'],where:[NOT],inbox:['Yes, we have one']}],
+ ['solo','Planning alone',{names:['Just me, Sam'],load:['Mostly me'],share:['Just us for now']}],
+ ['planner','Has a planner',{pro:['A planner'],share:['A planner or coordinator']}],
+ ['nomoney','Not ready to talk money',{money:[NOT],moneySrc:['Rather not say']}],
+ ['gifts','Relying on gift money',{moneySrc:['Our savings','Gift money from guests','Credit card or loan'],gifts:['Most of it']}]];
+
+/* ===================== State ===================== */
+const MO={};M.forEach(([s,g,list])=>list.forEach(([id,l,d,scr,pre])=>MO[id]={id,s,g,l,d,scr:scr||SURF[s].scr,pre}));
+const QI={};Q.forEach(q=>QI[q.id]=q);
+let sel={},preset='default',surfF='all',focusId=null;
+const STKEY='wim-map-status';
+let STATUS={};try{STATUS=JSON.parse(localStorage.getItem(STKEY)||'{}')}catch(e){}
+const saveStatus=()=>{try{localStorage.setItem(STKEY,JSON.stringify(STATUS))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+
+function applyPreset(id){
+ preset=id;const p=PRESETS.find(x=>x[0]===id)[2];sel={};
+ Q.forEach(q=>{const want=p[q.id]||q.a.filter(a=>a[3]).map(a=>a[0]);sel[q.id]=new Set(want)});
+ render();
+}
+const asked=q=>!q.id||q.id!=='gifts'||sel.moneySrc.has('Gift money from guests');
+const known=k=>!sel[k].has(NOT);
+
+/* Which moments this route reaches */
+function litSet(){
+ const L=new Set();
+ Q.forEach(q=>{if(!asked(q))return;q.a.forEach(([t,to])=>{if(!sel[q.id].has(t))return;to.forEach(x=>{if(/^[a-z]/.test(x))L.add(x)})})});
+ const pill=['when','people','money','where'],allK=pill.every(known);
+ if(allK){L.add('c_wrap_all');L.add('t_pillars_done');if(sel.where.has('We have a venue'))L.delete('t_venue_ready');else L.add('t_venue_ready')}
+ // the "next" button only points at the first open pillar
+ const first=pill.find(k=>!known(k));['n_when','n_people','n_money','n_where'].forEach(n=>L.delete(n));if(first)L.add('n_'+first);
+ if(sel.where.has('We have a venue')){L.delete('t_venue_locked')}
+ if(!allK&&!sel.where.has('We have a venue'))L.add('t_venue_locked');
+ // presets that switch on extra moments in the prototype
+ Object.values(MO).forEach(m=>{if(m.pre&&m.pre===preset)L.add(m.id)});
+ if(preset==='solo'){L.delete('t_invite_others')}
+ L.add('t_budget');if(preset==='nomoney'){L.delete('t_budget')}
+ if(preset==='halfway'){L.delete('t_inbox_connect')}
+ return L;
+}
+
+/* ===================== Render ===================== */
+function render(){
+ // presets
+ $('#presets').innerHTML=PRESETS.map(([k,l])=>`<button class="pill ${preset===k?'on':''}" data-preset="${k}">${esc(l)}</button>`).join(' ')+(preset==='custom'?' <button class="pill on">Your own route</button>':'');
+ $('#surfBtns').innerHTML=Object.entries(SURF).map(([k,s])=>`<button class="pill ${surfF===k?'on':''}" data-surf="${k}">${esc(s.l)}</button>`).join(' ');
+ document.querySelector('[data-surf="all"]').classList.toggle('on',surfF==='all');
+ $('#legend').innerHTML=Object.entries(SURF).map(([k,s])=>`<span><i style="background:${s.c}"></i>${esc(s.l)}</span>`).join('')+'<span><i class="and"></i>Counts only with other answers</span><span><i class="dash"></i>Gap: you’d expect this, but only the preset does it</span>';
+ // questions
+ let h='<p class="colh">What May asks</p>';
+ Q.forEach(q=>{
+  if(q.chap)h+=`<div class="chap">${esc(q.chap)}</div>`;
+  h+=`<div class="q ${asked(q)?'':'skipped'}" id="q-${q.id}"><h3>${esc(q.q)}</h3><p class="qn">${q.multi?'Pick any':'Pick one'}${q.cond?' · '+esc(q.cond):''}</p>${q.note?`<p class="note">${esc(q.note)}</p>`:''}`;
+  q.a.forEach(([t,to,flag],i)=>{h+=`<button class="ans ${q.multi?'multi':''} ${sel[q.id].has(t)?'on':''}" data-q="${q.id}" data-i="${i}" id="a-${q.id}-${i}"><span class="mk"></span><span class="t">${esc(t)}</span>${flag?`<span class="flag" title="${esc(flag)}">${esc(flag.length>30?'Gap':flag)}</span>`:''}<span class="port"></span></button>`});
+  h+='</div>';
+ });
+ $('#qcol').innerHTML=h;
+ // moments
+ const L=litSet();
+ h='<p class="colh">What changes</p>';let lastS='';
+ M.forEach(([s,g,list])=>{
+  if(surfF!=='all'&&surfF!==s)return;
+  if(s!==lastS){h+=`<div class="surf"><span class="sw" style="background:${SURF[s].c}"></span>${esc(SURF[s].l)}<a href="index.html#${SURF[s].scr}" target="_blank">Open ↗</a></div>`;lastS=s}
+  h+=`<div class="sub2">${esc(g)}</div>`;
+  list.forEach(([id])=>{const m=MO[id],st=STATUS[id]?.s;
+   h+=`<button class="mo ${L.has(id)?'lit':'dim'} ${focusId===id?'sel':''}" style="--c:${SURF[s].c}" data-m="${id}" id="m-${id}"><span class="port"></span><span class="t">${esc(m.l)}${m.pre?' <span class="pre">· preset only</span>':''}</span>${st?`<span class="st ${st}">${{done:'Designed',work:'Needs work'}[st]}</span>`:''}</button>`});
+ });
+ $('#mcol').innerHTML=h;
+ // stats
+ const vis=[...L].filter(id=>MO[id]);
+ $('#sMo').textContent=vis.length;
+ const all=Object.keys(MO);$('#sDes').textContent=`${all.filter(id=>STATUS[id]?.s==='done').length} / ${all.length}`;
+ let gaps=0;Q.forEach(q=>{if(q.note)gaps++;q.a.forEach(a=>{if(a[2])gaps++})});$('#sGap').textContent=gaps;
+ requestAnimationFrame(drawWires);
+ if(focusId)showPanel(focusId);
+}
+
+function edges(){
+ const E=[];
+ Q.forEach(q=>q.a.forEach(([t,to],i)=>to.forEach(x=>{
+  const k=x[0]==='&'?'and':x[0]==='!'?'gap':x[0]==='?'?'cond':'';const id=k?x.slice(1):x;
+  E.push({q:q.id,i,t,id,k});
+ })));
+ return E;
+}
+function drawWires(){
+ const svg=$('#wires'),b=$('#board').getBoundingClientRect(),L=litSet();
+ let h='';
+ edges().forEach(e=>{
+  const a=document.getElementById(`a-${e.q}-${e.i}`);if(!a)return;
+  let tEl,col;
+  if(e.k==='cond'){tEl=document.getElementById('q-'+e.id);col='var(--wisd)'}
+  else{tEl=document.getElementById('m-'+e.id);if(!tEl)return;col=SURF[MO[e.id].s].c}
+  const ar=a.getBoundingClientRect(),tr=tEl.getBoundingClientRect();
+  const x1=ar.right-b.left+2,y1=ar.top+ar.height/2-b.top;
+  let x2,y2,d;
+  if(e.k==='cond'){x2=tr.right-b.left;y2=tr.top+22-b.top;const cx=x1+90;d=`M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`}
+  else{x2=tr.left-b.left-2;y2=tr.top+tr.height/2-b.top;const dx=(x2-x1)*.45;d=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`}
+  const on=asked(QI[e.q])&&sel[e.q].has(e.t)&&(e.k==='cond'||L.has(e.id)||e.k==='gap'&&MO[e.id].pre===preset);
+  h+=`<path class="w ${e.k} ${on&&e.k!=='gap'?'lit':''}" data-q="${e.q}" data-i="${e.i}" data-m="${e.id}" stroke="${col}" d="${d}"/>`;
+ });
+ svg.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);
+ svg.innerHTML=h;
+}
+
+/* ===================== Hover and focus ===================== */
+function hot(on,q,i,m){
+ document.body.classList.toggle('focus',on);
+ document.querySelectorAll('.hot').forEach(x=>x.classList.remove('hot'));
+ if(!on)return;
+ const ps=[...document.querySelectorAll('path.w')].filter(p=>m?p.dataset.m===m:(p.dataset.q===q&&p.dataset.i==i));
+ ps.forEach(p=>{p.classList.add('hot');document.getElementById(`a-${p.dataset.q}-${p.dataset.i}`)?.classList.add('hot');document.getElementById('m-'+p.dataset.m)?.classList.add('hot')});
+ if(m)document.getElementById('m-'+m)?.classList.add('hot');
+}
+document.addEventListener('mouseover',e=>{const a=e.target.closest('.ans'),m=e.target.closest('.mo');if(a)hot(true,a.dataset.q,a.dataset.i);else if(m)hot(true,null,null,m.dataset.m);else if(focusId)hot(true,null,null,focusId);else hot(false)});
+
+function showPanel(id){
+ const m=MO[id],P=$('#panel'),st=STATUS[id]||{};
+ const from=[];Q.forEach(q=>q.a.forEach(([t,to])=>to.forEach(x=>{const k=x[0]==='!'?'g':'';if(x.replace(/^[&!?]/,'')===id)from.push({q:q.q,t,k})})));
+ const pre=m.pre?PRESETS.find(p=>p[0]===m.pre):null;
+ P.innerHTML=`<button class="x" data-close aria-label="Close">×</button><span class="tag" style="background:${SURF[m.s].c}">${esc(SURF[m.s].l)}</span><h2>${esc(m.l)}</h2>${m.d?`<p>${esc(m.d)}</p>`:''}
+ <div class="lbl">Reached from</div><ul>${from.length?from.map(f=>`<li class="${f.k}">${esc(f.t)} <span style="color:var(--soft)">· ${esc(f.q)}</span>${f.k?' (only via the preset today)':''}</li>`).join(''):'<li>Every route</li>'}${pre?`<li>The “${esc(pre[1])}” preset</li>`:''}</ul>
+ <div class="lbl">Design status</div><div class="seg">${[['','Not reviewed'],['done','Designed'],['work','Needs work']].map(([k,l])=>`<button class="${(st.s||'')===k?'on':''}" data-st="${k}">${l}</button>`).join('')}</div>
+ <div class="lbl">Notes</div><textarea id="stNote" placeholder="What needs to change here?">${esc(st.n||'')}</textarea>
+ <a class="open" href="index.html#${m.pre?'fork-'+m.pre:m.scr}" target="_blank">Open in the prototype ↗</a>`;
+ P.classList.add('show');
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const pr=t.closest('[data-preset]');if(pr){applyPreset(pr.dataset.preset);return}
+ const sf=t.closest('[data-surf]');if(sf){surfF=sf.dataset.surf;render();return}
+ if(t.closest('#gapBtn')){document.body.classList.toggle('showgaps');$('#gapBtn').classList.toggle('on');requestAnimationFrame(drawWires);return}
+ const a=t.closest('.ans');if(a){const q=QI[a.dataset.q],ans=q.a[a.dataset.i][0],s=sel[q.id];
+  if(q.multi){const none=q.a[q.a.length-1][0];if(s.has(ans))s.delete(ans);else{if(ans===none||ans===NOT)s.clear();else{s.delete(none);s.delete(NOT)}s.add(ans)}}
+  else{s.clear();s.add(ans)}
+  preset='custom';render();return}
+ const m=t.closest('.mo');if(m){focusId=m.dataset.m;render();return}
+ if(t.closest('[data-close]')){focusId=null;$('#panel').classList.remove('show');render();return}
+ const stb=t.closest('[data-st]');if(stb&&focusId){STATUS[focusId]={...(STATUS[focusId]||{}),s:stb.dataset.st};saveStatus();render();return}
+});
+document.addEventListener('input',e=>{if(e.target.id==='stNote'&&focusId){STATUS[focusId]={...(STATUS[focusId]||{}),n:e.target.value};saveStatus()}});
+addEventListener('resize',()=>requestAnimationFrame(drawWires));
+document.fonts?.ready.then(()=>requestAnimationFrame(drawWires));
+
+applyPreset('default');
+</script>
+</body>
+</html>
