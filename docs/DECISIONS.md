@@ -64,3 +64,5 @@ These come from Sam's three rounds of feedback on the prototype.
   - pill chips, and full-width rounded buttons
   - a cleaner tab bar
 - The serif headings and cream-tinted panels are gone: Sam found them musty. Cream stays an accent only.
+
+- 16 Dec: the four pillar cards at the top are now white cards with soft shadows, like the rest of the app. A filled wisteria dot marks a known answer and an open dot marks one to work out together. The blue fill is gone.
