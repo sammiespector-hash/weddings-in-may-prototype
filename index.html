@@ -587,8 +587,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- May's face: one drawing, six expressions ---------- */
+const mavState=ex=>({happy:'idle',listening:'listening',thinking:'thinking',celebrating:'ok',ok:'ok',concerned:'idle',sorry:'idle',pointing:'pointing'}[ex]||'idle');
 function face(ex='happy',size=44,intro=false,bare=false){
- const st={happy:'idle',listening:'listening',thinking:'thinking',celebrating:'ok',concerned:'idle',sorry:'idle',pointing:'pointing'}[ex]||'idle';
+ const st=mavState(ex);
  return `<span class="face mav${bare?' bare':''}" style="width:${size}px;height:${size}px" aria-hidden="true"><may-avatar state="${st}" crop="${size>=100?'full':'face'}"${intro?' intro':''} style="width:${size}px"></may-avatar></span>`;
 }
 
@@ -797,18 +798,18 @@ function onbView(){
 
 /* ---------- First planning session (voice) ---------- */
 const SESSION=[
- ['may','Hi both, I’m May, your AI wedding planner. Think of this as our first planning session.',{topic:'Getting to know you'}],
- ['may','Could you each say hello, so I learn your voices?'],
+ ['may','Hi both, I’m May, your AI wedding planner. Think of this as our first planning session.',{topic:'Getting to know you',ex:'happy'}],
+ ['may','Could you each say hello, so I learn your voices?',{ex:'pointing'}],
  ['Sam','Hi May, I’m Sam.',{aff:'Sam’s voice',names:'Sam'}],
  ['Josh','And I’m Josh!',{aff:'Josh’s voice',names:'Sam and Josh'}],
- ['may','Nice to meet you both. First, four big answers: when, where, how many people and how much. Rough is fine.',{topic:'The four answers'}],
+ ['may','Nice to meet you both. First, four big answers: when, where, how many people and how much. Rough is fine.',{topic:'The four answers',ex:'pointing'}],
  ['Sam','We’re thinking spring 2028. May, ideally.',{p:['when','Spring 2028'],aff:'Spring 2028'}],
  ['Josh','Near home in London. Probably 120-ish people.',{p:['where','Near home, London'],p2:['people','About 120 guests'],aff:'London, about 120'}],
- ['may','And roughly how much could you spend?'],
+ ['may','And roughly how much could you spend?',{ex:'happy'}],
  ['Sam','Around thirty-five thousand, with some help from family.',{p:['money','About £35k'],aff:'About £35k, family helping'}],
- ['may','Thanks. I’ll have more questions later in the week. How do you want it to feel?',{topic:'How it should feel'}],
+ ['may','Thanks. I’ll have more questions later in the week. How do you want it to feel?',{topic:'How it should feel',ex:'celebrating'}],
  ['Josh','Relaxed. Really good food, and lots of dancing.',{aff:'Relaxed, great food, dancing',feel:['Relaxed','Big party']}],
- ['may','That helps a lot. A few quick things on screen and you’re done.',{topic:'Nearly done'}]];
+ ['may','That helps a lot. A few quick things on screen and you’re done.',{topic:'Nearly done',ex:'celebrating'}]];
 let sessTimer=null;
 function sessionScreen(){
  S.vc={k:0,aff:[],topic:'Getting to know you',caps:[]};
@@ -836,8 +837,9 @@ function sessTick(){
   if(sec%2===1){if(k>=SESSION.length){if(sec>SESSION.length*2+2){clearInterval(sessTimer);endSession()}return}
    const [who,txt,fx]=SESSION[k++];const c=$('#scap');
    if(c){c.innerHTML=`<p class="fade"><b class="${who==='may'?'sm':who==='Sam'?'s1':'s2'}">${who==='may'?'May':who}</b> ${esc(txt)}</p>`}
-   const f=$('#sface'),av=f&&f.querySelector('may-avatar');if(av)av.state=who==='may'?'idle':'listening';const o=$('#orb');if(o)o.className='orb '+(who==='may'?'talk':'hear');
-   sessApply(fx)}},1000);
+   const f=$('#sface'),av=f&&f.querySelector('may-avatar');if(av)av.state=who==='may'?mavState(fx&&fx.ex):'listening';const o=$('#orb');if(o)o.className='orb '+(who==='may'?'talk':'hear');
+   sessApply(fx)}
+  else{const nx=SESSION[k],pv=SESSION[k-1];if(nx&&pv&&nx[0]==='may'&&pv[0]!=='may'){const av=$('#sface may-avatar');if(av)av.state='thinking'}}},1000);
 }
 function endSession(){
  clearInterval(sessTimer);
@@ -1064,20 +1066,21 @@ draftRelease:{g:'app',label:'Draft: let the date go',why:'Most vendors never hea
 };
 
 /* ---------- Call screen (shared by onboarding and the app) ---------- */
-const CAPS={onb:[['may','Tell me what you picture. A big party, a tiny elopement, somewhere sunny…','happy'],['you','Something relaxed, probably London. Really good food, and lots of dancing.','listening'],['may','Love that. Dancing tells me a lot. I’ll add relaxed, London and great food to your notes.','happy']],
- app:[['you','…and the band should start after the speeches, not during dinner.','listening'],['may','Got it. I’ll tell Lumière Trio and The Night Owls the first set starts around 9pm.','happy'],['you','Also I’d rather spend more on flowers than favours. And Josh’s mum only wants her hair done.','listening'],['may','Noted, all three. I’ll play them back before I change anything.','thinking']]};
+const CAPS={onb:[['may','Tell me what you picture. A big party, a tiny elopement, somewhere sunny…','pointing'],['you','Something relaxed, probably London. Really good food, and lots of dancing.','listening'],['may','Love that. Dancing tells me a lot. I’ll add relaxed, London and great food to your notes.','celebrating']],
+ app:[['you','…and the band should start after the speeches, not during dinner.','listening'],['may','Got it. I’ll tell Lumière Trio and The Night Owls the first set starts around 9pm.','celebrating'],['you','Also I’d rather spend more on flowers than favours. And Josh’s mum only wants her hair done.','listening'],['may','Noted, all three. I’ll play them back before I change anything.','pointing']]};
 let callTimer=null;
 function callScreen(mode){
  const lines=CAPS[mode];S.call=0;
  setTimeout(()=>tick(mode,lines),600);
- return `<div class="scr call fade" style="padding-top:40px"><div class="center"><div class="ring" id="ring">${face('listening',180)}</div><h2 style="font-size:28px;margin:16px 0 0">May</h2><p id="ctime" style="color:#c9d8ea;margin:4px 0 0">Listening · 0:00</p>
+ return `<div class="scr call fade" style="padding-top:40px"><div class="center"><div class="ring" id="ring">${face(lines[0][0]==='you'?'listening':'happy',180,true)}</div><h2 style="font-size:28px;margin:16px 0 0">May</h2><p id="ctime" style="color:#c9d8ea;margin:4px 0 0">Listening · 0:00</p>
  <div class="caps" id="caps" aria-live="polite"><p style="color:#c9d8ea;font-size:12px;font-weight:600;margin-bottom:10px">Live captions</p></div>
  <div class="ctl"><button data-toast="Muted. May can’t hear you."><i>🔇</i>Mute</button><button data-go="${mode==='onb'?'onb':'talk'}" data-talkfromcall><i>⌨</i>Type</button><button class="end" data-endcall="${mode}"><i>✕</i>End call</button></div></div></div>`;
 }
 function tick(mode,lines){
  clearInterval(callTimer);let sec=0,k=0;const t=$('#ctime');
  callTimer=setInterval(()=>{const T=$('#ctime');if(!T){clearInterval(callTimer);return}sec++;T.textContent=`${lines[Math.min(k,lines.length-1)]?.[0]==='you'?'Listening':'Talking'} · 0:${String(sec).padStart(2,'0')}`;
-  if(sec%2===0&&k<lines.length){const [who,txt,ex]=lines[k++];const c=$('#caps');if(c){c.insertAdjacentHTML('beforeend',`<p class="${who==='you'?'you':''} fade">${who==='you'?'You':'May'}: ${esc(txt)}</p>`);$('#ring').innerHTML=face(ex,180)}}},1000);
+  if(sec%2===0&&k<lines.length){const [who,txt,ex]=lines[k++];const c=$('#caps');if(c){c.insertAdjacentHTML('beforeend',`<p class="${who==='you'?'you':''} fade">${who==='you'?'You':'May'}: ${esc(txt)}</p>`);const av=$('#ring may-avatar');if(av)av.state=mavState(ex)}}
+  else if(sec%2===1&&k<lines.length&&k>0&&lines[k][0]==='may'&&lines[k-1][0]!=='may'){const av=$('#ring may-avatar');if(av)av.state='thinking';T.textContent='Thinking · 0:'+String(sec).padStart(2,'0')}},1000);
 }
 
 /* ---------- Talk to May sheet ---------- */

@@ -66,3 +66,4 @@ These come from Sam's three rounds of feedback on the prototype.
 - The serif headings and cream-tinted panels are gone: Sam found them musty. Cream stays an accent only.
 
 - 16 Dec: the four pillar cards at the top are now white cards with soft shadows, like the rest of the app. A filled wisteria dot marks a known answer and an open dot marks one to work out together. The blue fill is gone.
+- 16 Dec: on both voice calls May changes expression as the conversation goes. She listens while you talk, thinks for a beat before she answers, points when she asks or suggests something, gives the OK sign when she's captured something, and is idle otherwise. The states cross-fade, and the dots gather into May when the call connects.
