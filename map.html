@@ -108,6 +108,7 @@ body.focus path.w:not(.hot){opacity:.04}
 .seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .panel textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:13px Inter,sans-serif;min-height:60px;resize:vertical;color:var(--ink)}
 .open{display:block;text-align:center;margin-top:12px;background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:9px;font-weight:600;font-size:13px}
+.tok{display:inline-block;background:#F1EDFA;color:var(--wisd);border-radius:6px;padding:0 6px;font-weight:600;font-size:.92em;line-height:1.5}
 .foot{padding:0 28px 40px;color:var(--soft);font-size:12px;min-width:1100px}
 </style>
 </head>
@@ -117,7 +118,7 @@ body.focus path.w:not(.hot){opacity:.04}
   <div>
    <a class="back" href="index.html">‹ Back to the prototype</a>
    <h1>Object map</h1>
-   <p class="sub">Every onboarding question on the left, every moment it can change on the right. Pick answers, or a preset route, to see which lines light up and what the couple would actually see. Hover anything to trace it. Click a moment to mark whether it’s designed.</p>
+   <p class="sub">Every onboarding question on the left, every moment it can change on the right. Pick answers, or a preset route, to see which lines light up and what the couple would actually see. Names show as placeholders (<span class="tok">Partner 1</span>, <span class="tok">Partner 2</span>, <span class="tok">Family member</span>), filled in from the names answer. Hover anything to trace it. Click a moment to mark whether it’s designed.</p>
   </div>
   <div class="stats">
    <div class="stat"><b id="sMo">0</b><span>moments on this route</span></div>
@@ -166,8 +167,8 @@ const M=[
   ['c_session','First planning session (voice call)','A 10-minute call. Both partners say hello so May learns their voices, and the pillars fill in live.','callOnb'],
   ['c_booklater','“You’d pick a time and I’d call you both”','May explains booking, then carries on typing.'],
   ['c_typed','Typed onboarding chat','The chat that scrolls up, with answer pills.'],
-  ['c_greet_two','“Lovely to meet you, Sam and Josh”','Any names that include a partner.'],
-  ['c_greet_one','“Lovely to meet you, Sam”','One person planning.']]],
+  ['c_greet_two','“Lovely to meet you, [Partner 1] and [Partner 2]”','Any names that include a partner.'],
+  ['c_greet_one','“Lovely to meet you, [Partner 1]”','One person planning.']]],
  ['chat','Four pillars',[
   ['p_known','Pillar card filled in','White card with a filled wisteria dot and the answer.'],
   ['p_explore','Pillar card says “To explore”','Open dot. Becomes work for the first week, never a follow-up now.'],
@@ -190,7 +191,7 @@ const M=[
   ['c_pro_planner','“I’ll copy them in”','A planner.'],
   ['c_pro_none','“Got it.”','No planner. Might deserve more than two words.'],
   ['c_pro_later','“We’ll come back to it”',''],
-  ['c_disclosure','“I’m an AI assistant, and I always say so”','Always shown with the role question.'],
+  ['c_disclosure','“I’m an AI assistant, and I always say so”','Always shown with the role question. Signs as “May, [Partner 1]’s AI planning assistant”.'],
   ['c_share_invite','“I’ll send the invites once you’re set up”',''],
   ['c_share_none','“Easy to change later”',''],
   ['c_src_family','“I’ll keep track of what family have offered”',''],
@@ -201,7 +202,7 @@ const M=[
   ['c_inbox_connect','“Connecting it will be the first thing on your Today”',''],
   ['c_ready','“Your plan is ready”','The last big moment before First Today.']]],
  ['chat','Your brief (playback card)',[
-  ['pb_people','Planning: their names',''],
+  ['pb_people','Planning: [Partner 1] and [Partner 2]',''],
   ['pb_feel','The feel, and what they leaned to in the game',''],
   ['pb_steer','Steer clear of',''],
   ['pb_time','Your time',''],
@@ -211,6 +212,7 @@ const M=[
   ['pb_role','My role','']]],
  // First Today
  ['first','Header and May’s note',[
+  ['h_welcome','“Welcome, [Partner 1]”','Always. The first name from the names answer.'],
   ['h_date_exact','“Saturday 13 May 2028”',''],
   ['h_date_season','“Spring 2028” (or summer, or later)',''],
   ['h_date_none','“Sometime in 2028”',''],
@@ -222,7 +224,7 @@ const M=[
   ['f_halfway','Check what I found in your inbox','3 venues, 2 quotes and a florist waiting. Only through the “Halfway there” preset.','first','halfway'],
   ['t_inbox_setup','Set up your wedding inbox',''],
   ['t_inbox_connect','Connect your wedding inbox',''],
-  ['t_invite_josh','Invite Josh to May',''],
+  ['t_invite_josh','Invite [Partner 2] to May',''],
   ['t_invite_others','Invite others to May',''],
   ['f_solo','“Planning on your own is fine”','Gentler invite copy. Only through the “Planning alone” preset.','first','solo'],
   ['t_invite_planner','Invite your planner','']]],
@@ -279,9 +281,9 @@ const Q=[
   ['Book it for later',['c_booklater','c_typed'],'Only a line for now. Is there a booked-call moment to design?'],
   ['Let’s type instead',['c_typed'],null,1]]},
  {id:'names',q:'What should I call you?',a:[
-  ['Sam and Josh',['c_greet_two','t_invite_josh','pb_people'],null,1],
-  ['Just me, Sam',['c_greet_one','t_invite_others','pb_people','!f_solo']],
-  ['Sam, Josh and Sam’s mum',['c_greet_two','t_invite_josh','pb_people'],'The mum isn’t invited or mentioned anywhere after this.']]},
+  ['[Partner 1] and [Partner 2]',['c_greet_two','t_invite_josh','pb_people','h_welcome'],null,1],
+  ['Just me, [Partner 1]',['c_greet_one','t_invite_others','pb_people','h_welcome','!f_solo']],
+  ['[Partner 1], [Partner 2] and [Family member]',['c_greet_two','t_invite_josh','pb_people','h_welcome'],'The family member isn’t invited or mentioned anywhere after this.']]},
  {id:'path',q:'Where are you with planning?',note:'No answer here changes anything yet. The “Halfway there” and “Knows nothing yet” presets fake it.',a:[
   ['We’ve just got engaged',['!f_blank'],'Changes nothing yet'],
   ['We know what we want',[],'Changes nothing yet',1],
@@ -381,7 +383,7 @@ const PRESETS=[
  ['blank','Knows nothing yet',{path:['We’ve just got engaged'],when:[NOT],where:[NOT],people:[NOT],money:[NOT],feel:[NOT],pro:[NOT],moneySrc:['Rather not say']}],
  ['sorted','Has the date and venue',{when:['We have a date'],where:['We have a venue'],people:['120+'],money:['£30k to £50k'],inbox:['Yes, we have one'],pro:['A day-of coordinator']}],
  ['halfway','Halfway there',{path:['We’re halfway there'],where:[NOT],inbox:['Yes, we have one']}],
- ['solo','Planning alone',{names:['Just me, Sam'],load:['Mostly me'],share:['Just us for now']}],
+ ['solo','Planning alone',{names:['Just me, [Partner 1]'],load:['Mostly me'],share:['Just us for now']}],
  ['planner','Has a planner',{pro:['A planner'],share:['A planner or coordinator']}],
  ['nomoney','Not ready to talk money',{money:[NOT],moneySrc:['Rather not say']}],
  ['elope','Eloping',{people:['Just us'],where:['Somewhere meaningful'],money:['Under £15k'],feel:['Intimate','Romantic'],share:['Just us for now']}],
@@ -397,6 +399,7 @@ let STATUS={};try{STATUS=JSON.parse(localStorage.getItem(STKEY)||'{}')}catch(e){
 const saveStatus=()=>{try{localStorage.setItem(STKEY,JSON.stringify(STATUS))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=s=>document.querySelector(s);
+const tk=s=>esc(s).replace(/\[(Partner 1|Partner 2|Family member)\]/g,'<span class="tok">$1</span>');
 
 function applyPreset(id){
  preset=id;const p=PRESETS.find(x=>x[0]===id)[2];sel={};
@@ -437,7 +440,7 @@ function render(){
  Q.forEach(q=>{
   if(q.chap)h+=`<div class="chap">${esc(q.chap)}</div>`;
   h+=`<div class="q ${asked(q)?'':'skipped'}" id="q-${q.id}"><h3>${esc(q.q)}</h3><p class="qn">${q.multi?'Pick any':'Pick one'}${q.cond?' · '+esc(q.cond):''}</p>${q.note?`<p class="note">${esc(q.note)}</p>`:''}`;
-  q.a.forEach(([t,to,flag],i)=>{h+=`<button class="ans ${q.multi?'multi':''} ${sel[q.id].has(t)?'on':''}" data-q="${q.id}" data-i="${i}" id="a-${q.id}-${i}"><span class="mk"></span><span class="t">${esc(t)}</span>${flag?`<span class="flag" title="${esc(flag)}">${esc(flag.length>30?'Gap':flag)}</span>`:''}<span class="port"></span></button>`});
+  q.a.forEach(([t,to,flag],i)=>{h+=`<button class="ans ${q.multi?'multi':''} ${sel[q.id].has(t)?'on':''}" data-q="${q.id}" data-i="${i}" id="a-${q.id}-${i}"><span class="mk"></span><span class="t">${tk(t)}</span>${flag?`<span class="flag" title="${esc(flag)}">${esc(flag.length>30?'Gap':flag)}</span>`:''}<span class="port"></span></button>`});
   h+='</div>';
  });
  $('#qcol').innerHTML=h;
@@ -449,7 +452,7 @@ function render(){
   if(s!==lastS){h+=`<div class="surf"><span class="sw" style="background:${SURF[s].c}"></span>${esc(SURF[s].l)}<a href="index.html#${SURF[s].scr}" target="_blank">Open ↗</a></div>`;lastS=s}
   h+=`<div class="sub2">${esc(g)}</div>`;
   list.forEach(([id])=>{const m=MO[id],st=STATUS[id]?.s;
-   h+=`<button class="mo ${L.has(id)?'lit':'dim'} ${focusId===id?'sel':''}" style="--c:${SURF[s].c}" data-m="${id}" id="m-${id}"><span class="port"></span><span class="t">${esc(m.l)}${m.pre?' <span class="pre">· preset only</span>':''}</span>${st?`<span class="st ${st}">${{done:'Designed',work:'Needs work'}[st]}</span>`:''}</button>`});
+   h+=`<button class="mo ${L.has(id)?'lit':'dim'} ${focusId===id?'sel':''}" style="--c:${SURF[s].c}" data-m="${id}" id="m-${id}"><span class="port"></span><span class="t">${tk(m.l)}${m.pre?' <span class="pre">· preset only</span>':''}</span>${st?`<span class="st ${st}">${{done:'Designed',work:'Needs work'}[st]}</span>`:''}</button>`});
  });
  $('#mcol').innerHTML=h;
  // stats
@@ -504,8 +507,8 @@ function showPanel(id){
  const m=MO[id],P=$('#panel'),st=STATUS[id]||{};
  const from=[];Q.forEach(q=>q.a.forEach(([t,to])=>to.forEach(x=>{const k=x[0]==='!'?'g':'';if(x.replace(/^[&!?]/,'')===id)from.push({q:q.q,t,k})})));
  const pre=m.pre?PRESETS.find(p=>p[0]===m.pre):null;
- P.innerHTML=`<button class="x" data-close aria-label="Close">×</button><span class="tag" style="background:${SURF[m.s].c}">${esc(SURF[m.s].l)}</span><h2>${esc(m.l)}</h2>${m.d?`<p>${esc(m.d)}</p>`:''}
- <div class="lbl">Reached from</div><ul>${from.length?from.map(f=>`<li class="${f.k}">${esc(f.t)} <span style="color:var(--soft)">· ${esc(f.q)}</span>${f.k?' (only via the preset today)':''}</li>`).join(''):'<li>Every route</li>'}${pre?`<li>The “${esc(pre[1])}” preset</li>`:''}</ul>
+ P.innerHTML=`<button class="x" data-close aria-label="Close">×</button><span class="tag" style="background:${SURF[m.s].c}">${esc(SURF[m.s].l)}</span><h2>${tk(m.l)}</h2>${m.d?`<p>${tk(m.d)}</p>`:''}
+ <div class="lbl">Reached from</div><ul>${from.length?from.map(f=>`<li class="${f.k}">${tk(f.t)} <span style="color:var(--soft)">· ${esc(f.q)}</span>${f.k?' (only via the preset today)':''}</li>`).join(''):'<li>Every route</li>'}${pre?`<li>The “${esc(pre[1])}” preset</li>`:''}</ul>
  <div class="lbl">Design status</div><div class="seg">${[['','Not reviewed'],['done','Designed'],['work','Needs work']].map(([k,l])=>`<button class="${(st.s||'')===k?'on':''}" data-st="${k}">${l}</button>`).join('')}</div>
  <div class="lbl">Notes</div><textarea id="stNote" placeholder="What needs to change here?">${esc(st.n||'')}</textarea>
  <a class="open" href="index.html#${m.pre?'fork-'+m.pre:m.scr}" target="_blank">Open in the prototype ↗</a>`;

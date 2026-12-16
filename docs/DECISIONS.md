@@ -74,3 +74,4 @@ These come from Sam's three rounds of feedback on the prototype.
   - Under 20 (micro): a short guest list where every name counts, smaller venues, "Music and flowers" instead of a band, and micro wedding costs.
   - Every route's Plan now has "Give notice of marriage" at 3 months (at least 29 days before, in England and Wales).
   - Two new forks, Eloping and Micro wedding, and the object map shows both.
+- 16 Dec: names are now dynamic. Everything on the phone that names the couple (welcome, invite card, May's signature, the wedding inbox address, family and parents in the five-months-in screens, email sign-offs) comes from the names answer. Sam and Josh stay as the example couple on the phone. The object map shows names as placeholders: Partner 1, Partner 2 and Family member.
