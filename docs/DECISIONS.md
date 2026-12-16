@@ -55,3 +55,12 @@ These come from Sam's three rounds of feedback on the prototype.
 - The task type "Decide or talk about" is now "Decide or discuss".
 - The left panel has a "Forks in the conversation" section. Each fork is a preset that shows how a big difference in answers changes what comes next: voice start, knows nothing yet, has the date and venue, halfway there, planning alone, has a planner, not ready to talk money, relying on gift money.
 - A "Comments and ideas" box sits under the screen notes, for Sam and Harjit. In the shared Claude artifact it's stored for everyone who can open it. Opened from this repo, it saves in that browser only.
+
+## Look and feel refresh (16 Dec)
+- Components and styling take cues from Airbnb and Welcome to the Jungle, and the palette is unchanged:
+  - bold sans headings (Plus Jakarta Sans), with Inter for body text
+  - white cards with soft shadows and no borders
+  - large section titles
+  - pill chips, and full-width rounded buttons
+  - a cleaner tab bar
+- The serif headings and cream-tinted panels are gone: Sam found them musty. Cream stays an accent only.

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="A clickable mobile app prototype for an AI wedding planner called May. You can go through onboarding, as one chat, then use Today, Vendors, Drafts and Budget tabs, chat or call May, compare quotes and approve drafted emails. It shows a phone screen beside a panel of screen shortcuts, in white and blues with a wisteria accent and an illustrated face for May.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --plum:#22446B;--plum2:#172F4C;--blush:#E0EBF6;--blush2:#FBF7EC;--gold:#A593D6;--wis:#7765B8;--hero:#5992C6;
@@ -19,7 +19,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1,h2,.serif{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:1180px;margin:0 auto;padding:28px 16px 48px;align-items:start}
 @media(min-width:900px){.wrap{grid-template-columns:320px 400px minmax(0,1fr)}}
 .side{background:var(--plum);color:#eef3f8;border-radius:24px;padding:24px}
@@ -45,7 +45,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-
 .hdr h2{font-size:24px;margin:0}
 .link{color:var(--soft);font-weight:500;min-height:40px;padding:0 2px}
 .big{font-size:30px;line-height:1.08;margin:0}
-.q{font-family:Fraunces,Georgia,serif;font-size:25px;line-height:1.15;font-weight:600;margin:0}
+.q{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-size:25px;line-height:1.15;font-weight:600;margin:0}
 .sub{color:var(--soft);font-size:14px;margin:0}
 .eyebrow{font-size:12px;font-weight:600;color:var(--soft);margin:22px 0 -6px}
 .note{background:var(--blush);color:#172F4C;border-radius:18px;padding:16px}
@@ -87,7 +87,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-
 .center>*+*{margin-top:14px}
 .kv{display:flex;justify-content:space-between;gap:12px;font-size:14px}.kv span{color:var(--soft)}.kv b{font-weight:600;text-align:right}
 .stage{display:flex;gap:4px}.stage i{flex:1;height:4px;border-radius:2px;background:var(--line)}.stage i.on{background:var(--hero)}
-.vhead{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:var(--blush2);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:600;color:var(--plum);flex:none}
+.vhead{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:12px;background:var(--blush2);display:grid;place-items:center;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:600;color:var(--plum);flex:none}
 .vhead .t{flex:1}.vhead small{color:var(--soft);font-size:12px;display:block}.price{font-weight:600;font-size:17px}
 .cut{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;color:var(--plum)}.cut i{flex:1;height:1px;background:var(--plum)}
 :root[data-theme=dark] .cut{color:var(--gold)}:root[data-theme=dark] .cut i{background:var(--gold)}
@@ -321,6 +321,51 @@ div.pi[data-go]{cursor:pointer;border-color:var(--hero)}
 .qr .chip.micchip svg{width:17px;height:17px}
 .typing-row{flex-wrap:nowrap}.typing-row .pillin{min-height:44px}
 .qr .chip.xchip{width:38px;height:38px;min-height:38px;padding:0;border-radius:50%}
+
+/* ==== Modern restyle (16 Dec): Airbnb / Welcome to the Jungle components, our palette ==== */
+:root{--tint:light-dark(#F4F7FB,#1d2c3f);--line:light-dark(#E6EBF1,#2a3a4e);--soft:light-dark(#5e6b7a,#a9b8c9);
+ --shadow:0 1px 2px rgba(23,47,76,.05),0 10px 28px -8px rgba(23,47,76,.16);--bg:light-dark(#F3F6FA,#0f1824)}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,.serif,.q,.big,.moment h2,.ohero h1,.notes h2,.side h1,.sbody h2{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em}
+.big{font-size:31px;line-height:1.08}
+.hdr{min-height:48px}.hdr h2{font-size:30px}
+.scr{padding:10px 20px 28px}.scr>*+*{margin-top:14px}
+.eyebrow{font:700 18px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:var(--ink);letter-spacing:-.01em;margin:30px 0 2px}
+.sub{color:var(--soft)}
+.card,.pi,.game,.pb{border:0!important;border-radius:20px;box-shadow:var(--shadow);background:var(--card)}
+.card{padding:18px}
+.pi.idea{box-shadow:none;border:1.5px dashed var(--line)!important;background:transparent}
+.tcard.locked{opacity:.75}
+.note{border-radius:20px;padding:16px 18px;background:var(--blush)}
+.note .who{font-size:14px}
+.tint{border-radius:16px;background:var(--tint)}
+.btn{border-radius:12px;font-weight:700;min-height:50px;letter-spacing:-.005em}
+.btn.sm{min-height:40px;border-radius:10px;font-weight:700}
+.btn.ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--ink)}
+.chip{border:1.5px solid var(--line);color:var(--ink);font-weight:600;background:var(--paper)}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.tag{font-weight:700;border-radius:8px;padding:4px 9px}
+.tt{border-radius:8px;padding:3px 8px}
+.row{padding:14px 0}.row b{font-weight:700}
+.opt{border:1.5px solid var(--line);border-radius:16px}
+.avatar{width:44px;height:44px;font-size:17px}
+.tabs{padding:10px 6px 20px;border-top:1px solid var(--line)}
+.tabs button{font-size:11px;font-weight:500;gap:4px}
+.tabs button svg{width:24px;height:24px;stroke-width:1.6}
+.tabs button[aria-current=true]{color:var(--plum);font-weight:700}
+:root[data-theme=dark] .tabs button[aria-current=true],:root:not([data-theme=light]) .tabs button[aria-current=true]{color:light-dark(#22446B,#E0EBF6)}
+.dock{border-top:0;padding:10px 16px 12px}
+.pillin{border:1.5px solid var(--line);box-shadow:0 6px 18px -10px rgba(23,47,76,.35)}
+.plus{border:1.5px solid var(--line)}
+.mb{border-radius:20px 20px 20px 6px}.ub{border-radius:20px 20px 6px 20px}
+.pq{border-radius:16px}
+.moment{border-top:0}
+.p4bar{border-bottom:1px solid var(--line)}
+.phone{border-width:9px;box-shadow:0 40px 80px -40px rgba(23,47,76,.45)}
+.side{border-radius:28px}
+.notes .why{border:0;box-shadow:var(--shadow);border-radius:20px}
+.cat{padding:12px 0}
+.mail .kv{font-size:14px}
 </style>
 </head>
 <body>
@@ -863,7 +908,7 @@ function budgetModel(){
 }
 /* ---------- Screens ---------- */
 const SCREENS={
-onb:{g:'onb',label:'Onboarding chat',why:'Onboarding is one conversation that scrolls up, like a chat. Answers sit right above the text box and the voice button, so tapping, typing and talking are the same move. The four pillars (when, where, how many, how much) come first because they shape everything after, and each has a “help me work it out” lane.',
+onb:{g:'onb',label:'Onboarding chat',why:'Onboarding is one conversation that scrolls up, like a chat. Typing and the mic sit in the row of answer pills, so tapping, typing and talking work the same way. The four answers (when, where, how many, how much) come first and fill the panel at the top. If the couple isn’t sure about one, it becomes a task for their first week.',
  r:()=>onbView()},
 callOnb:{g:'onb',label:'First planning session',why:'Onboarding can start as a voice call that feels like a first planning appointment. Each partner says hello so May learns both voices. A light animation shows May listening or talking, the header says what’s being discussed, and affirmations confirm what she’s captured. The four pillars fill in live.',
  r:()=>sessionScreen()},
@@ -907,7 +952,7 @@ vendors:{g:'app',label:'Vendors',why:'One list for every vendor type. Each line 
  <button style="display:block;width:100%;text-align:left" data-go="budget"><p style="margin:0 0 8px;font-size:14px">2 of 9 booked · <b>£16,700</b> committed of £32,000 ›</p>${stage(2,9)}</button>
  <p class="sub" style="font-size:12px">Finding → Contacted → Quoted → Shortlisted → Booked</p>
  <div class="tint" style="display:flex;gap:12px;align-items:center"><span style="flex:1"><b>Not started: cake and stationery</b><p class="sub" style="margin:2px 0 0;font-size:13px">Tell May what you want and she’ll find people who fit.</p></span><button class="btn ghost sm" data-talk>Start with May</button></div>
- ${VENDORS.map(v=>`<button class="card" style="width:100%;text-align:left;display:block" data-go="${v.go||'vtoast'}"><div class="kv" style="align-items:center"><b style="font-size:17px;text-align:left">${v.n}</b><span style="display:flex;gap:6px">${v.tags.map(([t,h])=>`<span class="tag ${h?'hot':''}">${t}</span>`).join('')}</span></div>${stage(v.s)}<p style="margin:0;color:var(--soft);font-size:14px">May: ${esc(v.m)}</p></button>`).join('')}
+ ${VENDORS.map(v=>`<button class="card" style="width:100%;text-align:left;display:block" data-go="${v.go||'vtoast'}"><b style="font-size:18px;display:block;letter-spacing:-.01em">${v.n}</b><span style="display:flex;gap:6px;flex-wrap:wrap">${v.tags.map(([t,h])=>`<span class="tag ${h?'hot':''}">${t}</span>`).join('')}</span>${stage(v.s)}<p style="margin:0;color:var(--soft);font-size:14px">May: ${esc(v.m)}</p></button>`).join('')}
  `,{dockP:'Ask May anything…',tab:'vendors'})},
 cat:{g:'app',label:'Hair and makeup',why:'Every vendor card answers “who is this and where did we leave it?”, which fixes losing track across threads. Your brief sits on top so you always know what they’re quoting against.',
  r:()=>shell(`<button class="link" data-go="vendors">‹ Vendors</button><h1 class="big" style="font-size:28px">Hair and makeup</h1>
