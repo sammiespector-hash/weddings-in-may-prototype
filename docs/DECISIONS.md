@@ -69,3 +69,8 @@ These come from Sam's three rounds of feedback on the prototype.
 - 16 Dec: on both voice calls May changes expression as the conversation goes. She listens while you talk, thinks for a beat before she answers, points when she asks or suggests something, gives the OK sign when she's captured something, and is idle otherwise. The states cross-fade, and the dots gather into May when the call connects.
 
 - 16 Dec: added an object map (`map.html`, linked from the left panel). It shows the whole onboarding decision tree as lines from each answer to the moments it changes, so every moment can be designed and checked. It also flags gaps, like answers that change nothing yet ("Where are you with planning?") and moments only the fork presets reach (the gift-money gap card, the solo invite copy, the halfway inbox catch-up).
+- 16 Dec: new path for elopements and micro weddings. "How many people?" now offers Just us, Under 20, 20 to 50, 50 to 120 and 120+.
+  - Just us (eloping): May keeps it simple. The first big task is "Find where you'll marry" (including checking it's licensed), "Pick your two witnesses" replaces the guest list, and the Plan drops save the dates, the band, invitations and RSVPs. It adds "Tell people your news" afterwards. Budget uses elopement costs: ceremony and notice, somewhere to stay, a meal after, travel.
+  - Under 20 (micro): a short guest list where every name counts, smaller venues, "Music and flowers" instead of a band, and micro wedding costs.
+  - Every route's Plan now has "Give notice of marriage" at 3 months (at least 29 days before, in England and Wales).
+  - Two new forks, Eloping and Micro wedding, and the object map shows both.

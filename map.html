@@ -139,7 +139,7 @@ body.focus path.w:not(.hot){opacity:.04}
  <div class="mid"></div>
  <div class="col" id="mcol"><p class="colh">What changes</p></div>
 </div>
-<p class="foot">Built from the prototype’s onboarding as of 16 Dec 2026. When a question, answer or screen changes in the prototype, update the lists at the top of this file’s script. Design status and notes are saved in this browser only.</p>
+<p class="foot">Built from the prototype’s onboarding as of 16 Dec 2026, including the elopement and micro wedding path. When a question, answer or screen changes in the prototype, update the lists at the top of this file’s script. Design status and notes are saved in this browser only.</p>
 
 <div class="panel" id="panel"></div>
 
@@ -172,7 +172,9 @@ const M=[
   ['p_known','Pillar card filled in','White card with a filled wisteria dot and the answer.'],
   ['p_explore','Pillar card says “To explore”','Open dot. Becomes work for the first week, never a follow-up now.'],
   ['c_wrap_open','“We’ll work out … together this week”','After the money question, if any pillar is unsure. Names the open ones.'],
-  ['c_wrap_all','“Thanks, that’s all four”','Only when all four pillars are known.']]],
+  ['c_wrap_all','“Thanks, that’s all four”','Only when all four pillars are known.'],
+  ['c_elope','“Eloping. Lovely. I’ll keep it simple…”','The legal bits, somewhere special, and someone to take photos.'],
+  ['c_micro','“A micro wedding. With fewer people, more places are open to you”','']]],
  ['chat','May’s replies',[
   ['c_feel_none','“We’ll work it out as we go”','No feel picked.'],
   ['c_game','This-or-that game card','One visual card that fills as they pick.'],
@@ -214,6 +216,7 @@ const M=[
   ['h_date_none','“Sometime in 2028”',''],
   ['h_place','Place shown under the welcome',''],
   ['h_noplace','“Place to explore”',''],
+  ['f_small','“Eloping (or a small wedding) means a shorter list”','May’s note, for elopements and micro weddings.'],
   ['f_blank','“No answers yet is a normal place to start”','May’s note. Only appears through the “Knows nothing yet” preset.','first','blank']]],
  ['first','Set up',[
   ['f_halfway','Check what I found in your inbox','3 venues, 2 quotes and a florist waiting. Only through the “Halfway there” preset.','first','halfway'],
@@ -232,10 +235,13 @@ const M=[
   ['t_venue_locked','Find your venue (locked)','Waits until the pillars are settled.'],
   ['t_venue_ready','Find your venue, step 1 ready','“May has ideas ready.”'],
   ['t_photographer','Book your photographer','Replaces the venue task when the venue’s already booked.'],
+  ['t_where_marry','Find where you’ll marry','For elopements. Steps include checking it’s licensed for weddings.'],
   ['f_gifts','The gift money gap','Only through the “Relying on gift money” preset.','first','gifts']]],
  ['first','Also soon, and to decide',[
   ['t_guest_night','Guest list: “One night in, with a takeaway”','When guest numbers aren’t known.'],
   ['t_guest_shared','Guest list: “A shared list you can both add to”',''],
+  ['t_guest_micro','Guest list: “With under 20 places, every name counts”','Micro weddings.'],
+  ['t_witnesses','Pick your two witnesses','Elopements. You need two for a legal wedding.'],
   ['t_budget','Budgeting session with May','Always on First Today.'],
   ['f_nomoney','“Budgeting session, when you’re ready”','No figures anywhere. Only through the “Not ready to talk money” preset.','first','nomoney'],
   ['t_decide_pro','Decide: planner or day-of coordinator?','']]],
@@ -245,6 +251,10 @@ const M=[
   ['pl_around','Dates say “around”','Working back from the season.'],
   ['pl_2028','Works back from “sometime in 2028”',''],
   ['pl_book_pro','6 months: book your planner or coordinator',''],
+  ['pl_notice','3 months: give notice of marriage','At least 29 days before. On every route.'],
+  ['pl_elope','Elopement timeline','No save the dates, band, invitations or RSVPs. Photographer at 12 months.'],
+  ['pl_micro','Micro wedding timeline','Lighter save the dates. “Music and flowers” instead of a band.'],
+  ['pl_news','After: tell people your news','Elopements. A party later is optional.'],
   ['pl_outfits','9 months: outfits, with fittings planned',''],
   ['pl_hen','9 months: hen and stag dos become a task','Otherwise sits as “Later”.'],
   ['pl_beauty','6 months: beauty plan becomes a task',''],
@@ -252,7 +262,9 @@ const M=[
  // Budget
  ['budget','Budgeting session',[
   ['b_target','The figure they’re aiming for','Set from the money answer.'],
-  ['b_local','Local estimates for their place and guest count','Uses where and how many.']]],
+  ['b_local','Local estimates for their place and guest count','Uses where and how many.'],
+  ['b_elope','Elopement costs','Ceremony and notice, somewhere to stay, a meal after, travel.'],
+  ['b_micro','Micro wedding costs','Smaller venue, food for under 20, a playlist or one musician.']]],
  // Brief
  ['brief','What May knows',[
   ['br_how','How you like to plan','Time, when, who shares the load, pro help.'],
@@ -287,8 +299,9 @@ const Q=[
   ['We have a venue',['p_known','h_place','b_local','t_photographer','&c_wrap_all','&t_pillars_done']],
   [NOT,['p_explore','h_noplace','c_wrap_open','n_where','t_venue_locked']]]},
  {id:'people',q:'Roughly how many people?',a:[
-  ['Just us',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],'Still gets a guest list task and estimates for 120 guests.'],
-  ['Under 50',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],'Budget estimates use 50 guests'],
+  ['Just us',['p_known','c_elope','f_small','t_witnesses','&t_where_marry','pl_elope','pl_news','b_elope','&c_wrap_all','&t_pillars_done']],
+  ['Under 20',['p_known','c_micro','f_small','t_guest_micro','pl_micro','b_micro','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
+  ['20 to 50',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
   ['50 to 120',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready']],
   ['120+',['p_known','t_guest_shared','b_local','&c_wrap_all','&t_pillars_done','&t_venue_ready'],null,1],
   [NOT,['p_explore','c_wrap_open','n_people','t_guest_night','t_venue_locked']]]},
@@ -371,6 +384,8 @@ const PRESETS=[
  ['solo','Planning alone',{names:['Just me, Sam'],load:['Mostly me'],share:['Just us for now']}],
  ['planner','Has a planner',{pro:['A planner'],share:['A planner or coordinator']}],
  ['nomoney','Not ready to talk money',{money:[NOT],moneySrc:['Rather not say']}],
+ ['elope','Eloping',{people:['Just us'],where:['Somewhere meaningful'],money:['Under £15k'],feel:['Intimate','Romantic'],share:['Just us for now']}],
+ ['micro','Micro wedding',{people:['Under 20'],money:['£15k to £30k'],feel:['Intimate','Relaxed']}],
  ['gifts','Relying on gift money',{moneySrc:['Our savings','Gift money from guests','Credit card or loan'],gifts:['Most of it']}]];
 
 /* ===================== State ===================== */
@@ -404,7 +419,8 @@ function litSet(){
  // presets that switch on extra moments in the prototype
  Object.values(MO).forEach(m=>{if(m.pre&&m.pre===preset)L.add(m.id)});
  if(preset==='solo'){L.delete('t_invite_others')}
- L.add('t_budget');if(preset==='nomoney'){L.delete('t_budget')}
+ L.add('t_budget');L.add('pl_notice');
+ if(sel.people.has('Just us')){L.delete('t_venue_ready');L.delete('t_venue_locked');L.add('t_where_marry')}else L.delete('t_where_marry');if(preset==='nomoney'){L.delete('t_budget')}
  if(preset==='halfway'){L.delete('t_inbox_connect')}
  return L;
 }

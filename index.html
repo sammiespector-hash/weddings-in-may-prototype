@@ -385,7 +385,7 @@ h1,h2,.serif,.q,.big,.moment h2,.ohero h1,.notes h2,.side h1,.sbody h2{font-fami
     <p>Early interactive prototype for Sam and Harjit. Tap through it like the real app, jump to any part, or try a fork to see how answers change what comes next.</p>
     <h3>Onboarding</h3><div class="jump" id="jOnb"></div>
     <h3>Forks in the conversation</h3><div class="jump" id="jFork"></div>
-    <a href="map.html" style="display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none">See every route on the object map ›</a>
+    <a href="map.html" style="display:block;margin-top:10px;font-size:13px;font-weight:600;color:#fff;text-decoration:underline;text-underline-offset:3px">See every route on the object map ›</a>
     <h3>Five months in</h3><div class="jump" id="jApp"></div>
     <button class="reset" id="reset">Start again from the beginning</button>
   </aside>
@@ -608,6 +608,8 @@ const PICON={when:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 const pv=(k,d='')=>(S.p&&S.p[k]&&S.p[k].v)||d;
 const pk=(k,d='')=>S.p&&S.p[k]&&S.p[k].s==='known'?S.p[k].v:d;
 const NOT='Not sure yet';
+/* Small weddings: 'elope' (just the two of them) or 'micro' (under 20 guests) change the tasks, plan and budget */
+const scaleOf=()=>{const v=pk('people','');return v==='Just us'?'elope':v==='Under 20 guests'?'micro':''};
 const unsure=v=>v===NOT||(Array.isArray(v)&&!v.length);
 
 /* ---------- Onboarding: one conversation ----------
@@ -637,8 +639,9 @@ const ST=[
  on:pillarOn('where',{'We have a venue':'Brunswick House','Near home':'Near home, London'}),free:t=>{S.p.where={v:t,s:'known'};S.o.lastP='where'}},
 {id:'people',def:'120+',
  ask:()=>['Roughly how many people?'],
- opts:()=>['Just us','Under 50','50 to 120','120+',NOT],
- on:pillarOn('people',{'120+':'120+ guests','50 to 120':'50 to 120 guests','Under 50':'Under 50 guests'}),free:t=>{S.p.people={v:t,s:'known'};S.o.lastP='people'}},
+ opts:()=>['Just us','Under 20','20 to 50','50 to 120','120+',NOT],
+ on:v=>{pillarOn('people',{'120+':'120+ guests','50 to 120':'50 to 120 guests','20 to 50':'20 to 50 guests','Under 20':'Under 20 guests'})(v);
+  return v==='Just us'?['Eloping. Lovely. I’ll keep it simple: the legal bits, somewhere special, and someone to take photos.']:v==='Under 20'?['A micro wedding. With fewer people, more places are open to you, and you can spend more on each guest.']:[]},free:t=>{S.p.people={v:t,s:'known'};S.o.lastP='people'}},
 {id:'money',def:'£30k to £50k',
  ask:()=>['And roughly how much could you spend?'],
  opts:()=>['Under £15k','£15k to £30k','£30k to £50k','£50k+',NOT],
@@ -707,17 +710,18 @@ function wedDate(){const w=pk('when','');const m={'Sat 13 May 2028':[2028,4,1],'
 function planModel(){
  const d=wedDate();const at=mb=>{let mm=d.m-mb,yy=d.y;while(mm<0){mm+=12;yy--}return (d.exact?'':'around ')+MON[mm]+' '+yy};
  const known=PORDER.filter(k=>S.p[k]?.s==='known').length;const on=a=>S.addons.includes(a);
- const venueSteps=['Research','Narrow down','Outreach','Visit','Confirm','Deposit'];
+ const sc=scaleOf(),el=sc==='elope',mi=sc==='micro';
+ const venueSteps=el?['Research','Shortlist','Check it’s licensed','Visit','Book']:['Research','Narrow down','Outreach','Visit','Confirm','Deposit'];
  return [
   {lab:'This week',items:[['action','Set up your wedding inbox','So May can read vendor emails'],['decide','Settle your four pillars',known===4?'All four settled':`${known} of 4 settled. Where comes last`,PORDER.map(k=>PILL.find(p=>p[0]===k)[1]),known]]},
-  {lab:'Next few weeks',items:[pk('where','')==='Brunswick House'?['task','Book your photographer','Your venue’s booked. Photographers book up 12 months ahead',['Research','Shortlist','Outreach','Compare quotes','Book'],0]:['task','Find your venue',known===4?'Step 1: research. May has ideas ready':'Starts once your pillars are settled',venueSteps,known===4?0:-1],['task','Draft your guest list together',S.p.people?.s==='known'?'A shared list you can both add to':'One night in, with a takeaway. May sets up a shared list and keeps count',null,-1,'together'],['task',S.fork==='nomoney'?'Budgeting session, when you’re ready':'Budgeting session with May',S.fork==='nomoney'?'No figures anywhere until you start it':'Set what you want to spend, from May’s local estimates',null,-1,'budget'],['task','Tell May who’s who','Parents, wedding party, anyone helping'],...(!S.pro||S.pro===NOT?[['decide','Planner or day-of coordinator?','May explains the options']]:[])]},
-  {lab:'12 months before',when:at(12),items:[['task','Photographer and caterer','Book the ones that get busy first'],['info','Save the dates','May suggests sending around now']]},
-  {lab:'9 months before',when:at(9),items:[['task','Band or DJ, and flowers',''],['task','Outfits',on('Outfits and fittings')?'Switched on: May plans fittings':'Start looking'],[on('Hen and stag dos')?'task':'idea','Hen and stag dos','Start thinking about dates and who organises']]},
-  {lab:'6 months before',when:at(6),items:[['task','Invitations, hair and makeup',''],[on('Beauty prep')?'task':'idea','Beauty plan','Add one if you’d like'],[on('Honeymoon')?'task':'idea','Honeymoon','Book flights'],...(S.pro&&/coordinator|planner/i.test(S.pro)?[['info','Book your '+(/planner/i.test(S.pro)?'planner':'day-of coordinator'),'']]:[])]},
-  {lab:'3 months before',when:at(3),items:[['decide','Menu tasting and final details',''],['action','Chase RSVPs','May sends the reminders']]},
+  {lab:'Next few weeks',items:[pk('where','')==='Brunswick House'?['task','Book your photographer','Your venue’s booked. Photographers book up 12 months ahead',['Research','Shortlist','Outreach','Compare quotes','Book'],0]:['task',el?'Find where you’ll marry':'Find your venue',known===4?(el?'Step 1: research. Anywhere licensed for weddings, or a register office':mi?'Step 1: research. Small venues and private dining rooms':'Step 1: research. May has ideas ready'):'Starts once your pillars are settled',venueSteps,known===4?0:-1],el?['task','Pick your two witnesses','You need two for a legal wedding. Friends, family, or people you meet there',null,-1,'together','Help us choose our witnesses']:['task',mi?'Write your guest list together':'Draft your guest list together',mi?'With under 20 places, every name counts. May keeps the list and the count':S.p.people?.s==='known'?'A shared list you can both add to':'One night in, with a takeaway. May sets up a shared list and keeps count',null,-1,'together'],['task',S.fork==='nomoney'?'Budgeting session, when you’re ready':'Budgeting session with May',S.fork==='nomoney'?'No figures anywhere until you start it':'Set what you want to spend, from May’s local estimates',null,-1,'budget'],['task','Tell May who’s who','Parents, wedding party, anyone helping'],...(!S.pro||S.pro===NOT?[['decide','Planner or day-of coordinator?','May explains the options']]:[])]},
+  {lab:'12 months before',when:at(12),items:el?[['task','Photographer','Look for someone who shoots elopements']]:[['task','Photographer and caterer','Book the ones that get busy first'],['info','Save the dates',mi?'A message or a call is enough for a small group':'May suggests sending around now']]},
+  {lab:'9 months before',when:at(9),items:[...(el?[]:[['task',mi?'Music and flowers':'Band or DJ, and flowers',mi?'A playlist or one musician might be all you need':'']]),['task','Outfits',on('Outfits and fittings')?'Switched on: May plans fittings':'Start looking'],[on('Hen and stag dos')?'task':'idea','Hen and stag dos','Start thinking about dates and who organises']]},
+  {lab:'6 months before',when:at(6),items:[['task',el?'Hair and makeup':'Invitations, hair and makeup',''],[on('Beauty prep')?'task':'idea','Beauty plan','Add one if you’d like'],[on('Honeymoon')?'task':'idea','Honeymoon','Book flights'],...(S.pro&&/coordinator|planner/i.test(S.pro)?[['info','Book your '+(/planner/i.test(S.pro)?'planner':'day-of coordinator'),'']]:[])]},
+  {lab:'3 months before',when:at(3),items:[['action','Give notice of marriage','At your local register office, at least 29 days before. May finds the nearest one'],['decide',el?'Where you’ll eat afterwards':'Menu tasting and final details',''],...(el?[]:[['action','Chase RSVPs','May sends the reminders']])]},
   {lab:'The last month',when:at(1),items:[['task','Run sheet for the day',''],['action','Final payments','May lines them up for you to approve']]},
-  {lab:'The day',when:d.lab,items:[['info','Enjoy it','Your coordinator or May’s run sheet keeps it on track']]},
-  {lab:'After',items:[['task','Thank-you cards','May keeps track of who gave what'],['idea','Reviews for your vendors','Help them get their next couple']]}];
+  {lab:'The day',when:d.lab,items:[['info','Enjoy it',el?'Just the two of you, and your witnesses':'Your coordinator or May’s run sheet keeps it on track']]},
+  {lab:'After',items:[...(el?[['task','Tell people your news','May helps you write it, and plan a party later if you want one']]:[]),[el?'idea':'task','Thank-you cards','May keeps track of who gave what'],['idea','Reviews for your vendors','Help them get their next couple']]}];
 }
 function planRow([k,t,sub,steps,curStep,x]){return `<div class="pi ${k}" ${x==='budget'?'data-go="budgetSetup" role="button" tabindex="0"':''}><div class="kv"><b style="text-align:left">${esc(t)}${x==='together'?' <span class="tog">Together</span>':''}</b>${tt(k)}</div>${sub?`<small>${esc(sub)}</small>`:''}${x==='budget'?'<small style="color:var(--ink);font-weight:600">Start the session ›</small>':''}${steps?`<div class="steps">${steps.map((x,i)=>`<span class="${curStep<0?'':i<curStep?'done':i===curStep?'cur':''}">${i<curStep?'✓ ':''}${esc(x)}</span>`).join('')}</div>`:''}</div>`}
 const PSTEP={four:'when',where:'where',people:'people',money:'money'};
@@ -911,6 +915,9 @@ function forecastOut(){
  <div class="kv" style="margin-top:10px"><span>Due before March</span><b>${money(need)}</b></div><div class="kv"><span>In hand by then</span><b>${S.giftsEarly?'£28,000, if gifts come early':'£24,000 ✓'}</b></div>
  <button class="toggle ${S.giftsEarly?'on':''}" data-gifts style="padding:10px 0 0" role="switch" aria-checked="${!!S.giftsEarly}"><span class="t"><b style="font-size:14px">Count gift money before the day</b><small>${giftsLate?'Off: May plans as if gifts arrive after':'On: £4,000 counted early. Riskier'}</small></span><span class="sw"></span></button>`;
 }
+const EST_ELOPE=[['Ceremony and notice',200,700,'Register office, or anywhere licensed'],['Somewhere to stay',400,1500,'A night or two'],['Photographer',800,2000,'A few hours'],['Outfits',800,3000,'Both of you'],['A meal after',150,600,'You and your witnesses'],['Flowers',100,400,''],['Hair and makeup',150,500,''],['Travel',200,2000,'More if you go abroad'],['Extras and buffer',200,800,'Rings not included']];
+const EST_MICRO=[['Venue',800,4000,'A small venue or private dining room'],['Food and drink',1200,3600,'£60 to £180 a head'],['Photographer',1200,2500,''],['Flowers',400,1200,''],['Outfits',1500,4000,'Both of you'],['Hair and makeup',300,900,''],['Cake and stationery',200,600,''],['Music',0,800,'A playlist or one musician'],['Extras and buffer',500,1500,'Favours, transport, surprises']];
+const estNow=()=>({elope:EST_ELOPE,micro:EST_MICRO}[scaleOf()]||EST);
 const EST=[['Venue',8000,15000,'Venue hire, spring Saturday'],['Food and drink',8500,16000,'£70 to £130 a head'],['Photographer',2000,3500,''],['Band or DJ',1200,3000,''],['Flowers',1500,3500,''],['Outfits',2000,5000,'Both of you'],['Hair and makeup',800,1600,''],['Cake and stationery',800,1500,''],['Extras and buffer',1000,3000,'Favours, transport, surprises']];
 function bsTarget(){const v=pk('money','');return /£50k\+/.test(v)?55000:/30k to £50k/.test(v)?40000:/15k to £30k/.test(v)?25000:/Under/.test(v)?14000:/35k/.test(v)?35000:35000}
 function bsTotals(){const t=S.bs.reduce((a,b)=>a+b,0),tg=bsTarget();return `<div class="kv"><span>Your plan</span><b>${money(t)}</b></div><div class="sbar" style="margin:6px 0"><i class="${t>tg?'ov':'bk'}" style="width:${Math.min(100,t/tg*100)}%"></i></div><p style="margin:0;font-size:14px;font-weight:600">${t>tg?`${money(t-tg)} over your ${money(tg)}`:`${money(tg-t)} under your ${money(tg)}`}</p>`}
@@ -930,10 +937,10 @@ first:{g:'onb',label:'First Today',why:'Day one stays short. Two things this wee
  const ask={when:'Help me decide when',people:'Help me work out guest numbers',money:'Help me build our budget',where:'Help me narrow down where'};
  const pillarCard=`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">Settle your four pillars</b>${tt('decide')}</div>
   <div class="p4mini">${PORDER.map(k=>`<span class="${S.p[k]?.s||''}">${PICON[k]}${S.p[k]?.s==='known'?'✓ '+esc(S.p[k].v):esc(PILL.find(p=>p[0]===k)[1])}</span>`).join('')}</div>
-  ${nxt?`<p class="sub" style="font-size:13px">${open.includes('where')&&open.length>1?'We’ll do where last, because it depends on the other three.':'Nearly there.'}</p><button class="btn sm" style="width:100%" ${nxt==='money'?'data-go="budgetSetup"':`data-talk="${ask[nxt]}"`}>${nxt==='money'?'Next: a budgeting session with May':nxt==='people'?'Next: plan a guest list night':'Next: '+PILL.find(p=>p[0]===nxt)[1].toLowerCase()}</button>`:'<p class="sub" style="font-size:13px">All four settled. On to your venue.</p>'}</div>`;
+  ${nxt?`<p class="sub" style="font-size:13px">${open.includes('where')&&open.length>1?'We’ll do where last, because it depends on the other three.':'Nearly there.'}</p><button class="btn sm" style="width:100%" ${nxt==='money'?'data-go="budgetSetup"':`data-talk="${ask[nxt]}"`}>${nxt==='money'?'Next: a budgeting session with May':nxt==='people'?'Next: plan a guest list night':'Next: '+PILL.find(p=>p[0]===nxt)[1].toLowerCase()}</button>`:`<p class="sub" style="font-size:13px">All four settled. On to ${scaleOf()==='elope'?'where you’ll marry':'your venue'}.</p>`}</div>`;
  const v=P[1].items[0];
  return shell(`<div class="hdr"><div><h1 class="big">Welcome, ${esc(nm)}</h1><p class="sub" style="margin-top:6px">${esc(wedDate().lab[0].toUpperCase()+wedDate().lab.slice(1))} · ${esc(pk('where','Place to explore'))}</p></div><button class="avatar" data-go="brief" aria-label="What May knows">${esc(nm[0]||'S')}</button></div>
- <div class="note"><div class="who">${face('celebrating',30)}May</div>${S.fork==='halfway'?'I’ve read your vendor emails and caught up. Check what I found first, then we’ll pick up where you left off. ':''}${S.fork==='blank'?'No answers yet is a normal place to start. We’ll take them one at a time. ':''}${nxt?`Let’s start with the basics. This week: set up your inbox, and settle ${open.length===1?'your last pillar':'the rest of your four pillars'}. Then we’ll find your venue.`:'Your four pillars are set. This week: set up your inbox, then we’ll start on your venue.'}</div>
+ <div class="note"><div class="who">${face('celebrating',30)}May</div>${S.fork==='halfway'?'I’ve read your vendor emails and caught up. Check what I found first, then we’ll pick up where you left off. ':''}${S.fork==='blank'?'No answers yet is a normal place to start. We’ll take them one at a time. ':''}${scaleOf()==='elope'?'Eloping means a much shorter list. ':scaleOf()==='micro'?'A small wedding means a shorter list. ':''}${nxt?`Let’s start with the basics. This week: set up your inbox, and settle ${open.length===1?'your last pillar':'the rest of your four pillars'}. Then we’ll find ${scaleOf()==='elope'?'where you’ll marry':'your venue'}.`:`Your four pillars are set. This week: set up your inbox, then we’ll start on ${scaleOf()==='elope'?'where you’ll marry':'your venue'}.`}</div>
  <p class="eyebrow">Set up</p>
  ${S.fork==='halfway'?`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">Check what I found in your inbox</b>${tt('action')}</div><p class="sub" style="font-size:13px">3 venues contacted, 2 quotes and a florist who’s waiting to hear back.</p><button class="btn sm" style="width:100%" data-toast="In the real app this opens a summary of every vendor thread May found.">See what I found</button></div>`:''}
  <div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">${S.inbox==='Yes, we have one'||S.fork==='halfway'?'Connect your wedding inbox':'Set up your wedding inbox'}</b>${tt(S.fork==='halfway'?'info':'action')}</div><p class="sub" style="font-size:13px">${S.fork==='halfway'?'Connected. I’m watching for replies.':'So I can read vendor emails. Nothing else.'}</p>${S.fork==='halfway'?'':`<button class="btn ghost sm" style="width:100%" data-toast="Next you’d see Google’s permission screen, or May would create sam.and.josh@weddingsinmay.co.">${S.inbox==='Yes, we have one'?'Connect':'Set it up'}</button>`}</div>
@@ -941,7 +948,7 @@ first:{g:'onb',label:'First Today',why:'Day one stays short. Two things this wee
  <p class="eyebrow">This week</p>
  ${pillarCard}
  <div class="card tcard ${nxt?'locked':''}">${planRow(v).replace('class="pi task"','class="pi"')}</div>${S.fork==='gifts'?`<div class="card tcard"><div class="kv"><b style="text-align:left;font-size:16px">The gift money gap</b>${tt('info')}</div><p class="sub" style="font-size:13px">You’re counting on gifts for a lot of this, and they usually arrive after the day. I’ll plan deposits from savings and show you the gap before anything’s booked.</p></div>`:''}
- <p class="eyebrow">Also soon</p><div>${P[1].items.filter(i=>i[5]==='together'||i[5]==='budget').map(i=>`<button class="row" ${i[5]==='budget'?'data-go="budgetSetup"':'data-talk="Help me work out guest numbers"'}><span class="t"><b>${esc(i[1])}${i[5]==='together'?' <span class="tog">Together</span>':''}</b><small>${esc(i[2])}</small>${tt('task')}</span><span class="chev">›</span></button>`).join('')}</div>
+ <p class="eyebrow">Also soon</p><div>${P[1].items.filter(i=>i[5]==='together'||i[5]==='budget').map(i=>`<button class="row" ${i[5]==='budget'?'data-go="budgetSetup"':'data-talk="'+esc(i[6]||'Help me work out guest numbers')+'"'}><span class="t"><b>${esc(i[1])}${i[5]==='together'?' <span class="tog">Together</span>':''}</b><small>${esc(i[2])}</small>${tt('task')}</span><span class="chev">›</span></button>`).join('')}</div>
  ${P[1].items.some(i=>i[0]==='decide')?`<p class="eyebrow">To decide or discuss</p><div>${P[1].items.filter(i=>i[0]==='decide').map(i=>`<button class="row" data-talk="Help me decide on a coordinator"><span class="t"><b>${esc(i[1])}</b><small>${esc(i[2])}</small></span>${tt('decide')}</button>`).join('')}</div>`:''}
  <p class="eyebrow">Coming up</p><div class="tint">${P[2].items.slice(0,2).map(i=>`<div class="kv" style="justify-content:flex-start;padding:4px 0"><b style="width:120px;text-align:left;font-size:13px">${esc(P[2].when)}</b><span>${esc(i[1])}</span></div>`).join('')}<button class="link" style="min-height:32px;font-size:13px;font-weight:600;color:var(--ink)" data-go="plan">See your full plan ›</button></div>`,{dockP:'Ask May anything…',tab:'today'})}},
 today:{g:'app',label:'Today',why:'A daily briefing, not a dashboard: what needs you, what May did, what’s coming. Counts stay small so it never feels like an inbox. Everything here is tappable.',
@@ -1040,9 +1047,9 @@ plan:{g:'app',label:'Plan',why:'A fifth tab, for now. A rough timeline working b
  <div class="legend2">${['action','task','decide','info','idea'].map(tt).join('')}</div>
  <div class="tl">${P.map((ph,i)=>`<div class="ph ${i<2?'now':''}"><div class="phh"><b>${esc(ph.lab)}</b>${ph.when?`<span>${esc(ph.when)}</span>`:''}</div>${ph.items.map(planRow).join('')}</div>`).join('')}</div>`,{dockP:'Ask May about the plan…',tab:'plan'})}},
 budgetSetup:{g:'app',label:'Budgeting session',why:'A to-do on the first Today. Once where and when are set, May pulls rough local estimates for each category, suggests a split, and the couple drags each one to what they want to spend. The total updates against their figure as they go. Estimates here are illustrative.',
- r:()=>{if(!S.bs){const tg=bsTarget(),lo=EST.reduce((a,e)=>a+e[1],0),hi=EST.reduce((a,e)=>a+e[2],0),f=Math.max(0,Math.min(1,(tg-lo)/(hi-lo)));S.bs=EST.map(e=>Math.round((e[1]+(e[2]-e[1])*f)/100)*100)}
+ r:()=>{const EST=estNow();if(!S.bs||S.bsScale!==scaleOf()){S.bsScale=scaleOf();const tg=bsTarget(),lo=EST.reduce((a,e)=>a+e[1],0),hi=EST.reduce((a,e)=>a+e[2],0),f=Math.max(0,Math.min(1,(tg-lo)/(hi-lo)));S.bs=EST.map(e=>Math.round((e[1]+(e[2]-e[1])*f)/100)*100)}
  return shell(`${back('budget','Budget')}<h1 class="big" style="font-size:28px">Budgeting session</h1>
- <div class="note"><div class="who">${face('thinking',28)}May</div>For ${esc(pk('where','London'))}, ${esc(wedDate().lab)}, about ${esc((pk('people','120').match(/\d+/)||['120'])[0])} guests, here’s what couples usually spend. I’ve suggested a split that fits your figure. Drag anything to what feels right.</div>
+ <div class="note"><div class="who">${face('thinking',28)}May</div>For ${esc(pk('where','London'))}, ${esc(wedDate().lab)}, ${scaleOf()==='elope'?'just the two of you and your witnesses':scaleOf()==='micro'?'under 20 guests':'about '+esc((pk('people','120').match(/\d+/)||['120'])[0])+' guests'}, here’s what couples usually spend. I’ve suggested a split that fits your figure. Drag anything to what feels right.</div>
  <div class="card" id="bstot">${bsTotals()}</div>
  <div>${EST.map(([n,lo,hi,note],i)=>`<div class="cat"><div class="kv"><b style="text-align:left">${n}</b><b id="bsv${i}">${money(S.bs[i])}</b></div><input type="range" min="${Math.round(lo*0.6/100)*100}" max="${hi+1000}" step="100" value="${S.bs[i]}" data-range="bs" data-i="${i}" aria-label="${n}"><small>Usually ${money(lo)} to ${money(hi)}${note?' · '+note:''}</small></div>`).join('')}</div>
  <p class="sub" style="font-size:12px">Prototype estimates only. In the real app May would use local quotes and price data, and update them as real quotes come in.</p>
@@ -1130,6 +1137,8 @@ const FORKS=[
  ['solo','Planning alone','One person doing the planning. No partner invite: the invite card is gentler and May keeps the list short.'],
  ['planner','Has a planner','A planner is booked. May invites them and copies them in, and there’s no coordinator question to decide.'],
  ['nomoney','Not ready to talk money','Budget skipped. No figures anywhere, and the budgeting session waits until they open it.'],
+ ['elope','Eloping','Just the two of them, plus two witnesses. No guest list, band or RSVPs. The first jobs are where to marry and who the witnesses are, and the budget uses elopement costs.'],
+ ['micro','Micro wedding','Under 20 guests. A short guest list where every name counts, smaller venues, and a budget built for a small group.'],
  ['gifts','Relying on gift money','Most of the budget depends on gifts and some on credit. May flags the timing gap before anything gets booked.']];
 function applyFork(id){
  S=fresh();save();cur='';
@@ -1142,6 +1151,8 @@ function applyFork(id){
  if(id==='solo'){S.names='Just me, Sam';S.load='Mostly me';S.share=[]}
  if(id==='planner'){S.pro='A planner';S.share=['A planner or coordinator']}
  if(id==='nomoney'){S.p.money={v:'Not yet',s:'explore'};S.src=[];S.gifts=''}
+ if(id==='elope'){S.p.people={v:'Just us',s:'known'};S.p.where={v:'Isle of Skye',s:'known'};S.p.money={v:'Under £15k',s:'known'};S.feel=['Intimate','Romantic'];S.share=[]}
+ if(id==='micro'){S.p.people={v:'Under 20 guests',s:'known'};S.p.money={v:'£15k to £30k',s:'known'};S.feel=['Intimate','Relaxed']}
  if(id==='gifts'){S.src=['Our savings','Gift money from guests','Credit card or loan'];S.gifts='Most of it'}
  go('first');
 }
@@ -1255,7 +1266,7 @@ document.addEventListener('input',e=>{const t=e.target;if(t.dataset.range==='fg'
  if(t.dataset.range==='bs'){S.bs[+t.dataset.i]=+t.value;$('#bsv'+t.dataset.i).textContent=money(+t.value);$('#bstot').innerHTML=bsTotals();save()}});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-sl],div[data-go]')){e.preventDefault();e.target.click()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ideaf'){const t=$('#ideat'),v=t.value.trim();if(!v)return;if(!whoAmI()){toast('Pick Sam or Harjit first, so we know who wrote it.','thinking');return}ideaPut({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),who:whoAmI(),text:v.slice(0,2000),screen:cur,label:SCREENS[cur]?.label||cur,at:Date.now(),done:false});t.value='';return}if(e.target.id==='cf'){const i=$('#ci');say(i.value);i.value=''}if(e.target.id==='of'){const i=$('#oi');const v=i.value;i.value='';if(S.o.busy||!v.trim())return;S.o.typing=false;if(ST[S.o.i])freeText(v);else queue(['I’m all set up. Tap “First Today” to see your plan.']);go('onb')}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&SCREENS[h])go(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('fork-')&&FORKS.some(f=>f[0]===h.slice(5))){applyFork(h.slice(5));return}if(h&&h!==cur&&SCREENS[h])go(h)});
 {const h=location.hash.slice(1),fk=h.startsWith('fork-')&&FORKS.some(f=>f[0]===h.slice(5))?h.slice(5):'';if(fk)applyFork(fk);else go(SCREENS[h]||OLD[h]?h:'onb');if(cur==='capture'&&S.rec==='on')recTick()}
 }
 </script>
