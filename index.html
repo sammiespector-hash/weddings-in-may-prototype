@@ -19,6 +19,7 @@ a{color:inherit}
 .file b{display:block;font:800 15px 'Plus Jakarta Sans',sans-serif}
 .file small{color:var(--soft)}
 .sec{padding:10px 8px 6px}
+.fold{display:flex;gap:6px;align-items:center;width:100%;border:0;background:none;font:inherit;font-size:11px;font-weight:700;color:var(--soft);margin:0;padding:4px 8px;cursor:pointer;border-radius:8px;text-align:left}.fold:hover{background:var(--tint,#F4F7FB)}.fold .car{width:10px}.fold .n{margin-left:auto;font-weight:600}
 .sec h3{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--soft);margin:0 8px 4px;text-transform:none}
 .pg{display:flex;align-items:flex-start;gap:8px;width:100%;border:0;background:none;border-radius:8px;padding:6px 8px;text-align:left}
 .pg:hover{background:var(--tint)}
@@ -64,6 +65,7 @@ a{color:inherit}
 <script>
 /* Each page is a file in this folder. To freeze a prototype, copy it to a new file and stop editing the old one. */
 const FIGJAM='https://www.figma.com/board/TZxzZryPE2pfG3O8HtlvRH/Weddings-in-May?node-id=125-458';
+let archOpen=false;
 const SECTIONS=[
  ['Prototypes',[
   ['p2','prototype-2.html','Prototype 2','Branched from 1 on 16 Dec. New work goes here.','work','16 Dec'],
@@ -84,12 +86,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ICON={work:'◇',frozen:'▢',explore:'◎',ext:'↗'};
 function show(id){
  const p=ALL.find(x=>x[0]===id)||ALL[0];
- $('#pages').innerHTML=SECTIONS.map(([h,ps])=>`<div class="sec"><h3>${esc(h)}</h3>${ps.map(([k,f,n,d,t,l])=>`<button class="pg ${k===p[0]?'on':''}" data-p="${k}"><span class="ic">${ICON[t]}</span><span class="t"><b>${esc(n)}</b></span><span class="tag t-${t}">${esc(l)}</span></button>`).join('')}</div>`).join('');
+ $('#pages').innerHTML=SECTIONS.map(([h,ps])=>{const fold=h==='Archive',open=!fold||archOpen||ps.some(x=>x[0]===p[0]);return `<div class="sec">${fold?`<button class="fold" data-fold aria-expanded="${open}"><span class="car">${open?'▾':'▸'}</span>${esc(h)}<span class="n">${ps.length}</span></button>`:`<h3>${esc(h)}</h3>`}${open?ps.map(([k,f,n,d,t,l])=>`<button class="pg ${k===p[0]?'on':''}" data-p="${k}"><span class="ic">${ICON[t]}</span><span class="t"><b>${esc(n)}</b></span><span class="tag t-${t}">${esc(l)}</span></button>`).join(''):''}</div>`}).join('');
  $('#bt').textContent=p[2];$('#bs').textContent=p[3];$('#open').href=p[1];$('#fl').textContent=p[2];
  $('#frame').innerHTML=p[4]==='ext'?`<div class="ext"><div><h2>${esc(p[2])}</h2><p>This one lives in FigJam, so you and Harjit can move the cards around together. Each card is one object. Group them, stack them, and decide which ones belong inside others.</p><a href="${p[1]}" target="_blank">Open in FigJam ↗</a></div></div>`:`<iframe src="${p[1]}" title="${esc(p[2])}"></iframe>`;
  if(location.hash.slice(1)!==p[0])history.replaceState(null,'','#'+p[0]);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)show(b.dataset.p)});
+document.addEventListener('click',e=>{const fb=e.target.closest('[data-fold]');if(fb){const open=fb.getAttribute('aria-expanded')==='true';const cur=location.hash.slice(1)||'p2';const inArch=SECTIONS.find(x=>x[0]==='Archive')[1].some(x=>x[0]===cur);archOpen=!open;show(open&&inArch?'model':cur);return}const b=e.target.closest('[data-p]');if(b)show(b.dataset.p)});
 addEventListener('hashchange',()=>show(location.hash.slice(1)));
 show(location.hash.slice(1)||'p2');
 </script>
