@@ -1,5 +1,16 @@
 # Weddings in May: clickable prototype
 
+## Files (start at `index.html`)
+
+`index.html` is the front page, laid out like Figma's page list. Pick a file on the left to see it on the right.
+
+- **Prototypes:** `prototype-2.html` (working copy, all new work goes here), `prototype-1.html` (frozen 16 Dec 2026), `prototype-0-baseline.html` (first build, 15 Dec).
+- **Explorations (working file):** `object-model.html` ("Object model", 17 Dec): Sam's sketch made clickable. The wedding holds days, days hold events, events are made of elements (some with parts across events), red in-between things (coach, hotel) sit between events, elements bring suppliers (possible to confirmed) and actions, and the actions laid out by date are the plan.
+- **Archive:** `wedding-object-map.html` (Object map, 16 Dec), `timeline-from-the-day.html`, `question-answer-map.html` (the first object map), `one-data-many-views.html`, `palettes.html`.
+
+To freeze a prototype: copy `prototype-N.html` to `prototype-N+1.html`, add it to the list in `index.html`, and stop editing the old one.
+
+
 An early, clickable prototype of the Weddings in May app, built around May, an AI wedding planner. It is one self-contained HTML file with no build step.
 
 ## Run it
@@ -24,6 +35,8 @@ Use the panel on the left (on desktop) to jump to any part. "Start again" resets
 - **Vendor touches:** "Let the date go" release emails, and May in the room for recorded vendor calls and venue tour photos.
 - **AI disclosure:** May always says she is an AI.
 - **May herself** is the `<may-avatar>` web component (a lavender halftone portrait whose dots animate), inlined in `index.html`. Its states are idle, listening, thinking, ok and pointing.
+
+`map.html` is the **object map**: every onboarding question and answer on the left, every moment it changes on the right (chat, First Today, Plan, Budget, What May knows), joined by lines. Pick answers or a preset route to see which moments light up, switch on "Show gaps" to see answers that don't follow through yet, and mark each moment as designed or needing work (saved in that browser). Its data lists sit at the top of its script, so update them when the onboarding changes. `index.html#fork-<id>` opens any fork directly.
 
 `palettes.html` is the colour exploration behind the chosen palette:
 - white background

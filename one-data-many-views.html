@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weddings in May · One data point, many views</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22446B;--blue:#5992C6;--sky:#E0EBF6;--tint:#F4F7FB;--wis:#A593D6;--wisd:#7765B8;--cream:#FBF7EC;--soft:#5E6F84;--line:#E3E9F1;--ok:#2F6E66;--okbg:#E5F2EF;--warn:#A0522D;--shadow:0 1px 2px rgba(34,68,107,.06),0 4px 14px rgba(34,68,107,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--tint);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{display:grid;grid-template-columns:300px 400px minmax(320px,1fr);gap:28px;padding:28px;max-width:1360px;margin:0 auto;align-items:start}
+.side{position:sticky;top:28px}
+.back{display:inline-block;font-weight:600;font-size:13px;color:var(--soft);text-decoration:none;margin-bottom:10px}
+.side h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.side p{color:var(--soft);margin:10px 0}
+.side h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:20px 0 8px}
+.objs{display:flex;flex-direction:column;gap:6px}
+.obj{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid transparent;border-radius:12px;padding:8px 10px;text-align:left;box-shadow:var(--shadow)}
+.obj.on{border-color:var(--wisd);background:#F6F3FD}
+.obj i{font-style:normal;font-size:18px;width:22px;text-align:center}
+.obj b{display:block;font-size:13px}
+.obj small{color:var(--soft);font-size:12px}
+.q{background:#fff;border-radius:14px;padding:12px 14px;font-size:13px;color:var(--soft);box-shadow:var(--shadow)}
+.q b{color:var(--ink)}
+
+.phone{background:#fff;border-radius:40px;border:10px solid var(--ink);height:820px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(34,68,107,.18);position:sticky;top:28px}
+.ph-h{padding:18px 18px 10px}
+.ph-h h2{font-size:24px;font-weight:800}
+.ph-h p{margin:2px 0 0;color:var(--soft);font-size:13px}
+.seg{display:flex;background:var(--tint);border-radius:999px;padding:4px;margin:12px 18px 6px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:8px 0;font-weight:600;font-size:13px;color:var(--soft)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.body{flex:1;overflow:auto;padding:6px 18px 24px}
+.eb{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.05em;margin:18px 0 8px}
+.eb:first-child{margin-top:8px}
+.row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;transition:background .2s,border-color .2s}
+.row:hover{border-color:var(--blue)}
+.row.hl{border-color:var(--wisd);background:#F6F3FD;box-shadow:0 0 0 3px rgba(165,147,214,.25)}
+.row.dim{opacity:.45}
+.row .ic{width:30px;height:30px;border-radius:10px;background:var(--sky);display:flex;align-items:center;justify-content:center;flex:none;font-size:15px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:14px}
+.row .t small{display:block;color:var(--soft);font-size:12px}
+.row .r{text-align:right;font-size:12px;color:var(--soft);white-space:nowrap}
+.row .r b{display:block;color:var(--ink);font-size:14px}
+.links{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.lk{font-size:11px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--tint);color:var(--ink);border:0}
+.lk:hover{background:var(--sky)}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-top:4px}
+.p-idea{background:var(--cream);color:#8A6D1F}
+.p-quoted{background:var(--sky);color:var(--ink)}
+.p-booked{background:#F1EDFA;color:var(--wisd)}
+.p-paid{background:var(--okbg);color:var(--ok)}
+.p-due{background:#FBEDEC;color:#B0433F}
+.p-task{background:var(--tint);color:var(--soft)}
+.day{background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;margin:8px 0}
+.day h3{font-size:16px;margin-bottom:6px}
+.day .slot{display:flex;gap:10px;width:100%;background:none;border:0;color:#fff;text-align:left;padding:5px 6px;border-radius:8px;font-size:13px}
+.day .slot b{width:44px;flex:none;opacity:.8}
+.day .slot.hl{background:rgba(255,255,255,.18)}
+.bar{height:10px;border-radius:6px;background:var(--tint);display:flex;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%}
+.leg{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--soft)}
+.leg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;background:var(--c)}
+.tot{display:flex;justify-content:space-between;align-items:baseline}
+.tot b{font:800 26px 'Plus Jakarta Sans',sans-serif}
+
+.right h2{font-size:18px;font-weight:800;margin-bottom:6px}
+.right>p{color:var(--soft);margin:0 0 14px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:4px}
+.where{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.where div{background:var(--tint);border-radius:12px;padding:10px 12px}
+.where b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-bottom:3px}
+.where ul{margin:0;padding-left:16px}
+pre{background:#14263D;color:#DDE7F3;border-radius:14px;padding:14px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow:auto;max-height:340px;margin:0}
+.k{color:#A593D6}.s{color:#9FD3C7}.n{color:#F5C38B}
+.note{font-size:12px;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <aside class="side">
+  <a class="back" href="index.html" target="_top">‹ All files</a>
+  <h1>One data point, many views</h1>
+  <p>Plan, Vendors and Budget aren’t three lists. They’re three ways of looking at one set of things. Pick anything below, or tap a row in the phone, to see the same thing in every view.</p>
+  <h3>The data</h3>
+  <div class="objs" id="objs"></div>
+  <h3>Open questions</h3>
+  <div class="q" id="qs"></div>
+ </aside>
+
+ <div class="phone">
+  <div class="ph-h"><h2 id="vt">Plan</h2><p id="vs"></p></div>
+  <div class="seg" id="seg"></div>
+  <div class="body" id="body"></div>
+ </div>
+
+ <section class="right">
+  <h2>The same thing, everywhere</h2>
+  <p>What you’ve picked, and where it shows up in each view. Change it once and every view changes with it.</p>
+  <div id="detail"></div>
+ </section>
+</div>
+
+<script>
+/* ===== One shared data set. Every view below is built from this and nothing else. =====
+   A vendor holds its tasks, its payments and its slot on the day. Dates are months from today
+   (Wed 16 Dec 2026); the wedding is Sat 13 May 2028. */
+const TODAY=new Date(2026,11,16), DAY=new Date(2028,4,13);
+const D=(y,m,d)=>new Date(y,m-1,d);
+const V=[
+ {id:'venue',i:'🏛',n:'Brunswick House',c:'Venue',phase:'day',status:'booked',quote:12000,
+  tasks:[['Visit Brunswick House',D(2026,11,28),1],['Confirm final layout',D(2028,4,1)]],
+  pays:[['Deposit',3000,D(2026,12,4),'paid'],['Second payment',4500,D(2027,11,1),'planned'],['Final balance',4500,D(2028,4,13),'planned']],
+  slot:['11:00','Venue opens for set-up']},
+ {id:'photo',i:'📷',n:'Ffion Hale',c:'Photographer',phase:'day',status:'quoted',quote:3100,
+  tasks:[['Decide on Ffion',D(2026,12,23)],['Shot list',D(2028,4,15)]],
+  pays:[['Deposit',500,D(2027,1,8),'due'],['Final balance',2600,D(2028,4,29),'planned']],
+  slot:['13:00','Photos start']},
+ {id:'band',i:'🎷',n:'Lumière Trio',c:'Band',phase:'day',status:'quoted',quote:2400,
+  tasks:[['Pick a band',D(2027,2,1)],['Send first dance song',D(2028,3,13)]],
+  pays:[['Deposit',600,D(2027,2,15),'planned'],['Final balance',1800,D(2028,5,6),'planned']],
+  slot:['21:00','First dance, then the band']},
+ {id:'flowers',i:'💐',n:'Petal & Stem',c:'Florist',phase:'pre',status:'idea',quote:2000,
+  tasks:[['Shortlist florists',D(2027,6,1)],['Final flower order',D(2028,4,13)]],
+  pays:[['Deposit',400,D(2027,7,1),'planned'],['Final balance',1600,D(2028,4,29),'planned']],
+  slot:['10:00','Flowers delivered']},
+ {id:'hmu',i:'💄',n:'Glow & Co',c:'Hair and makeup',phase:'pre',status:'booked',quote:1240,
+  tasks:[['Hair and makeup trial',D(2028,2,12)]],
+  pays:[['Deposit',200,D(2026,12,18),'due'],['Final balance',1040,D(2028,5,13),'planned']],
+  slot:['08:00','Getting ready']},
+ {id:'hotel',i:'🛏',n:'The Rookery',c:'Hotel block',phase:'pre',status:'idea',quote:0,
+  tasks:[['Hold 15 rooms for guests',D(2027,3,1)],['Share the booking link',D(2027,6,1)],['Unbooked rooms released',D(2028,3,13)]],
+  pays:[],slot:['15:00','Guests check in'],note:'Guests pay for their own rooms, so it costs you nothing, but it still has dates.'},
+ {id:'thanks',i:'✉️',n:'Thank-you cards',c:'Stationery',phase:'post',status:'idea',quote:150,
+  tasks:[['Order cards',D(2028,5,20)],['Send thank-yous',D(2028,7,1)]],
+  pays:[['Cards',150,D(2028,5,20),'planned']],slot:null},
+];
+const MONEY_IN=[['Your savings',18000,D(2026,12,1),'in'],['Sam’s parents',6000,D(2027,1,1),'in'],['Josh’s parents',4000,D(2027,3,1),'promised'],['Gift money',4000,D(2028,5,20),'expected']];
+const QS=['Is a hotel block a vendor, a task, or its own kind of thing? It has dates but no cost to you.','Does a task without a vendor (like “decide who speaks”) belong here too? Probably yes, as its own item.','Should Today be a fourth view, or a filter on Plan?'];
+
+const VIEWS=[['today','Today'],['plan','Plan'],['vendors','Vendors'],['budget','Budget']];
+let view='plan',sel='band';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=n=>'£'+n.toLocaleString('en-GB');
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const mon=d=>d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+const vById=id=>V.find(v=>v.id===id);
+const PH={pre:'Before the day',day:'On the day',post:'After the day'};
+const ST={idea:'An idea',quoted:'Quoted',booked:'Booked',paid:'Paid'};
+const paidOf=v=>v.pays.filter(p=>p[3]==='paid').reduce((a,p)=>a+p[1],0);
+
+/* Flatten the data into dated entries: the Plan and Today views are just these, sorted. */
+function entries(){
+ const E=[];
+ V.forEach(v=>{v.tasks.forEach(([t,d,done])=>E.push({v,k:'task',t,d,done}));v.pays.forEach(([t,a,d,s])=>E.push({v,k:'pay',t:`${t}: ${money(a)}`,d,s,a}))});
+ return E.sort((a,b)=>a.d-b.d);
+}
+const linkChips=(v,skip)=>`<div class="links">${[['plan','In Plan'],['vendors','Vendor'],['budget','Money']].filter(x=>x[0]!==skip).map(([k,l])=>`<span class="lk" data-jump="${k}" data-id="${v.id}">${l} ›</span>`).join('')}</div>`;
+const cls=v=>sel===v.id?'hl':'';
+
+function viewToday(){
+ const soon=entries().filter(e=>!e.done&&e.d-TODAY<1000*60*60*24*45);
+ return `<div class="eb">Needs you in the next few weeks</div>${soon.map(e=>`<button class="row ${cls(e.v)}" data-id="${e.v.id}"><span class="ic">${e.v.i}</span><span class="t"><b>${esc(e.t)}</b><small>${esc(e.v.n)} · ${fmt(e.d)}</small>${e.k==='pay'?`<span class="pill ${e.s==='due'?'p-due':'p-quoted'}">${e.s==='due'?'Due soon':'Coming up'}</span>`:'<span class="pill p-task">Task</span>'}</span></button>`).join('')}
+ <p class="note">Today is just the Plan, cut down to the next six weeks.</p>`;
+}
+function viewPlan(){
+ let h='',last='';
+ entries().forEach(e=>{
+  if(e.d>DAY&&last!=='after'){h+=dayBlock();last='after';h+='<div class="eb">After the day</div>'}
+  else if(e.d<=DAY){const m=mon(e.d);if(m!==last){h+=`<div class="eb">${m}</div>`;last=m}}
+  h+=`<button class="row ${cls(e.v)} ${e.done?'dim':''}" data-id="${e.v.id}"><span class="ic">${e.v.i}</span><span class="t"><b>${e.done?'✓ ':''}${esc(e.t)}</b><small>${esc(e.v.n)} · ${fmt(e.d)}</small>${linkChips(e.v,'plan')}</span>${e.k==='pay'?`<span class="r"><span class="pill ${e.s==='paid'?'p-paid':e.s==='due'?'p-due':'p-quoted'}">${e.s==='paid'?'Paid':e.s==='due'?'Due':'Planned'}</span></span>`:''}</button>`;
+ });
+ if(last!=='after')h+=dayBlock();
+ return h;
+}
+function dayBlock(){
+ const slots=V.filter(v=>v.slot).sort((a,b)=>a.slot[0].localeCompare(b.slot[0]));
+ return `<div class="day"><h3>The day · Sat 13 May 2028</h3>${slots.map(v=>`<button class="slot ${sel===v.id?'hl':''}" data-id="${v.id}"><b>${v.slot[0]}</b><span>${esc(v.slot[1])} · ${esc(v.n)}</span></button>`).join('')}</div>`;
+}
+function viewVendors(){
+ return ['pre','day','post'].map(ph=>{const vs=V.filter(v=>v.phase===ph);if(!vs.length)return '';
+  return `<div class="eb">${PH[ph]}</div>${vs.map(v=>{const next=v.tasks.find(t=>!t[2]);return `<button class="row ${cls(v)}" data-id="${v.id}"><span class="ic">${v.i}</span><span class="t"><b>${esc(v.n)}</b><small>${esc(v.c)}${next?' · Next: '+esc(next[0]):''}</small><span class="pill p-${v.status}">${ST[v.status]}</span>${linkChips(v,'vendors')}</span><span class="r">${v.quote?`<b>${money(v.quote)}</b>${paidOf(v)?money(paidOf(v))+' paid':'nothing paid'}`:'No cost to you'}</span></button>`}).join('')}`}).join('');
+}
+function viewBudget(){
+ const tot=32000,paid=V.reduce((a,v)=>a+paidOf(v),0),booked=V.filter(v=>v.status==='booked').reduce((a,v)=>a+v.quote,0)-paid,quoted=V.filter(v=>v.status==='quoted').reduce((a,v)=>a+v.quote,0),idea=V.filter(v=>v.status==='idea').reduce((a,v)=>a+v.quote,0);
+ const pc=n=>(n/tot*100).toFixed(1)+'%';
+ return `<div class="eb">Money out</div><div class="tot"><span>Your budget</span><b>${money(tot)}</b></div>
+ <div class="bar"><i style="width:${pc(paid)};background:var(--ok)"></i><i style="width:${pc(booked)};background:var(--wisd)"></i><i style="width:${pc(quoted)};background:var(--blue)"></i><i style="width:${pc(idea)};background:#E5D9B2"></i></div>
+ <div class="leg"><span style="--c:var(--ok)">Paid ${money(paid)}</span><span style="--c:var(--wisd)">Booked ${money(booked)}</span><span style="--c:var(--blue)">Quoted ${money(quoted)}</span><span style="--c:#E5D9B2">Ideas ${money(idea)}</span></div>
+ <p class="note">Amounts start as ideas and become fixed once a deposit is paid.</p>
+ ${V.filter(v=>v.quote).sort((a,b)=>b.quote-a.quote).map(v=>`<button class="row ${cls(v)}" data-id="${v.id}"><span class="ic">${v.i}</span><span class="t"><b>${esc(v.c)}</b><small>${esc(v.n)}${v.pays.find(p=>p[3]!=='paid')?' · next payment '+fmt(v.pays.find(p=>p[3]!=='paid')[2]):''}</small><span class="pill p-${v.status}">${ST[v.status]}</span>${linkChips(v,'budget')}</span><span class="r"><b>${money(v.quote)}</b>${money(paidOf(v))} paid</span></button>`).join('')}
+ <div class="eb">Money in</div>${MONEY_IN.map(([n,a,d,s])=>`<div class="row"><span class="ic">💷</span><span class="t"><b>${esc(n)}</b><small>${s==='in'?'In hand':s==='promised'?'Promised for '+mon(d):'Expected after the day'}</small></span><span class="r"><b>${money(a)}</b></span></div>`).join('')}`;
+}
+
+function detail(){
+ const v=vById(sel),es=entries().filter(e=>e.v===v);
+ const rec={id:v.id,type:'vendor',name:v.n,category:v.c,when:v.phase,status:v.status,cost:v.quote,
+  tasks:v.tasks.map(([t,d,done])=>({title:t,due:d.toISOString().slice(0,10),...(done?{done:true}:{})})),
+  payments:v.pays.map(([t,a,d,s])=>({label:t,amount:a,due:d.toISOString().slice(0,10),status:s})),
+  onTheDay:v.slot?{time:v.slot[0],what:v.slot[1]}:null};
+ const js=JSON.stringify(rec,null,2).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"([^"]+)":/g,'<span class="k">"$1"</span>:').replace(/: "([^"]*)"/g,': <span class="s">"$1"</span>').replace(/: (\d+)/g,': <span class="n">$1</span>');
+ return `<div class="card"><h3>${v.i} ${esc(v.n)}</h3><p class="note" style="margin:0">${esc(v.c)} · ${PH[v.phase]} · ${ST[v.status]}${v.note?'. '+esc(v.note):''}</p>
+ <div class="where">
+  <div><b>Today</b>${es.filter(e=>!e.done&&e.d-TODAY<1000*60*60*24*45).map(e=>esc(e.t)).join(', ')||'Nothing in the next six weeks'}</div>
+  <div><b>Plan</b><ul>${es.map(e=>`<li>${fmt(e.d)}: ${esc(e.t)}</li>`).join('')}${v.slot?`<li>On the day, ${v.slot[0]}: ${esc(v.slot[1])}</li>`:''}</ul></div>
+  <div><b>Vendors</b>${PH[v.phase]}, ${ST[v.status].toLowerCase()}${v.tasks.find(t=>!t[2])?'. Next: '+esc(v.tasks.find(t=>!t[2])[0]):''}</div>
+  <div><b>Budget</b>${v.quote?`${money(v.quote)}, ${money(paidOf(v))} paid. ${v.pays.length} payment${v.pays.length===1?'':'s'} on the timeline`:'No cost to you'}</div>
+ </div></div>
+ <div class="card"><h3>One record</h3><p class="note" style="margin:0 0 10px">This is all the app stores about it. Every view above is built from this.</p><pre>${js}</pre></div>`;
+}
+
+function render(){
+ $('#objs').innerHTML=V.map(v=>`<button class="obj ${sel===v.id?'on':''}" data-id="${v.id}"><i>${v.i}</i><span><b>${esc(v.n)}</b><small>${esc(v.c)} · ${v.tasks.length} task${v.tasks.length===1?'':'s'}, ${v.pays.length} payment${v.pays.length===1?'':'s'}</small></span></button>`).join('');
+ $('#qs').innerHTML=QS.map(q=>`<p style="margin:0 0 8px">${esc(q)}</p>`).join('');
+ $('#seg').innerHTML=VIEWS.map(([k,l])=>`<button class="${view===k?'on':''}" data-view="${k}">${l}</button>`).join('');
+ $('#vt').textContent=VIEWS.find(x=>x[0]===view)[1];
+ $('#vs').textContent={today:'What needs you soon',plan:'Everything in date order, working back from the day',vendors:'Grouped by when they matter',budget:'Money out and money in'}[view];
+ $('#body').innerHTML={today:viewToday,plan:viewPlan,vendors:viewVendors,budget:viewBudget}[view]();
+ $('#detail').innerHTML=detail();
+ const h=document.querySelector('#body .hl');if(h)h.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+ const j=e.target.closest('[data-jump]');if(j){sel=j.dataset.id;view=j.dataset.jump;render();return}
+ const vb=e.target.closest('[data-view]');if(vb){view=vb.dataset.view;render();return}
+ const r=e.target.closest('[data-id]');if(r){sel=r.dataset.id;render()}
+});
+render();
+</script>
+</body>
+</html>

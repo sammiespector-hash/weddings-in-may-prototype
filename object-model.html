@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weddings in May · Object model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22446B;--blue:#5992C6;--sky:#E0EBF6;--tint:#F4F7FB;--wis:#A593D6;--wisd:#7765B8;--cream:#FBF7EC;--soft:#5E6F84;--line:#E3E9F1;
+--ev:#3FA9E0;--evbg:#EAF6FD;--el:#8B6CF0;--elbg:#F1EDFE;--btw:#E5533D;--btwbg:#FDEEEB;--sup:#3BA866;--supbg:#E8F6EE;--act:#E07A3D;--actbg:#FDF1E9;
+--shadow:0 1px 2px rgba(34,68,107,.06),0 6px 18px rgba(34,68,107,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.top{padding:22px 28px 14px;border-bottom:1px solid var(--line)}
+.back{display:block;font-weight:600;font-size:13px;color:var(--soft);text-decoration:none;margin-bottom:6px}
+.top h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:var(--soft);max-width:760px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.step{border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center;color:var(--soft)}
+.step i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:12px}
+.step.on{color:var(--ink);border-color:var(--ink)}.step.on i{background:var(--ink);color:#fff}
+.step.done{color:var(--ink)}.step.done i{background:var(--sky)}
+.qs{padding:14px 28px;background:var(--tint);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.q{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.q .lab{font-size:13px;font-weight:600;min-width:330px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.chip:hover{border-color:var(--blue)}.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.q.off{display:none}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;padding:24px 28px}
+@media(max-width:1100px){.main{grid-template-columns:1fr}}
+.wed{border:2px dashed #C9D5E3;border-radius:28px;padding:34px 18px 18px;position:relative;min-height:420px;transition:border-color .3s}
+.wed.quiet{border-color:transparent;background:var(--tint)}
+.wed>.wl{position:absolute;top:10px;left:20px;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.wed .empty{display:grid;place-items:center;min-height:340px;text-align:center;color:var(--soft);max-width:420px;margin:auto}
+.wed .empty b{display:block;font-family:'Plus Jakarta Sans';font-size:22px;color:var(--ink);margin-bottom:6px}
+.cols{display:flex;gap:14px;align-items:stretch;position:relative}
+.col{flex:1;min-width:150px;display:flex;flex-direction:column;gap:12px;align-items:center;padding:0 0 16px;position:relative;animation:pop .35s ease}
+.col::before{content:'';position:absolute;top:34px;bottom:0;left:50%;border-left:2px dashed #C9D5E3;z-index:0}
+.col.tbd::before{display:none}
+.col.tbd{background:repeating-linear-gradient(-45deg,#fff,#fff 8px,var(--tint) 8px,var(--tint) 16px);border-radius:18px;padding-top:0}
+.dp{position:relative;z-index:1;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.dp.sel{background:var(--ink);color:#fff}
+.col.tbd .dp{border-style:dashed;color:var(--soft);border-color:var(--soft)}
+.ev{position:relative;z-index:1;width:100%;max-width:200px;background:#fff;border:2px solid var(--ev);border-radius:18px;padding:10px;text-align:center;animation:pop .35s ease;cursor:pointer}
+.ev:hover,.ev.sel{box-shadow:0 0 0 4px var(--evbg)}
+.ev>b{display:block;font-size:13px}
+.ev small{display:block;font-size:11px;color:var(--soft)}
+.ev .els{display:flex;flex-direction:column;gap:4px;margin-top:8px}
+.elp{display:block;border:1.5px solid var(--el);border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;color:#4B36A8;background:#fff;cursor:pointer}
+.elp:hover,.elp.hl{background:var(--elbg)}
+.elp.lk{border-style:dashed;border-color:#9AA8B8;color:var(--soft)}
+.btw{position:relative;z-index:1;width:100%;max-width:200px;border:2px solid var(--btw);background:#fff;border-radius:14px;padding:6px 10px;text-align:center;font-size:12.5px;font-weight:700;color:#A8321F;cursor:pointer;animation:pop .35s ease}
+.btw small{display:block;font-weight:500;color:var(--soft);font-size:11px}
+.btw:hover,.btw.sel{background:var(--btwbg)}
+.hotel{margin-top:8px;border:2px solid var(--btw);border-radius:14px;padding:6px 12px;text-align:center;font-weight:700;font-size:12.5px;color:#A8321F;background:#fff;cursor:pointer;animation:pop .35s ease;position:relative}
+.hotel:hover,.hotel.sel{background:var(--btwbg)}
+.side{position:sticky;top:16px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.card{background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.card .hd{padding:18px 20px 14px}
+.card .hd h3{font-size:21px;font-weight:800}
+.card .hd p{margin:3px 0 0;color:var(--soft)}
+.kind{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;margin-bottom:6px}
+.k-ev{background:var(--evbg);color:#16739F}.k-el{background:var(--elbg);color:#4B36A8}.k-btw{background:var(--btwbg);color:#A8321F}.k-sup{background:var(--supbg);color:#23764A}.k-day{background:var(--sky);color:var(--ink)}.k-wed{background:var(--tint);color:var(--soft)}
+.part{border-top:1px solid var(--line);padding:12px 20px}
+.part h4{margin:0 0 8px;font-size:11px;letter-spacing:.06em;color:var(--soft);font-weight:700}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;background:var(--tint)}
+.pill.e{background:var(--elbg);color:#4B36A8}.pill.v{background:var(--evbg);color:#16739F}.pill.s{background:var(--supbg);color:#23764A}.pill.p{background:var(--cream)}.pill.b{background:var(--btwbg);color:#A8321F}
+.pill.cl{cursor:pointer}
+.acts{display:flex;flex-direction:column;gap:6px}
+.act{display:flex;gap:10px;font-size:13px;align-items:baseline}.act .ty{width:14px;font-weight:800;color:var(--act)}.act span:not(.ty){flex:1}.act .ty{flex:none}.act small{color:var(--soft);font-size:11.5px;white-space:nowrap}
+.note{font-size:13px;color:var(--soft);background:var(--tint);border-radius:14px;padding:10px 12px}
+.note b{color:var(--ink)}
+.sec{padding:10px 28px 30px}
+.sec>h2{font-size:20px;font-weight:800;margin:6px 0 4px}
+.sec>p{margin:0 0 14px;color:var(--soft);max-width:760px}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.grp{border:2px solid var(--el);border-radius:22px;padding:14px;cursor:pointer;background:#fff;animation:pop .35s ease}
+.grp:hover,.grp.sel{background:var(--elbg)}
+.grp h3{font-size:16px;margin-bottom:8px}
+.grp .pt{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:3px 0;border-top:1px dashed #D9CFF2}
+.grp .pt span{color:var(--soft)}
+.sup{margin-top:10px;border:2px solid var(--sup);border-radius:16px;padding:8px 10px;background:#fff}
+.sup b{font-size:12px;color:#23764A}
+.sup .cands{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.cand{font-size:11.5px;border-radius:999px;padding:2px 8px;border:1px solid var(--sup);color:#23764A;background:#fff}
+.cand.no{opacity:.35;text-decoration:line-through}
+.cand.yes{background:var(--sup);color:#fff}
+.sup button{font-size:11.5px;font-weight:700;color:#23764A;margin-top:6px;text-decoration:underline}
+.plan{overflow-x:auto;padding-bottom:10px}
+.pgrid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:0;min-width:1200px;border-top:2px solid var(--ink)}
+.pm{padding:8px 8px 12px;border-left:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;min-height:120px}
+.pm h5{margin:0 0 4px;font-size:11px;color:var(--soft);font-weight:700;white-space:nowrap}
+.pm.day{background:var(--ink);border-radius:0 0 16px 16px;color:#fff}.pm.day h5{color:#fff}
+.pc{font-size:11.5px;border-radius:10px;padding:4px 7px;border:1.5px solid var(--act);background:#fff;line-height:1.25;cursor:pointer}
+.pc small{display:block;color:var(--soft);font-size:10.5px}
+.pc.ev{border-color:var(--ev);background:var(--evbg);max-width:none;text-align:left;padding:4px 7px;animation:none}
+.pc.sc{border-color:var(--sup);background:var(--supbg)}
+.pc.hl{box-shadow:0 0 0 3px #FFD9C2}
+.pm.day .pc{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--soft);margin-bottom:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;border:2px solid;vertical-align:-2px;margin-right:5px}
+.answers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ans{background:var(--tint);border-radius:18px;padding:14px 16px}
+.ans b{display:block;margin-bottom:4px}
+.ans p{margin:0;color:var(--soft);font-size:13px}
+.ans.ask{background:#fff;border:1.5px dashed var(--wisd)}
+.ans.ask b{color:var(--wisd)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="top">
+ <a class="back" href="index.html" target="_top">‹ All files</a>
+ <h1>Object model</h1>
+ <p>Sam’s sketch from the FigJam board, made clickable. Read it top to bottom: the wedding holds days, days hold events, events are made of elements, elements bring suppliers and actions, and the actions laid out by date are the plan. Answer the questions to watch it change. Click anything to see its card.</p>
+ <div class="steps" id="steps"></div>
+</div>
+<div class="qs" id="qs"></div>
+<div class="main">
+ <div><div class="wed" id="wed"><span class="wl">YOUR WEDDING</span><div id="board"></div></div></div>
+ <div class="side" id="side"></div>
+</div>
+<div class="sec" id="secEl"><h2>Elements, and how the parts ladder back up</h2><p>Some elements are made of parts that live in different events. Flowers is one element: the bouquet sits in the ceremony, table flowers in the reception. The supplier and the money hang off the whole element; each part just says where it shows up. It only goes one level deep.</p><div class="groups" id="groups"></div></div>
+<div class="sec" id="secPlan"><h2>The plan</h2><p>Not a new container. It’s every action from every object, laid out by date and counted back from the event it belongs to. Supplier confirmed moments and the smaller events (hen and stag dos) sit on it too.</p>
+ <div class="legend"><span><i style="border-color:var(--act)"></i>Action</span><span><i style="border-color:var(--sup);background:var(--supbg)"></i>Supplier confirmed</span><span><i style="border-color:var(--ev);background:var(--evbg)"></i>Event</span></div>
+ <div class="plan"><div class="pgrid" id="plan"></div></div></div>
+<div class="sec"><h2>Answers to the questions on the sketch</h2><p>My take on each one. The dashed ones need you and Harjit to decide.</p><div class="answers" id="answers"></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STEPS=['The wedding','Days','Events','In between','Elements','Suppliers','The plan'];
+let S={step:7,scale:'weekend',dates:'known',legal:'unsure',apart:true,hotel:true,party:true,sel:{t:'wed'},conf:{}};
+
+const QS=[
+ [2,'scale','Do you see it as a full weekend or one special day?',[['weekend','A full weekend'],['one','One special day']]],
+ [2,'dates','Do you have dates yet?',[['none','Not yet (Day 1, Day 2)'],['known','Yes, 12 to 14 May']]],
+ [3,'legal','Is the legal ceremony part of that weekend?',[['same','Yes, same ceremony'],['separate','No, a separate day'],['unsure','Don’t know yet']]],
+ [4,'apart','Is the ceremony somewhere other than the reception?',[[true,'Yes'],[false,'No, same place']]],
+ [4,'hotel','Are you sorting hotels for guests?',[[true,'Yes'],[false,'No']]],
+ [5,'party','Do you have a wedding party?',[[true,'Yes'],[false,'Not really']]]];
+
+function days(){
+ const k=S.dates==='known',D=[];
+ if(S.legal==='separate')D.push({id:'thu',n:k?'Thu 11 May':'Legal day'});
+ if(S.scale==='weekend'){D.push({id:'fri',n:k?'Fri 12 May':'Day 1'},{id:'sat',n:k?'Sat 13 May':'Day 2'},{id:'sun',n:k?'Sun 14 May':'Day 3'})}
+ else D.push({id:'sat',n:k?'Sat 13 May':'The day'});
+ D.push({id:'tbd',n:'Not on a date yet',tbd:1});
+ return D}
+
+/* elements: id, name, event, group */
+function events(){
+ const E=[];
+ if(S.legal==='separate')E.push({id:'legal',n:'Legal ceremony',day:'thu',t:'11:00',at:'Registry office'});
+ if(S.legal==='unsure')E.push({id:'legal',n:'Legal ceremony',day:'tbd',t:'Date to find',at:'Registry office?'});
+ if(S.scale==='weekend')E.push({id:'rehearsal',n:'Rehearsal dinner',day:'fri',t:'19:00',at:'Local restaurant'});
+ E.push({id:'ceremony',n:S.legal==='same'?'Ceremony (legal)':'Ceremony',day:'sat',t:'14:00',at:S.apart?'St Mary’s church':'Brunswick House'});
+ E.push({id:'reception',n:'Reception',day:'sat',t:'16:00',at:'Brunswick House'});
+ if(S.scale==='weekend')E.push({id:'brunch',n:'Brunch',day:'sun',t:'10:30',at:'Brunswick House'});
+ E.push({id:'hen',n:'Hen do',day:'tbd',t:'Around March',plan:-2},{id:'stag',n:'Stag do',day:'tbd',t:'Around March',plan:-2});
+ return E}
+
+const PARTS={ /* part: [name, event, group] */
+ dress:['Dress','ceremony','wear'],suit:['Suit','ceremony','wear'],bouquet:['Bouquet','ceremony','flowers'],button:['Buttonholes','ceremony','flowers'],
+ vows:['Vows','ceremony','words'],readings:['Readings','ceremony','words'],rings:['Rings','ceremony','rings'],
+ dinner:['Dinner','reception','food'],cake:['Cake','reception','cake'],speeches:['Speeches','reception','words'],band:['Band','reception','music'],tables:['Table flowers','reception','flowers'],
+ rdinner:['Dinner','rehearsal','food'],bfood:['Brunch food','brunch','food'],
+ witness:['Two witnesses','legal','legal'],notice:['Notice of marriage','legal','legal']};
+const PEOPLE={best:['Best person',['ceremony','reception','stag']],moh:['Maid of honour',['ceremony','reception','hen']],maids:['Bridesmaids',['ceremony','hen']],readers:['Readers',['ceremony']]};
+const GROUPS={
+ flowers:{n:'Flowers',sup:'Florist',cands:['Petal & Stem','Wild Bunch','Fern Studio'],acts:[[-9,'t','Source florists'],[-6,'m','Discuss the vision'],[-6,'p','Deposit'],[-1,'p','Final payment']]},
+ food:{n:'Food',sup:'Caterer',cands:['Brunswick House kitchen'],acts:[[-4,'t','Menu tasting'],[-1,'t','Final numbers and dietary needs']]},
+ cake:{n:'Cake',sup:'Bakery',cands:['Crumbs & Co','Lily Vanilli','Bake Street'],acts:[[-4,'p','Tasting box'],[-4,'d','Choose flavours'],[-3,'p','Deposit'],[0,'p','Balance']]},
+ music:{n:'Music',sup:'Band',cands:['Lumière Trio','The Night Owls','Second Line'],acts:[[-10,'t','Get quotes'],[-9,'p','Deposit'],[-2,'d','First dance song']]},
+ wear:{n:'What you’re wearing',sup:'Bridal shop and tailor',cands:['Ivory Room','Savile Hire'],acts:[[-10,'t','Start looking'],[-6,'t','First fitting'],[-1,'t','Final fitting']]},
+ words:{n:'Words',acts:[[-3,'m','Ask who will read'],[-3,'m','Ask your best person to speak'],[-1,'t','Write your vows']]},
+ rings:{n:'Rings',sup:'Jeweller',cands:['Hatton Garden ring maker'],acts:[[-4,'d','Choose rings'],[-3,'p','Pay for rings']]},
+ legal:{n:'The legal bit',sup:'Registry office',cands:['Camden registry office'],acts:[[-3,'t','Give notice of marriage'],[-1,'d','Choose two witnesses']]}};
+const BTW={transport:{n:'Coach',sub:'Ceremony → reception',sup:'Coach company',cands:['London Wedding Coaches','Capital Coach Hire'],acts:[[-6,'m','Get coach quotes'],[-5,'p','Deposit'],[0,'m','Pick-up times to guests']]},
+ hotel:{n:'Hotel rooms for guests',sub:'Every night of the weekend',sup:'Hotel',cands:['The Rookery','Hoxton Holborn'],acts:[[-12,'m','Hold a block of rooms'],[-9,'m','Share the booking link'],[-2,'t','Unbooked rooms released']]}};
+
+const evOk=id=>events().some(e=>e.id===id);
+const partsIn=ev=>Object.entries(PARTS).filter(([,p])=>p[1]===ev);
+const groupParts=g=>Object.entries(PARTS).filter(([,p])=>p[2]===g&&evOk(p[1]));
+const liveGroups=()=>Object.keys(GROUPS).filter(g=>groupParts(g).length);
+const peopleIn=ev=>S.party?Object.entries(PEOPLE).filter(([,p])=>p[1].includes(ev)):[];
+const T={t:'•',p:'£',m:'✉',d:'?'};const TN={t:'task',p:'payment',m:'message',d:'decision'};
+const when=m=>m===0?'the week of':m>0?m+' month after':Math.abs(m)+' month'+(Math.abs(m)>1?'s':'')+' before';
+const evName=id=>(events().find(e=>e.id===id)||{}).n||id;
+
+function renderSteps(){$('#steps').innerHTML=STEPS.map((s,i)=>`<button class="step ${S.step===i+1?'on':S.step>i+1?'done':''}" data-step="${i+1}"><i>${i+1}</i>${s}</button>`).join('')}
+function renderQs(){$('#qs').innerHTML=QS.map(([st,k,l,opts])=>`<div class="q ${S.step<st?'off':''}"><span class="lab">${l}</span>${opts.map(([v,t])=>`<button class="chip ${S[k]===v?'on':''}" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`).join('')+(S.step<2?'<div class="q"><span class="lab" style="color:var(--soft)">No questions yet. Step 2 asks the first one.</span></div>':'')}
+
+function renderBoard(){
+ const w=$('#wed');w.classList.toggle('quiet',S.step>2);
+ if(S.step===1){$('#board').innerHTML=`<div class="empty"><div><b>Let’s start filling in your wedding</b>This is the only time the wedding itself is drawn. It has no name and no card. Everything else lives inside it.</div></div>`;return}
+ const D=days(),E=events(),sel=S.sel;
+ $('#board').innerHTML=`<div class="cols">${D.map(d=>{
+  const evs=S.step>=3?E.filter(e=>e.day===d.id):[];
+  let inner=evs.map(e=>{
+   const els=S.step>=5?partsIn(e.id).map(([id,p])=>`<span class="elp ${sel.t==='grp'&&sel.id===p[2]?'hl':''}" data-grp="${p[2]}" data-part="${id}">${p[0]}</span>`).join('')+peopleIn(e.id).map(([id,p])=>`<span class="elp lk" data-person="${id}">${p[0]}</span>`).join(''):'';
+   return `<div class="ev ${sel.t==='ev'&&sel.id===e.id?'sel':''}" data-ev="${e.id}"><b>${esc(e.n)}</b><small>${esc(e.t)}</small>${els?`<div class="els">${els}</div>`:''}</div>`+(S.step>=4&&S.apart&&e.id==='ceremony'?`<div class="btw ${sel.t==='btw'&&sel.id==='transport'?'sel':''}" data-btw="transport">Coach<small>Ceremony → reception</small></div>`:'')}).join('');
+  if(!evs.length&&S.step>=3)inner=`<span style="font-size:12px;color:var(--soft);position:relative;z-index:1;background:#fff;padding:2px 6px;text-align:center">${d.tbd?'Things you want but haven’t placed':'No events yet'}</span>`;
+  return `<div class="col ${d.tbd?'tbd':''}"><span class="dp ${sel.t==='day'&&sel.id===d.id?'sel':''}" data-day="${d.id}">${esc(d.n)}</span>${inner}</div>`}).join('')}</div>`+
+ (S.step>=4&&S.hotel?`<div class="hotel ${sel.t==='btw'&&sel.id==='hotel'?'sel':''}" data-btw="hotel" style="margin-right:${100/D.length}%;${S.legal==='separate'?'margin-left:'+(100/D.length)+'%':''}">Hotel rooms for guests</div>`:'')}
+
+function cardFor(){
+ const s=S.sel,D=days(),E=events();
+ const acts=list=>list.length?`<div class="acts">${list.sort((a,b)=>a[0]-b[0]).map(([m,t,n])=>`<div class="act"><span class="ty" title="${TN[t]}">${T[t]}</span><span>${esc(n)}</span><small>${when(m)}</small></div>`).join('')}</div>`:'<p class="note" style="margin:0">Nothing yet.</p>';
+ const sec=(h,b)=>`<div class="part"><h4>${h}</h4>${b}</div>`;
+ const sup=(key,o)=>o.sup?`<span class="pill s">${esc(o.sup)}${S.conf[key]?': '+esc(o.cands[0]):' · '+o.cands.length+' possible'}</span>`:'';
+ if(s.t==='wed')return `<div class="card"><div class="hd"><span class="kind k-wed">The wedding</span><h3>Your wedding</h3><p>The thing everything lives inside. No name, no card in the app.</p></div>${sec('DAYS',`<div class="pills">${D.filter(d=>!d.tbd).map(d=>`<span class="pill cl" data-day="${d.id}">${esc(d.n)}</span>`).join('')}</div>`)}${sec('EVENTS',`<div class="pills">${E.map(e=>`<span class="pill v cl" data-ev="${e.id}">${esc(e.n)}</span>`).join('')}</div>`)}${sec('ACTIONS',acts([[-18,'d','Settle the four pillars'],[-17,'t','Set up the wedding inbox'],[-16,'d','Draft the guest list together']]))}</div>`;
+ if(s.t==='day'){const d=D.find(x=>x.id===s.id)||D[0];const evs=E.filter(e=>e.day===d.id);
+  return `<div class="card"><div class="hd"><span class="kind k-day">${d.tbd?'Holding area':'Day'}</span><h3>${esc(d.n)}</h3><p>${d.tbd?'Events you know you want but haven’t put on a date. They still get actions, but the timing is rough.':'A day only exists because an event is on it. '+(S.dates==='known'?'If the date moves, everything on it moves.':'It becomes a real date once you have a venue.')}</p></div>${sec('EVENTS',evs.length?`<div class="pills">${evs.map(e=>`<span class="pill v cl" data-ev="${e.id}">${esc(e.n)}</span>`).join('')}</div>`:'<p class="note" style="margin:0">None yet.</p>')}</div>`}
+ if(s.t==='ev'){const e=E.find(x=>x.id===s.id);if(!e){S.sel={t:'wed'};return cardFor()}
+  const ps=partsIn(e.id),gs=[...new Set(ps.map(([,p])=>p[2]))];
+  const links=[`<span class="pill p">🏛 ${esc(e.at)}</span>`,...peopleIn(e.id).map(([,p])=>`<span class="pill p">🤵 ${p[0]}</span>`),...gs.map(g=>sup(g,GROUPS[g])).filter(Boolean)];
+  const A=gs.flatMap(g=>GROUPS[g].acts.map(a=>[a[0],a[1],a[2]+' ('+GROUPS[g].n.toLowerCase()+')']));
+  if(e.id==='hen'||e.id==='stag')A.push([-4,'d','Pick a weekend'],[-3,'m','Invite people']);
+  return `<div class="card"><div class="hd"><span class="kind k-ev">Event</span><h3>${esc(e.n)}</h3><p>${esc(e.day==='tbd'?'Not on a date yet':(D.find(d=>d.id===e.day)||{}).n)} · ${esc(e.t)}</p></div>${sec('ELEMENTS',ps.length?`<div class="pills">${ps.map(([,p])=>`<span class="pill e cl" data-grp="${p[2]}">${p[0]}</span>`).join('')}</div>`:'<p class="note" style="margin:0">None yet.</p>')}${sec('LINKED ELEMENTS',`<div class="pills">${links.join('')}</div>`)}${sec('ACTIONS, INCLUDING WHAT’S INSIDE',acts(A))}</div>`}
+ if(s.t==='grp'){const g=GROUPS[s.id],ps=groupParts(s.id);
+  return `<div class="card"><div class="hd"><span class="kind k-el">Element</span><h3>${esc(g.n)}</h3><p>${ps.length>1?'Made of '+ps.length+' parts across '+new Set(ps.map(([,p])=>p[1])).size+' event'+(new Set(ps.map(([,p])=>p[1])).size>1?'s':''):'In '+esc(evName(ps[0][1][1]))}</p></div>${sec('PARTS, AND WHERE EACH ONE SHOWS UP',`<div class="acts">${ps.map(([,p])=>`<div class="act"><span class="ty" style="color:var(--el)">◦</span><span>${p[0]}</span><small class="cl" data-ev="${p[1]}" style="cursor:pointer;text-decoration:underline">${esc(evName(p[1]))}</small></div>`).join('')}</div>`)}${g.sup?sec('LINKED ELEMENTS',`<div class="pills">${sup(s.id,g)}</div>`):''}${sec('ACTIONS',acts(g.acts.slice()))}</div>`}
+ if(s.t==='btw'){const b=BTW[s.id];
+  return `<div class="card"><div class="hd"><span class="kind k-btw">In between</span><h3>${esc(b.n)}</h3><p>${esc(b.sub)}. It belongs to more than one event, so it sits between them rather than inside one.</p></div>${sec('CONNECTS',`<div class="pills">${(s.id==='transport'?['ceremony','reception']:events().filter(e=>e.day!=='tbd'&&e.day!=='thu').map(e=>e.id)).map(id=>`<span class="pill v cl" data-ev="${id}">${esc(evName(id))}</span>`).join('')}</div>`)}${sec('LINKED ELEMENTS',`<div class="pills">${sup(s.id,b)}</div>`)}${sec('ACTIONS',acts(b.acts.slice()))}</div>`}
+ if(s.t==='person'){const p=PEOPLE[s.id];
+  return `<div class="card"><div class="hd"><span class="kind k-sup" style="background:var(--cream);color:var(--ink)">Special person</span><h3>${p[0]}</h3><p>Not a supplier and not paid, but some actions are about them or need them.</p></div>${sec('SHOWS UP IN',`<div class="pills">${p[1].filter(evOk).map(id=>`<span class="pill v cl" data-ev="${id}">${esc(evName(id))}</span>`).join('')}</div>`)}${sec('ACTIONS',acts(s.id==='best'?[[-10,'m','Ask them'],[-3,'m','Ask them to speak'],[-1,'t','Give them the rings']]:s.id==='readers'?[[-3,'m','Ask who will read'],[-1,'m','Send them the reading']]:[[-10,'m','Ask them'],[-6,'t','Outfits'],[-4,'t','Plan the hen do']]))}</div>`}
+ return ''}
+
+function renderSide(){
+ const notes={1:'Step 1. The wedding is just the box. You only see it at the very start of onboarding.',2:'Step 2. The first answer makes the days. Before there’s a venue they’re just Day 1, Day 2. Anything without a date waits on the right.',3:'Step 3. Events go into days. The legal ceremony can sit in its own day, inside the ceremony, or wait until you know.',4:'Step 4. In-between things, in red. They belong to two or more events, or to the whole weekend, so they don’t live inside one.',5:'Step 5. Elements make up each event (purple). Dashed ones are special people: linked, not owned.',6:'Step 6. Each element gets a supplier. Many possible ones in discovery, then one confirmed.',7:'Step 7. Every action, laid out by date, is the plan.'};
+ $('#side').innerHTML=`<div class="note"><b>${STEPS[S.step-1]}.</b> ${notes[S.step].replace(/^Step \d\. /,'')}</div>`+(S.step>1?cardFor():'');}
+
+function renderGroups(){
+ $('#secEl').classList.toggle('hide',S.step<5);
+ $('#groups').innerHTML=[...liveGroups().map(g=>[g,GROUPS[g],'grp']),...(S.step>=4?Object.entries(BTW).filter(([k])=>k==='transport'?S.apart:S.hotel).map(([k,b])=>[k,b,'btw']):[])].map(([k,g,t])=>{
+  const ps=t==='grp'?groupParts(k):[];
+  return `<div class="grp ${S.sel.t===t&&S.sel.id===k?'sel':''}" data-${t}="${k}" style="${t==='btw'?'border-color:var(--btw)':''}"><h3>${esc(g.n)}</h3>${ps.map(([,p])=>`<div class="pt">${p[0]}<span>${esc(evName(p[1]))}</span></div>`).join('')}${t==='btw'?`<div class="pt">${esc(g.sub)}<span></span></div>`:''}
+  ${S.step>=6&&g.sup?`<div class="sup"><b>${esc(g.sup)}</b><div class="cands">${g.cands.map((c,i)=>`<span class="cand ${S.conf[k]?(i===0?'yes':'no'):''}">${esc(c)}</span>`).join('')}</div><button data-conf="${k}">${S.conf[k]?'Undo':g.cands.length>1?'Confirm one':'Confirm'}</button></div>`:''}</div>`}).join('')}
+
+function renderPlan(){
+ $('#secPlan').classList.toggle('hide',S.step<7);if(S.step<7)return;
+ const items=[];
+ const add=(m,cls,txt,sub,attr)=>items.push({m,cls,txt,sub,attr});
+ add(-18,'','Settle the four pillars','Your wedding','data-wed="1"');add(-17,'','Set up the wedding inbox','Your wedding','data-wed="1"');
+ liveGroups().forEach(g=>{GROUPS[g].acts.forEach(a=>add(a[0],'',a[2],GROUPS[g].n,`data-grp="${g}"`));if(GROUPS[g].sup){const first=Math.min(...GROUPS[g].acts.map(a=>a[0]));add(first+1>0?0:Math.min(first+2,-1),'sc',S.conf[g]?GROUPS[g].sup+' confirmed':'Confirm a '+GROUPS[g].sup.toLowerCase(),S.conf[g]?GROUPS[g].cands[0]:'',`data-grp="${g}"`)}});
+ Object.entries(BTW).forEach(([k,b])=>{if(k==='transport'?!S.apart:!S.hotel)return;b.acts.forEach(a=>add(a[0],'',a[2],b.n,`data-btw="${k}"`))});
+ events().forEach(e=>{if(e.plan)add(e.plan,'ev',e.n,'Event','data-ev="'+e.id+'"');if(e.id==='legal'&&S.legal==='separate')add(0,'ev','Legal ceremony','Thu 11 May','data-ev="legal"')});
+ if(S.party)add(-10,'','Ask your wedding party','People','data-person="best"');
+ add(1,'','Thank-you notes','Closure','');add(1,'','Leave reviews for suppliers','Closure','');
+ const months=[-18,-12,-10,-9,-6,-4,-3,-2,-1,0,1];const bucket=m=>months.reduce((b,x)=>m>=x?x:b,months[0]);
+ const lab=m=>m===0?(S.dates==='known'?'The weekend':'The day'):m===1?'After':m===-18?'Now':Math.abs(m)+' months before';
+ $('#plan').innerHTML=months.map(m=>`<div class="pm ${m===0?'day':''}"><h5>${lab(m)}</h5>${items.filter(i=>bucket(i.m)===m).map(i=>`<div class="pc ${i.cls}" ${i.attr}>${esc(i.txt)}${i.sub?`<small>${esc(i.sub)}</small>`:''}</div>`).join('')}${m===0?events().filter(e=>e.day!=='tbd'&&e.day!=='thu').map(e=>`<div class="pc ev" data-ev="${e.id}">${esc(e.n)}<small>${esc(e.t)}</small></div>`).join(''):''}</div>`).join('')}
+
+const ANS=[
+ ['The wedding','Agreed: it’s the container, never a card. You see it once, at the start of onboarding, then it disappears.'],
+ ['Dates as shells','Yes. A day only exists because an event is on it. Before there’s a venue, they’re Day 1, Day 2. The striped column on the right holds anything wanted but not placed yet.'],
+ ['“What are these?” (coach, hotel)','They’re elements that belong to two or more events, or the whole weekend, so they sit between events rather than inside one. On this page I’ve called them “in between”. They work like any other element: they get a supplier and actions.'],
+ ['Wedding party: do we care?','Yes, lightly. They’re special people, linked to events like suppliers are but never paid. Actions are about them (ask them, outfits, the speech), and the hen and stag dos are events they own.'],
+ ['Elements with parts: over-complicating?','I don’t think so, if it stays one level deep. Flowers is the element: the supplier and money hang off it. Its parts (bouquet, table flowers) just say which event they show up in. Parts never have their own parts.'],
+ ['Is the plan a different container?','I’d say no. The plan is a view: every action from every object, sorted by date. The wedding is still the only container.'],
+ ['Name for the red in-between things?','“In between” is a placeholder. Options: shared elements, logistics, “around the events”. Earlier you didn’t want “bridge”.','ask'],
+ ['Should hen and stag dos be events?','I’ve treated them as events with no date yet, so they show on the plan. They could also live under the wedding party instead.','ask']];
+function renderAns(){$('#answers').innerHTML=ANS.map(([b,p,a])=>`<div class="ans ${a?'ask':''}"><b>${esc(b)}</b><p>${esc(p)}</p></div>`).join('')}
+
+function render(){renderSteps();renderQs();renderBoard();renderSide();renderGroups();renderPlan()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-step],[data-k],[data-conf],[data-part],[data-grp],[data-person],[data-ev],[data-btw],[data-day],[data-wed]');if(!b)return;const d=b.dataset;e.stopPropagation();
+ if(d.step){S.step=+d.step;if(S.step===1)S.sel={t:'wed'};render();return}
+ if(d.k){let v=d.v;if(v==='true')v=true;if(v==='false')v=false;S[d.k]=v;render();return}
+ if(d.conf){S.conf[d.conf]=!S.conf[d.conf];render();return}
+ if(d.person){S.sel={t:'person',id:d.person}}
+ else if(d.grp){S.sel={t:'grp',id:d.grp}}
+ else if(d.ev){S.sel={t:'ev',id:d.ev}}
+ else if(d.btw){S.sel={t:'btw',id:d.btw}}
+ else if(d.day){S.sel={t:'day',id:d.day}}
+ else if(d.wed){S.sel={t:'wed'}}
+ render();if(innerWidth<1100)$('#side').scrollIntoView({behavior:'smooth'})});
+$('#wed').addEventListener('click',e=>{if(e.target.id==='wed'||e.target.classList.contains('cols')){S.sel={t:'wed'};render()}});
+render();renderAns();
+</script>
+</body>
+</html>

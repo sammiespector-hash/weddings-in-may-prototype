@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weddings in May · Timeline from the day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22446B;--blue:#5992C6;--sky:#E0EBF6;--tint:#F4F7FB;--wis:#A593D6;--wisd:#7765B8;--cream:#FBF7EC;--soft:#5E6F84;--line:#E3E9F1;--ok:#2F6E66;--okbg:#E5F2EF;--shadow:0 1px 2px rgba(34,68,107,.06),0 4px 14px rgba(34,68,107,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{padding:22px 28px 14px;border-bottom:1px solid var(--line);display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.back{display:block;font-weight:600;font-size:13px;color:var(--soft);text-decoration:none;margin-bottom:6px}
+.top h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:var(--soft);max-width:640px}
+.date{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.pal{padding:14px 28px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);background:var(--tint)}
+.pal .lab{font-size:12px;font-weight:700;color:var(--soft);margin-right:4px}
+.pal .chip.on{background:var(--wisd);border-color:var(--wisd)}
+.pal .chip .plus{font-weight:700;margin-right:4px}
+.pal .reset{margin-left:auto;border:0;background:none;color:var(--soft);font-weight:600;font-size:13px}
+
+.stage{overflow:auto;padding:24px 0 60px;position:relative}
+.canvas{position:relative;transition:width .5s ease}
+.axis{position:absolute;left:0;top:0;height:34px;right:0}
+.tick{position:absolute;top:6px;font-size:11px;font-weight:600;color:var(--soft);transform:translateX(-50%);white-space:nowrap;transition:left .5s ease}
+.gl{position:absolute;top:30px;bottom:0;width:1px;background:var(--line);transition:left .5s ease}
+.dayc{position:absolute;top:30px;bottom:0;background:var(--ink);border-radius:20px;color:#fff;padding:14px 14px;transition:left .5s ease;box-shadow:0 10px 30px rgba(34,68,107,.25);z-index:2}
+.dayc h2{font-size:18px;font-weight:800}
+.dayc .dl{font-size:12px;opacity:.8;margin-bottom:10px}
+.slot{display:flex;gap:8px;font-size:12.5px;padding:5px 6px;border-radius:8px;animation:pop .4s ease}
+.slot b{width:40px;flex:none;opacity:.75;font-weight:600}
+.slot.hl{background:rgba(255,255,255,.18)}
+.empty{font-size:13px;opacity:.75;margin-top:8px}
+.lane{position:absolute;left:0;right:0;height:100px;transition:top .4s ease}
+.lane .name{position:sticky;left:0;display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 10px 4px 6px;font-size:12px;font-weight:700;box-shadow:var(--shadow);z-index:3;margin:2px 0 0 12px}
+.lane .name i{font-style:normal}
+.lane .name button{border:0;background:none;color:var(--soft);font-size:14px;padding:0 0 0 4px;line-height:1}
+.lane .rail{position:absolute;top:72px;height:2px;background:var(--sky);transition:left .5s ease,width .5s ease}
+.job{position:absolute;top:26px;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 8px;font-size:11.5px;white-space:nowrap;box-shadow:var(--shadow);transition:left .5s ease;animation:pop .4s ease;z-index:1;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.job.pay{border-color:#BFD7EE}
+.job.pay::before{content:"£ ";font-weight:700;color:var(--blue)}
+.job.dec{border-color:#D9CFF3}
+.job.dec::before{content:"? ";font-weight:700;color:var(--wisd)}
+.job.after{background:var(--cream)}
+.job small{display:block;font-size:10.5px;color:var(--soft)}
+.lane.hl .job{border-color:var(--wisd)}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.85)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.slot{animation-name:fade}@keyframes fade{from{opacity:0}to{opacity:1}}
+.hint{position:absolute;top:120px;font-size:13px;color:var(--soft);max-width:300px;transition:left .5s ease}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--soft);padding:0 28px 12px}
+.legend span b{color:var(--ink)}
+.foot{padding:0 28px 30px;color:var(--soft);font-size:12px;max-width:900px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div>
+  <a class="back" href="index.html" target="_top">‹ All files</a>
+  <h1>Timeline from the day</h1>
+  <p>Start with the day on its own. Add the things that make it up, and each one brings its jobs with it, working backwards from the day. The timeline grows outwards as you add more.</p>
+ </div>
+ <div class="date"><span>The date</span><button class="chip on" data-date="0">Not set yet</button><button class="chip" data-date="1">Sat 13 May 2028</button></div>
+</header>
+<div class="pal" id="pal"></div>
+<div class="legend"><span><b>Task</b> plain card</span><span><b>£</b> a payment</span><span><b>?</b> a decision</span><span><b>Cream</b> after the day</span><span>Each row is one thing you added. The dark column is the day itself, which is also your run sheet.</span></div>
+<div class="stage" id="stage"><div class="canvas" id="canvas"></div></div>
+<p class="foot">An exploration, not the real plan: timings are typical UK lead times, rounded. Open question for the object model: is “Run sheet” its own thing on the timeline, or is the day column already the run sheet?</p>
+
+<script>
+/* Each element: its time on the day (optional) and its jobs, in months relative to the day (negative = before, positive = after).
+   kinds: t task, p payment, d decision */
+const EL=[
+ ['venue','🏛','Venue',['11:00','Venue opens'],[[-18,'d','Shortlist venues'],[-16,'t','Visit your favourites'],[-15,'p','Deposit'],[-6,'p','Second payment'],[-1,'t','Final layout'],[-0.25,'p','Final balance']]],
+ ['ceremony','💍','Ceremony',['14:00','Ceremony'],[[-12,'d','Civil or religious?'],[-3,'t','Give notice of marriage'],[-2,'t','Choose readings']]],
+ ['photo','📷','Photographer',['13:00','Photos start'],[[-12,'t','Book a photographer'],[-12,'p','Deposit'],[-1,'t','Shot list'],[-0.5,'p','Final balance']]],
+ ['dinner','🍽','Dinner',['18:30','Dinner'],[[-12,'t','Book caterer'],[-4,'t','Menu tasting'],[-0.5,'t','Final numbers'],[-0.5,'p','Final balance']]],
+ ['speeches','🎤','Speeches',['19:45','Speeches'],[[-3,'d','Who’s speaking?'],[-1,'t','Microphones with the venue']]],
+ ['band','🎷','Band',['21:00','First dance, then the band'],[[-9,'t','Book the band'],[-9,'p','Deposit'],[-2,'d','First dance song'],[-0.25,'p','Final balance']]],
+ ['flowers','💐','Flowers',['10:00','Flowers delivered'],[[-9,'t','Book a florist'],[-1,'t','Final order'],[-0.5,'p','Final balance']]],
+ ['hotel','🛏','Hotel block',['15:00','Guests check in'],[[-12,'t','Hold rooms for guests'],[-9,'t','Share the booking link'],[-2,'t','Unbooked rooms released'],[0.05,'t','Guests check out']]],
+ ['party','👯','Wedding party',['09:00','Getting ready together'],[[-12,'d','Ask your wedding party'],[-6,'t','Their outfits'],[-2,'t','Hen and stag dos']]],
+ ['hmu','💄','Hair and makeup',['08:00','Hair and makeup'],[[-8,'t','Book hair and makeup'],[-4,'t','Trial'],[-0.25,'p','Final balance']]],
+ ['invites','✉️','Invitations',null,[[-10,'t','Save the dates'],[-4,'t','Send invitations'],[-2,'t','Chase RSVPs'],[2,'t','Thank-you cards']]],
+ ['names','🪪','Changing names',null,[[-2,'d','Who’s changing their name?'],[1,'t','Passport, bank and work']]],
+ ['honey','✈️','Honeymoon',null,[[-6,'t','Book the honeymoon'],[-0.25,'t','Pack'],[0.1,'t','Leave for the honeymoon']]],
+ ['runsheet','📋','Run sheet',null,[[-1,'t','Write the run sheet'],[-0.5,'t','Share it with vendors']]],
+];
+const ORDER=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','18:30','19:45','21:00'];
+let added=[],dated=false,hl=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const rel=m=>{if(m===0)return 'The day';const a=Math.abs(m);const w=a<1?(a<=0.1?'A few days':(Math.round(a*4)===1?'1 week':Math.round(a*4)+' weeks')):a+' month'+(a===1?'':'s');return w+(m<0?' before':' after')};
+const abs=m=>{if(Math.abs(m)<1){const d=new Date(2028,4,13);d.setDate(d.getDate()+Math.round(m*30));return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()}let mm=4+Math.round(m),yy=2028;while(mm<0){mm+=12;yy--}while(mm>11){mm-=12;yy++}return MON[mm]+' '+yy};
+const lab=m=>dated?abs(m):rel(m);
+
+const COL=96,DAYW=250,PADL=170,LH=100;
+function place(js,x){const last=[-1e9,-1e9],Y=[50,8];return [...js].sort((a,b)=>a[0]-b[0]).map(j=>{const px=x(j[0]);let r=px-last[0]>160?0:px-last[1]>160?1:0;last[r]=px;return [...j,Y[r]+(r?0:0)]})}
+function render(){
+ $('#pal').innerHTML='<span class="lab">Add to the day</span>'+EL.map(([id,i,n])=>`<button class="chip ${added.includes(id)?'on':''}" data-el="${id}"><span class="plus">${added.includes(id)?'✓':'+'}</span>${i} ${esc(n)}</button>`).join('')+'<button class="reset" data-reset>Start again</button>';
+ const els=added.map(id=>EL.find(e=>e[0]===id));
+ const jobs=els.flatMap(e=>e[4].map(j=>j[0]));
+ const back=Math.max(1,...jobs.filter(m=>m<0).map(m=>-m)),fwd=Math.max(0.5,...jobs.filter(m=>m>0));
+ // x positions: months before the day sit to the left of the day column, after it to the right
+ const back2=Math.ceil(back),fwd2=Math.ceil(fwd*2)/2;
+ const f=a=>a<1?a*COL*1.7:COL*1.7+(a-1)*COL;
+ const dayX=PADL+90+f(back2)+20;
+ const x=m=>m<0?dayX-90-f(-m):dayX+DAYW+90+f(m);
+ const W=dayX+DAYW+90+f(fwd2)+140;
+ const H=Math.max(360,70+els.length*LH+30);
+ let h=`<div class="axis">`;
+ for(let m=-back2;m<0;m+=back2>12?3:back2>6?2:1)h+=`<div class="tick" style="left:${x(m)}px">${esc(lab(m))}</div><div class="gl" style="left:${x(m)}px"></div>`;
+ h+=`<div class="tick" style="left:${x(1)}px">${esc(lab(1))}</div></div>`;
+ const slots=els.filter(e=>e[3]).map(e=>[e[3][0],e[3][1],e[0]]).sort((a,b)=>ORDER.indexOf(a[0])-ORDER.indexOf(b[0]));
+ h+=`<div class="dayc" style="left:${dayX}px;width:${DAYW}px;height:${H-30}px"><h2>The day</h2><div class="dl">${dated?'Saturday 13 May 2028':'Sometime in 2028'}</div>${slots.length?slots.map(s=>`<div class="slot ${hl===s[2]?'hl':''}"><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join(''):'<div class="empty">Nothing here yet. Add something above, like the venue or the band.</div>'}</div>`;
+ els.forEach((e,i)=>{
+  const ms=e[4].map(j=>j[0]),lo=Math.min(...ms),hi=Math.max(...ms);
+  const l=x(Math.min(lo,-0.05)),r=hi>0?x(hi):dayX;
+  h+=`<div class="lane ${hl===e[0]?'hl':''}" data-hl="${e[0]}" style="top:${70+i*LH}px;width:${W}px"><span class="name"><i>${e[1]}</i>${esc(e[2])}<button data-rm="${e[0]}" aria-label="Remove ${esc(e[2])}">×</button></span><div class="rail" style="left:${l}px;width:${Math.max(0,r-l)}px"></div>${place(e[4],x).map(([m,k,t,y])=>`<div class="job ${k==='p'?'pay':k==='d'?'dec':''} ${m>0?'after':''}" style="left:${x(m)}px;top:${y}px" title="${esc(t)} · ${esc(lab(m))}">${esc(t)}<small>${esc(lab(m))}</small></div>`).join('')}</div>`;
+ });
+ if(!els.length)h+=`<div class="hint" style="left:${dayX+DAYW+40}px">This is where every plan starts: one day, even if you don’t know the date yet.</div>`;
+ const c=$('#canvas');c.style.width=W+'px';c.style.height=H+'px';c.innerHTML=h;
+ const st=$('#stage');st.scrollLeft=Math.max(0,dayX-st.clientWidth+DAYW+200);
+}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const rm=t.closest('[data-rm]');if(rm){added=added.filter(x=>x!==rm.dataset.rm);render();return}
+ const el=t.closest('[data-el]');if(el){const id=el.dataset.el;added=added.includes(id)?added.filter(x=>x!==id):[...added,id];hl=id;render();return}
+ if(t.closest('[data-reset]')){added=[];render();return}
+ const d=t.closest('[data-date]');if(d){dated=d.dataset.date==='1';document.querySelectorAll('[data-date]').forEach(b=>b.classList.toggle('on',b===d));render();return}
+});
+document.addEventListener('mouseover',e=>{const l=e.target.closest('.lane');const id=l?l.dataset.hl:null;if(id!==hl&&l){hl=id;document.querySelectorAll('.lane').forEach(x=>x.classList.toggle('hl',x.dataset.hl===id));document.querySelectorAll('.slot').forEach(s=>s.classList.remove('hl'))}});
+render();
+</script>
+</body>
+</html>

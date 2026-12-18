@@ -21,7 +21,8 @@ These come from Sam's three rounds of feedback on the prototype.
 - Money questions cover where the money comes from: savings, family, gift money (and how much they're relying on it) and credit.
 
 ## App
-- Tabs: Today, Vendors, Drafts, Budget, Plan. The sitemap may be redesigned later.
+- Tabs (Prototype 2, 16 Dec): Today, Plan, Vendors, Budget, Call May. Today is home. There is no Drafts tab: drafted emails and anything that needs action sit in Today's "Needs you", and Today shows the current stretch of the Plan in more detail. The persistent "Ask May anything" bar is gone from the tab screens; Call May is the fifth tab.
+- Vendors is one card per big thing in the wedding (venue, dinner, hair and makeup, photographer, flowers, band, coach, cake, invitations, outfits, rings, guest hotel rooms, teeth whitening). Cards are filled in once sorted and outlined while still to do. Each card holds contacts, details, money and what's next; enquiries are folded away inside, and actions surface on Today. "Vendors" is a working name.
 - "What May knows" (the brief) lives behind the profile avatar, not in the tabs. May keeps it up to date herself.
 - First Today has two parts:
   - This week: set up the inbox and settle the pillars, with where/venue last.
@@ -67,3 +68,25 @@ These come from Sam's three rounds of feedback on the prototype.
 
 - 16 Dec: the four pillar cards at the top are now white cards with soft shadows, like the rest of the app. A filled wisteria dot marks a known answer and an open dot marks one to work out together. The blue fill is gone.
 - 16 Dec: on both voice calls May changes expression as the conversation goes. She listens while you talk, thinks for a beat before she answers, points when she asks or suggests something, gives the OK sign when she's captured something, and is idle otherwise. The states cross-fade, and the dots gather into May when the call connects.
+
+- 16 Dec: added an object map (`map.html`, linked from the left panel). It shows the whole onboarding decision tree as lines from each answer to the moments it changes, so every moment can be designed and checked. It also flags gaps, like answers that change nothing yet ("Where are you with planning?") and moments only the fork presets reach (the gift-money gap card, the solo invite copy, the halfway inbox catch-up).
+- 16 Dec: new path for elopements and micro weddings. "How many people?" now offers Just us, Under 20, 20 to 50, 50 to 120 and 120+.
+  - Just us (eloping): May keeps it simple. The first big task is "Find where you'll marry" (including checking it's licensed), "Pick your two witnesses" replaces the guest list, and the Plan drops save the dates, the band, invitations and RSVPs. It adds "Tell people your news" afterwards. Budget uses elopement costs: ceremony and notice, somewhere to stay, a meal after, travel.
+  - Under 20 (micro): a short guest list where every name counts, smaller venues, "Music and flowers" instead of a band, and micro wedding costs.
+  - Every route's Plan now has "Give notice of marriage" at 3 months (at least 29 days before, in England and Wales).
+  - Two new forks, Eloping and Micro wedding, and the object map shows both.
+- 16 Dec: names are now dynamic. Everything on the phone that names the couple (welcome, invite card, May's signature, the wedding inbox address, family and parents in the five-months-in screens, email sign-offs) comes from the names answer. Sam and Josh stay as the example couple on the phone. The object map shows names as placeholders: Partner 1, Partner 2 and Family member.
+
+- 16 Dec: the prototype became a set of files with a Figma-style front page (`index.html`). Prototype 1 is frozen as it was on 16 Dec, and Prototype 2 is the working copy. The object map was renamed "Question x answer map". Two new standalone explorations: "One data point, many views" and "Timeline from the day". The object card sort is a FigJam exercise for Sam and Harjit. To build next: the elopement path, hotel accommodation, changing names and the wedding party, each with its own timeline.
+
+## Object model (17 Dec 2026)
+- From Sam's FigJam sketch, built as `object-model.html`. The wedding is the only container and is never a card; it is only drawn at the start of onboarding.
+- Days come from the first answer (a weekend or one day). Before there is a venue they are Day 1, Day 2. Anything wanted but not placed waits in a "not on a date yet" column.
+- Events sit in days. Elements make up events; an element can have parts that show up in different events (Flowers: bouquet in the ceremony, table flowers in the reception), one level deep only. The supplier and money hang off the whole element.
+- Things that belong to more than one event (coach, guest hotel) sit between events. Name still open.
+- The wedding party are linked people, never paid; actions are about them.
+- Card parts are called Elements, Linked elements and Actions.
+- The plan is a view, not a container: every action from every object, by date.
+
+## Picture your wedding (18 Dec 2026)
+- Prototype 2 onboarding now ends with "Picture your wedding": May asks the object-model questions (one day or a weekend, dates, the legal part, which events, same place or not, guests staying, what they already want, wedding party) and a small picture of the wedding grows with each answer. Then it goes to First Today.

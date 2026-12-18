@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weddings in May · Wedding object map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22446B;--blue:#5992C6;--sky:#E0EBF6;--tint:#F4F7FB;--wis:#A593D6;--wisd:#7765B8;--wisbg:#F1EDFA;--cream:#FBF7EC;--soft:#5E6F84;--line:#E3E9F1;--shadow:0 1px 2px rgba(34,68,107,.06),0 4px 14px rgba(34,68,107,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{padding:22px 28px 14px;border-bottom:1px solid var(--line)}
+.back{display:block;font-weight:600;font-size:13px;color:var(--soft);text-decoration:none;margin-bottom:6px}
+.top h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:var(--soft);max-width:780px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+
+/* setup */
+.setup{padding:14px 28px;background:var(--tint);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.q{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q .lab{font-size:13px;font-weight:700;min-width:230px}
+.q .lab small{display:block;font-weight:500;color:var(--soft);font-size:11.5px}
+.q.el .chip.on{background:var(--wisd);border-color:var(--wisd)}
+.q.pp .chip.on{background:#2F6E66;border-color:#2F6E66}
+.q .reset{margin-left:auto;border:0;background:none;color:var(--soft);font-weight:600;font-size:13px}
+
+/* section heads */
+.sh{padding:20px 28px 6px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.sh h2{font-size:18px;font-weight:800}
+.sh p{margin:0;color:var(--soft);font-size:13px;max-width:720px}
+.sh .tools{margin-left:auto;display:flex;gap:6px}
+
+/* layers legend */
+.layers{display:flex;gap:6px;flex-wrap:wrap;padding:4px 28px 8px;font-size:12px;color:var(--soft);align-items:center}
+.layers .ly{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:var(--tint)}
+.layers .sw{width:16px;height:16px;border-radius:5px;display:inline-block;color:#fff;font-size:10px;font-weight:800;text-align:center;line-height:16px}
+.layers .arrow{color:#B6C3D3}
+
+/* tree */
+.treewrap{display:flex;gap:18px;padding:0 28px;align-items:flex-start;flex-wrap:wrap}
+.tree{flex:1 1 520px;border:1px solid var(--line);border-radius:16px;padding:12px 14px;max-height:520px;overflow:auto;font-size:13px}
+.node{display:flex;align-items:center;gap:6px;padding:2px 0;white-space:nowrap}
+.node .car{width:18px;height:18px;border:0;background:none;color:var(--soft);font-size:11px;padding:0;flex:none}
+.node .car.no{visibility:hidden}
+.node .lbl{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:8px;cursor:pointer}
+.node .lbl:hover{background:var(--tint)}
+.node .lbl.sel{background:var(--wisbg);outline:2px solid var(--wis)}
+.node .badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;border-radius:999px;padding:1px 6px}
+.node .shared{font-size:11px;color:var(--wisd);font-weight:600}
+.node.dayrow .lbl{color:var(--soft);font-weight:600;font-style:italic}
+.guide{border-left:1px dashed #D3DCE7;margin-left:8px;padding-left:10px}
+.tt{flex:0 1 340px;border:1px solid #D9CFF3;background:var(--wisbg);border-radius:16px;padding:14px}
+.tt h3{font-size:15px;font-weight:800;margin-bottom:4px}
+.tt p{margin:4px 0;font-size:13px;color:var(--soft)}
+.tt .task{background:#fff;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700;color:var(--ink);font-size:14px}
+.tt .btn{border:0;background:var(--wisd);color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
+.tt .btn.ghost{background:none;color:var(--wisd);padding:7px 6px}
+.tt ol{padding-left:18px;margin:8px 0;font-size:12.5px}
+.tt li{margin:4px 0}
+.tt .ok{color:#2F6E66;font-weight:700}.tt .no{color:#B0473A;font-weight:700}
+
+
+/* annotated cards */
+.cards{display:flex;gap:28px;padding:4px 28px 6px;flex-wrap:wrap;align-items:flex-start}
+.cv{display:flex;gap:26px;align-items:flex-start;background:var(--tint);border-radius:20px;padding:22px 22px 22px 22px;flex:1 1 560px;background-image:radial-gradient(#D3DCE7 1px,transparent 1px);background-size:16px 16px}
+.cv .frame{font-size:11px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.card{position:relative;width:300px;flex:none;background:#fff;border-radius:18px;box-shadow:0 2px 4px rgba(34,68,107,.06),0 12px 30px rgba(34,68,107,.12);padding:4px 0}
+.card .row{position:relative;padding:10px 16px;border-top:1px solid #F0F3F8}
+.card .row:first-child{border-top:0}
+.card .rl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);margin-bottom:5px}
+.card .ttl{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:17px;font-weight:800;display:flex;gap:8px;align-items:center}
+.card .meta{font-size:12px;color:var(--soft)}
+.card .wrap{display:flex;flex-wrap:wrap;gap:5px}
+.card .jobsum{display:flex;gap:6px;flex-wrap:wrap}
+.card .jobsum span{background:var(--tint);border-radius:8px;padding:3px 8px;font-size:11.5px;font-weight:600}
+.card .joblist{font-size:12px;margin:0;padding:0;list-style:none}
+.card .joblist li{padding:2px 0;display:flex;gap:6px}
+.card .joblist b{width:12px;flex:none}
+.card .joblist small{margin-left:auto;color:var(--soft)}
+.pin{position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.ann{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:22px;min-width:200px}
+.an{display:flex;gap:10px;align-items:flex-start;font-size:12.5px}
+.an .pin{position:static;transform:none;flex:none;box-shadow:none}
+.an b{display:block;font-size:12.5px}
+.an>div>span{color:var(--soft)}
+
+/* the map */
+.map{padding:6px 28px 6px}
+.wed{border:2px solid var(--ink);border-radius:24px;padding:14px;position:relative}
+.wed>.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;cursor:pointer}
+.wed>.hd h2{font-size:18px;font-weight:800}
+.wed>.hd .sub{font-size:12px;color:var(--soft)}
+.days{display:grid;gap:12px;align-items:start}
+.day{background:var(--ink);color:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.day .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;cursor:pointer;border-radius:8px;padding:2px 4px}
+.day .dh h3{font-size:15px;font-weight:800}
+.day .dh span{font-size:11px;opacity:.7}
+.ev{background:#fff;color:var(--ink);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.ev .eh{display:flex;align-items:center;gap:6px;font-weight:700;cursor:pointer;border-radius:6px;padding:1px 2px}
+.ev .eh small{font-weight:500;color:var(--soft);font-size:11.5px;margin-left:auto}
+.ev .at{font-size:11.5px;color:var(--soft);margin:2px 0 8px 2px}
+.ev .items{display:flex;flex-wrap:wrap;gap:6px}
+.ev .ppl{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ev .none{font-size:12px;color:var(--soft);font-style:italic}
+.it{border:1px solid var(--line);background:var(--sky);border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.it .by{font-weight:500;opacity:.7;font-size:11px}
+.pc{border:1px solid #BFE0D9;background:#E5F2EF;color:#235750;border-radius:999px;padding:2px 8px;font-size:11.5px;font-weight:600;cursor:pointer}
+.links{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.links .lh{font-size:12px;font-weight:700;color:var(--soft)}
+.links .grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.links .grp b{font-size:12px;color:var(--soft);margin-right:2px;min-width:104px}
+.lk{border:1px solid #D9CFF3;background:var(--wisbg);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.lk.person{border-color:#BFE0D9;background:#E5F2EF;color:#235750}
+.lk.place{background:var(--cream);border-color:#E6D9B0}
+.sel{outline:3px solid var(--wis);outline-offset:2px}
+.lit{outline:2px dashed var(--wisd);outline-offset:2px}
+
+/* inspector + timeline */
+.insp{margin:18px 28px 0;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;background:#fff;box-shadow:var(--shadow)}
+.insp .crumb{font-size:12px;color:var(--soft);margin-bottom:4px}
+.insp .crumb b{color:var(--ink)}
+.insp h3{font-size:18px;font-weight:800;display:flex;gap:8px;align-items:center}
+.insp .kind{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;color:#fff}
+.insp p{margin:6px 0 0;color:var(--soft);max-width:560px;font-size:13px}
+.counts{display:flex;gap:10px;margin-left:auto}
+.cnt{background:var(--tint);border-radius:12px;padding:8px 12px;text-align:center;min-width:76px}
+.cnt b{display:block;font-size:20px;font-family:'Plus Jakarta Sans',Inter,sans-serif}
+.cnt span{font-size:11.5px;color:var(--soft)}
+.tl-h{padding:18px 28px 4px;display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.tl-h h2{font-size:17px;font-weight:800}
+.tl-h .legend{font-size:12px;color:var(--soft);display:flex;gap:12px;flex-wrap:wrap}
+.tl-h .legend b{color:var(--ink)}
+.stage{overflow:auto;padding:4px 0 30px}
+.canvas{position:relative}
+.axis{position:absolute;left:0;right:0;top:0;height:28px}
+.tick{position:absolute;top:4px;font-size:11px;font-weight:600;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+.gl{position:absolute;top:24px;bottom:0;width:1px;background:var(--line)}
+.dayline{position:absolute;top:24px;bottom:0;width:4px;border-radius:4px;background:var(--ink);transform:translateX(-2px)}
+.lane{position:absolute;left:0;right:0;height:112px;border-top:1px solid #F0F3F8}
+.lane .name{position:sticky;left:0;z-index:3;display:inline-flex;gap:6px;align-items:center;background:#fff;padding:5px 10px;font-size:12px;font-weight:700;border-radius:0 999px 999px 0;box-shadow:var(--shadow);margin-top:40px;cursor:pointer;max-width:240px;white-space:nowrap}
+.lane .name .lvl{width:8px;height:8px;border-radius:3px;flex:none}
+.lane.sec .name{background:var(--tint);box-shadow:none;color:var(--soft)}
+.job{position:absolute;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:9px;padding:3px 7px;font-size:11px;white-space:nowrap;box-shadow:var(--shadow);max-width:200px;overflow:hidden;text-overflow:ellipsis;animation:pop .35s ease}
+.job .g{font-weight:700;margin-right:3px}
+.job.p{border-color:#BFD7EE}.job.p .g{color:var(--blue)}
+.job.d{border-color:#D9CFF3}.job.d .g{color:var(--wisd)}
+.job.m{border-color:#E6D9B0;background:var(--cream)}.job.m .g{color:#9A7B2C}
+.job small{display:block;font-size:10px;color:var(--soft)}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) scale(.9)}to{opacity:1;transform:translateX(-50%) scale(1)}}
+.notes{padding:10px 28px 40px;max-width:980px;color:var(--ink);font-size:13.5px}
+.notes h2{font-size:17px;font-weight:800;margin:10px 0 6px}
+.notes ol,.notes ul{padding-left:20px;margin:6px 0}
+.notes li{margin:4px 0}
+.notes .muted{color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="back" href="index.html" target="_top">‹ All files</a>
+ <h1>Wedding object map</h1>
+ <p>The wedding is object 0. Events come first, and dating them makes the days. Elements make up the events: things like cake, flowers and speeches, plus the suppliers, special people and places around them. Tasks, payments, messages and decisions hang off each one, and together they build the timeline.</p>
+</header>
+
+<div class="setup" id="setup"></div>
+
+<div class="sh"><h2>The tree</h2><p>Just the nested layers. Click a name to see it on the map and the timeline. Days are shown in grey because they come from the events.</p><div class="tools"><button class="chip" id="daysT">Hide days</button><button class="chip" id="openT">Close all</button></div></div>
+<div class="layers" id="layers"></div>
+<div class="treewrap"><div class="tree" id="tree"></div><div class="tt" id="tt"></div></div>
+
+<div class="sh"><h2>The cards</h2><p>One event and one element, opened up. Each card shows what lives inside it, what it links out to, and what hangs off it. Click an event or a thing anywhere on the page to open it here.</p></div>
+<div class="cards" id="cards"></div>
+
+<div class="sh"><h2>The map</h2><p>The same objects laid out by day. Hover a supplier, person or place to see where it pops in.</p></div>
+<div class="map" id="map"></div>
+
+<div class="insp" id="insp"></div>
+<div class="tl-h"><h2 id="tlTitle">What it builds</h2><div class="legend"><span><b>•</b> task</span><span><b style="color:#5992C6">£</b> payment</span><span><b style="color:#9A7B2C">✉</b> message or outreach</span><span><b style="color:#7765B8">?</b> decision</span><span>The dark line is the wedding day. Each job is placed working back from its event’s day.</span></div></div>
+<div class="stage" id="stage"><div class="canvas" id="canvas"></div></div>
+
+<section class="notes">
+ <h2>The model so far</h2>
+ <ol>
+  <li><b>The wedding is object 0.</b> It doesn’t need a name or a level. Everything hangs off it, and its own jobs are the big early ones (pillars, inbox, guest list).</li>
+  <li><b>Events come first, and they make the days.</b> A couple might say “welcome dinner, ceremony, reception, brunch” before they know which days those fall on. Once an event has a date, its day exists. There’s never a day without an event. A town hall ceremony on a Thursday is just another event, so it makes its own day and can still have flowers, a budget and witnesses.</li>
+  <li><b>Elements make up the events.</b> Four kinds, all at the same level so there aren’t too many layers:
+   <ul><li><b>Things:</b> cake, flowers, speeches, rings, the coach. What the event is made of.</li>
+   <li><b>Suppliers:</b> the florist, the bakery, the coach company. Who provides the things.</li>
+   <li><b>Special people:</b> witnesses, the officiant, readers, the maid of honour, the best person, parents, the bridal party. Who has a moment or a job.</li>
+   <li><b>Places:</b> the venue, the registry office, the hotel. Where events happen or where people stay.</li></ul>
+  </li>
+  <li><b>Elements can pop in and out of several events.</b> The florist supplies Friday and Saturday, the best person is in the rings, the speeches and the stag do, the hotel spans every night. In the tree they show as “in N places”. In the data they’re one element with links, so money and jobs are only counted once.</li>
+  <li><b>Appendages hang off any object.</b> Tasks, payments, messages and decisions attach to an event or an element, and take that event’s day as their anchor. The timeline is all of them laid out by date. Plan, Vendors and Budget are the same appendages grouped differently.</li>
+ </ol>
+ <h2>Still open</h2>
+ <ul>
+  <li>Is “element” the right word for the couple, or only for us? The app might just say “cake”, “people”, “places” and never use the level name.</li>
+  <li>Should things nest inside things? For example, Flowers holding Bouquet, Table flowers and Welcome flowers. This page keeps them flat with a shared florist instead.</li>
+  <li>Do special people get their own onboarding moment? May could ask “who are the special people who’ll have moments?” the same way she asks about events.</li>
+  <li>Hen and stag dos are events, but the couple often doesn’t plan them. They might be events the couple can see but someone else owns.</li>
+ </ul>
+</section>
+
+<script>
+/* Appendage kinds: t task, p payment, m message or outreach, d decision. Offsets are months relative to the object's day (negative = before). */
+const LEVELS={
+ wedding:{n:'Wedding',tag:'0',c:'#22446B',d:'Object 0. It doesn’t need a name: it’s just the wedding, and everything hangs off it.'},
+ day:{n:'Day',tag:'',c:'#9AABBF',d:'Made by its events. You never have a day without an event, so days appear once your events have dates.'},
+ event:{n:'Event',tag:'1',c:'#5992C6',d:'A gathering at a time and place: a ceremony, a reception, welcome drinks, a hen do. Events come first and create the days.'},
+ thing:{n:'Element · thing',tag:'2',c:'#7765B8',d:'What makes up an event: cake, flowers, speeches. Some appear in more than one event.'},
+ supplier:{n:'Element · supplier',tag:'2',c:'#A593D6',d:'Who provides the things. One florist can supply three events.'},
+ person:{n:'Element · special person',tag:'2',c:'#2F6E66',d:'Someone with a moment or a job. Like suppliers, they pop in and out of several events.'},
+ place:{n:'Element · place',tag:'2',c:'#B8963A',d:'Where events happen or where people stay. One venue can host several events.'},
+};
+const DAYS={
+ apr:{n:'A weekend in April',date:'Sat 15 Apr 2028',off:-0.93,ord:0},
+ thu:{n:'Thursday',date:'Thu 11 May 2028',off:-0.066,ord:1},
+ fri:{n:'Friday',date:'Fri 12 May 2028',off:-0.033,ord:2},
+ sat:{n:'Saturday',date:'Sat 13 May 2028',off:0,ord:3},
+ sun:{n:'Sunday',date:'Sun 14 May 2028',off:0.033,ord:4},
+};
+/* events: id, icon, name, day, time, place, appendages */
+const EVENTS=[
+ ['hen','🎉','Hen and stag dos','apr','All weekend',null,[[-4,'d','Where and when?'],[-3,'m','Tell the guest list']]],
+ ['legal','🖊','Legal ceremony','thu','11:00','registry',[[-3,'t','Give notice of marriage'],[-0.5,'t','Bring ID and documents']]],
+ ['bridalnight','🥂','Bridal party night','fri','19:00','venue',[[-2,'d','Just the bridal party, or partners too?']]],
+ ['rehearsal','🍝','Rehearsal dinner','fri','19:30','venue',[[-6,'d','Who’s invited?'],[-3,'t','Book a table']]],
+ ['welcome','🍸','Welcome drinks','fri','20:00','venue',[[-6,'d','Who’s invited on Friday?'],[-2,'m','Tell guests about Friday']]],
+ ['ceremony','💒','Ceremony','sat','14:00','venue',[[-12,'d','Civil or religious?'],[-1,'t','Ceremony rehearsal']]],
+ ['reception','🥂','Reception','sat','16:00','venue',[[-2,'d','Seating plan'],[-1,'t','Write the run sheet']]],
+ ['brunch','☕','Brunch','sun','10:30','venue',[[-4,'d','At the venue or somewhere else?'],[-0.5,'t','Final numbers']]],
+];
+const SUPPLIERS={
+ florist:['💐','Florist',[[-9,'m','Enquire with florists'],[-9,'p','Deposit'],[-1,'t','Final order'],[-0.5,'p','Balance']]],
+ caterer:['🍽','Caterer',[[-12,'m','Enquire with caterers'],[-12,'p','Deposit'],[-0.5,'p','Balance']]],
+ bakery:['🧁','Bakery',[[-6,'m','Ask bakers for quotes']]],
+ bandco:['🎷','Band',[[-9,'m','Enquire with bands'],[-9,'p','Deposit'],[-0.25,'p','Balance']]],
+ photographer:['📷','Photographer',[[-12,'m','Enquire with photographers'],[-12,'p','Deposit'],[-0.5,'p','Balance']]],
+ hmuco:['💄','Hair and makeup artist',[[-8,'m','Enquire and book'],[-8,'p','Deposit'],[-0.25,'p','Balance']]],
+ coachco:['🚌','Coach company',[[-6,'m','Get coach quotes'],[-6,'p','Deposit'],[-0.25,'p','Balance']]],
+};
+/* things: id, icon, name, events it's in, supplier, appendages */
+const THINGS=[
+ ['posy','💐','Posy','legal','florist',[[-1,'d','A small posy for the town hall?']]],
+ ['bouquet','💐','Bouquet','ceremony','florist',[[-2,'d','Choose your flowers']]],
+ ['rings','💍','Rings','ceremony',null,[[-6,'t','Choose rings'],[-6,'p','Rings']]],
+ ['readings','📖','Readings','ceremony',null,[[-3,'d','Choose readings']]],
+ ['photos','📷','Photos','ceremony reception','photographer',[[-1,'t','Shot list']]],
+ ['hmu','💄','Hair and makeup','ceremony','hmuco',[[-4,'t','Trial']]],
+ ['coach','🚌','Coach','ceremony reception','coachco',[[-0.5,'m','Pick-up times to guests']]],
+ ['dinner','🍽','Dinner','reception','caterer',[[-4,'t','Menu tasting'],[-0.5,'t','Final numbers']]],
+ ['cake','🎂','Cake','reception','bakery',[[-4,'p','Tasting box'],[-4,'d','Choose flavours'],[-3,'p','Deposit'],[-0.25,'p','Balance']]],
+ ['speeches','🎤','Speeches','reception',null,[[-1,'t','Microphones with the venue'],[-0.5,'t','Speech order in the run sheet']]],
+ ['parentdance','💃','Parent dance','reception',null,[[-2,'d','Which song?']]],
+ ['band','🎷','Band','reception','bandco',[[-2,'d','First dance song']]],
+ ['tables','🌿','Table flowers','reception','florist',[[-2,'d','Table flowers']]],
+ ['welcomeflowers','💐','Welcome flowers','welcome','florist',[[-2,'d','Flowers for Friday']]],
+ ['henplans','🎳','Activities','hen',null,[[-3,'p','Activity deposit']]],
+];
+/* special people: id, icon, name, what they're in (events or things), appendages */
+const PEOPLE=[
+ ['witnesses','✍️','Witnesses','legal ceremony',[[-3,'d','Choose two witnesses'],[-0.5,'m','Remind them to bring ID']]],
+ ['officiant','🕊','Officiant','ceremony',[[-12,'m','Find someone to lead the ceremony'],[-2,'t','Run through the ceremony together']]],
+ ['readers','🗣','Readers','readings',[[-3,'m','Ask who will read']]],
+ ['moh','👗','Maid of honour','speeches henplans bridalnight',[[-12,'m','Ask them to be your maid of honour']]],
+ ['best','🤵','Best person','rings speeches henplans',[[-12,'m','Ask your best person'],[-0.1,'t','Hand over the rings']]],
+ ['parents','👪','Parents','speeches parentdance',[[-3,'m','Ask if they’d like to speak']]],
+ ['party','👯','Bridal party','photos hmu bridalnight',[[-12,'m','Ask your bridal party'],[-6,'t','Their outfits'],[-1,'t','Time in the run sheet for bridal party photos']]],
+];
+const PLACES={
+ venue:['🏛','Your venue',[[-18,'d','Shortlist venues'],[-16,'m','Enquire and book visits'],[-15,'p','Deposit'],[-6,'p','Second payment'],[-1,'t','Final layout'],[-0.25,'p','Final balance']]],
+ church:['⛪','Ceremony venue',[[-15,'m','Ask about the date'],[-14,'p','Booking fee']]],
+ registry:['🏢','Registry office',[[-3,'t','Book the registry office'],[-3,'p','Registrar fee']]],
+ hotel:['🛏','Hotel for guests',[[-12,'m','Hold rooms for guests'],[-9,'m','Share the booking link'],[-2,'t','Unbooked rooms released']]],
+};
+const START=()=>({events:['ceremony','reception'],things:['bouquet','cake','speeches','dinner'],people:['best'],venues:'one',hotel:false,sel:'wedding'});
+let S=START(),showDays=true,open=new Set(['/wedding']),openAll=true;
+let TT=null; // tree test state
+
+function build(){
+ const O={},add=o=>(O[o.id]=o);
+ add({id:'wedding',k:'wedding',i:'💞',n:'Your wedding',apps:[[-18,'d','Settle the four pillars'],[-17,'t','Set up the wedding inbox'],[-16,'d','Draft the guest list together']]});
+ const evs=EVENTS.filter(e=>S.events.includes(e[0]));
+ [...new Set(evs.map(e=>e[3]))].sort((a,b)=>DAYS[a].ord-DAYS[b].ord).forEach(d=>add({id:'d_'+d,k:'day',i:'🗓',n:DAYS[d].n,date:DAYS[d].date,off:DAYS[d].off,apps:[]}));
+ evs.forEach(([id,i,n,d,time,at,apps])=>{let place=at;if(id==='ceremony'&&S.venues==='two')place='church';add({id,k:'event',i,n,day:'d_'+d,time,at:place,apps})});
+ Object.values(O).filter(o=>o.k==='event'&&o.at).forEach(e=>{if(!O[e.at]){const [i,n,apps]=PLACES[e.at];add({id:e.at,k:'place',i,n,apps})}});
+ if(S.hotel){const [i,n,apps]=PLACES.hotel;add({id:'hotel',k:'place',i,n,apps,stay:true})}
+ THINGS.forEach(([id,i,n,on,by,apps])=>{if(!S.things.includes(id))return;const ev=on.split(' ').filter(e=>O[e]);if(!ev.length||(id==='coach'&&ev.length<2))return;add({id,k:'thing',i,n,in:ev,by:by?'s_'+by:null,apps})});
+ const sups={};Object.values(O).filter(o=>o.k==='thing'&&o.by).forEach(t=>{(sups[t.by]=sups[t.by]||[]).push(t.id)});
+ Object.entries(sups).forEach(([sid,ts])=>{const [i,n,apps]=SUPPLIERS[sid.slice(2)];add({id:sid,k:'supplier',i,n,apps,links:ts})});
+ PEOPLE.forEach(([id,i,n,on,apps])=>{if(!S.people.includes(id))return;const l=on.split(' ').filter(x=>O[x]);if(!l.length)return;add({id,k:'person',i,n,apps,links:l})});
+ return O;
+}
+let O={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all=k=>Object.values(O).filter(o=>o.k===k);
+const eventsOf=d=>all('event').filter(e=>e.day===d);
+const thingsOf=e=>all('thing').filter(t=>t.in.includes(e));
+const peopleOn=x=>all('person').filter(p=>p.links.includes(x));
+const hotelEvents=()=>all('event').filter(e=>['d_fri','d_sat','d_sun'].includes(e.day)).map(e=>e.id);
+/* what an object is linked to */
+function linksOf(id){const o=O[id];if(!o)return[];
+ if(o.k==='thing')return [...o.in,o.by,...peopleOn(id).map(p=>p.id)].filter(Boolean);
+ if(o.k==='supplier'||o.k==='person')return o.links;
+ if(o.k==='place')return o.stay?hotelEvents():all('event').filter(e=>e.at===id).map(e=>e.id);
+ if(o.k==='event')return [o.at,...peopleOn(id).map(p=>p.id)].filter(Boolean);
+ return[];}
+/* tree children */
+function children(id){const o=O[id];
+ if(o.k==='wedding')return showDays?all('day').map(d=>d.id):all('event').map(e=>e.id);
+ if(o.k==='day')return eventsOf(id).map(e=>e.id);
+ if(o.k==='event')return [...thingsOf(id).map(t=>t.id),...peopleOn(id).map(p=>p.id),o.at,...(O.hotel&&hotelEvents().includes(id)?['hotel']:[])].filter(Boolean);
+ if(o.k==='thing')return [o.by,...peopleOn(id).map(p=>p.id)].filter(Boolean);
+ return[];}
+/* how many places an element appears in the tree */
+function appearances(id){const o=O[id];if(o.k==='thing')return o.in.length;if(['supplier','person','place'].includes(o.k)){return linksOf(id).reduce((n,l)=>n+(O[l].k==='thing'?O[l].in.length:1),0)}return 1}
+const anchor=o=>{if(!o)return 0;if(o.k==='day')return o.off;if(o.k==='event')return O[o.day].off;if(o.k==='thing')return Math.min(...o.in.map(e=>anchor(O[e])));if(['supplier','person','place'].includes(o.k)){const l=linksOf(o.id);return l.length?Math.min(...l.map(x=>anchor(O[x]))):0}return 0};
+
+/* ---------- setup ---------- */
+const thOk=r=>{const ev=r[3].split(' ').filter(e=>S.events.includes(e));return r[0]==='coach'?ev.length===2:ev.length>0};
+const pOk=r=>r[3].split(' ').some(x=>S.events.includes(x)||(S.things.includes(x)&&thOk(THINGS.find(t=>t[0]===x))));
+function renderSetup(){
+ const chips=(list,key,ok)=>list.map(r=>{const [id,i,n]=r;const on=S[key].includes(id);const good=ok(r);return `<button class="chip ${on&&good?'on':''}" data-tog="${key}" data-v="${id}" ${good?'':'disabled title="Needs an event or thing it belongs to"'}>${on&&good?'✓':'+'} ${i} ${esc(n)}</button>`}).join('');
+ $('#setup').innerHTML=
+  `<div class="q"><span class="lab">What are you planning?<small>Events come first and make the days</small></span>${chips(EVENTS,'events',()=>true)}</div>`+
+  `<div class="q"><span class="lab">Where?<small>One venue, or a separate ceremony venue?</small></span><button class="chip ${S.venues==='one'?'on':''}" data-ven="one">All in one place</button><button class="chip ${S.venues==='two'?'on':''}" data-ven="two">Ceremony somewhere else</button><button class="chip ${S.hotel?'on':''}" data-hotel>${S.hotel?'✓':'+'} 🛏 Hotel for guests</button></div>`+
+  `<div class="q el"><span class="lab">What makes them up?<small>Things, each with its supplier</small></span>${chips(THINGS,'things',thOk)}</div>`+
+  `<div class="q pp"><span class="lab">Who are the special people?<small>They pop in and out of events</small></span>${chips(PEOPLE,'people',pOk)}<button class="reset" data-reset>Start again</button></div>`;
+}
+function renderLayers(){
+ $('#layers').innerHTML=[['wedding'],['event'],['thing','supplier','person','place']].map(g=>g.map(k=>`<span class="ly"><span class="sw" style="background:${LEVELS[k].c}">${LEVELS[k].tag}</span>${LEVELS[k].n}</span>`).join(' ')).join('<span class="arrow">›</span>')+
+ `<span class="ly" style="margin-left:10px"><span class="sw" style="background:${LEVELS.day.c}"></span>Day (made by events)</span>`;
+}
+
+/* ---------- tree ---------- */
+const BADGE={wedding:'0',event:'event',thing:'thing',supplier:'supplier',person:'person',place:'place'};
+function renderTree(){
+ const walk=(id,key,depth)=>{
+  const o=O[id],kids=children(id),k=key+'/'+id,isOpen=(openAll&&!TT)||open.has(k);
+  const ap=appearances(id);
+  const shared=depth>1&&ap>1&&['thing','supplier','person','place'].includes(o.k)?`<span class="shared">↔ in ${ap} places</span>`:'';
+  const badge=o.k==='day'?'':`<span class="badge" style="background:${LEVELS[o.k].c}">${BADGE[o.k]}</span>`;
+  const sub=o.k==='day'?` · ${esc(o.date)}`:'';
+  let h=`<div class="node ${o.k==='day'?'dayrow':''}"><button class="car ${kids.length?'':'no'}" data-car="${esc(k)}">${isOpen?'▾':'▸'}</button><span class="lbl ${!TT&&S.sel===id?'sel':''}" data-tree="${id}" data-key="${esc(k)}">${o.i} ${esc(o.n)}${sub} ${badge}</span>${TT?'':shared}</div>`;
+  if(kids.length&&isOpen)h+=`<div class="guide">${kids.map(c=>walk(c,k,depth+1)).join('')}</div>`;
+  return h;
+ };
+ $('#tree').innerHTML=walk('wedding','',0);
+ $('#daysT').textContent=showDays?'Hide days':'Show days';
+ $('#openT').textContent=openAll?'Close all':'Open all';
+ renderTT();
+}
+/* tree test: question, acceptable answers, where it lives */
+const TASKS=[
+ ['Where would you pay the cake deposit?',['cake','s_bakery'],'Reception › Cake'],
+ ['Where would you ask someone to give a speech?',['speeches','best','moh','parents'],'Reception › Speeches'],
+ ['Where would you sort out the bouquet?',['bouquet','s_florist'],'Ceremony › Bouquet'],
+ ['Where would you find hotel rooms for guests?',['hotel'],'Any Friday to Sunday event › Hotel'],
+ ['Where would you choose your witnesses?',['witnesses','legal'],'Legal ceremony › Witnesses'],
+ ['Where would you book the coach?',['coach','s_coachco'],'Ceremony or Reception › Coach'],
+];
+const liveTasks=()=>TASKS.filter(t=>t[1].some(id=>O[id]));
+function renderTT(){
+ const el=$('#tt');
+ if(!TT){el.innerHTML=`<h3>Tree test</h3><p>Try finding things in the tree the way a couple would. The tree closes up, you get a question, and you open branches until you click where you think the answer lives.</p><p>Useful for checking, with Harjit or a couple, whether these layers make sense to anyone else.</p><p>${liveTasks().length} questions fit the wedding above. Add more events and elements for more.</p><button class="btn" data-tt="start">Start the tree test</button>`;return}
+ const tasks=liveTasks();
+ if(TT.i>=tasks.length){const ok=TT.res.filter(r=>r.ok).length;el.innerHTML=`<h3>Done: ${ok} of ${TT.res.length} found</h3><ol>${TT.res.map(r=>`<li>${esc(r.q)}<br><span class="${r.ok?'ok':'no'}">${r.ok?'Found':'Missed'}</span> · clicked ${esc(r.ans)} · opened ${r.opens} branch${r.opens===1?'':'es'}${r.ok?'':' · it lives at '+esc(r.exp)}</li>`).join('')}</ol><button class="btn" data-tt="start">Again</button> <button class="btn ghost" data-tt="stop">Back to the tree</button>`;return}
+ const t=tasks[TT.i];
+ el.innerHTML=`<h3>Question ${TT.i+1} of ${tasks.length}</h3><div class="task">${esc(t[0])}</div><p>Open branches with the arrows, then click the name where you’d look.</p><button class="btn ghost" data-tt="skip">Skip</button> <button class="btn ghost" data-tt="stop">Stop</button>`;
+}
+
+
+/* ---------- annotated cards ---------- */
+const PIN={lives:['#9AABBF','Lives in','Its home in the tree. This gives it a date, so its jobs can count back from it.'],inside:['#7765B8','Inside','The elements that make it up. Each one is a card of its own.'],out:['#B8963A','Links out','Elements it shares with other cards: suppliers, special people and places. They pop in and out of other events too.'],hang:['#5992C6','Hangs off it','Tasks, payments, messages and decisions. These are what fill the timeline, Today, Budget and Vendors.']};
+let cardEv='reception',cardTh='cake';
+function pinH(k,n){return `<span class="pin" style="background:${PIN[k][0]}">${n}</span>`}
+function annH(keys,custom){return `<div class="ann">${keys.map((k,i)=>`<div class="an">${pinH(k,i+1)}<div><b>${PIN[k][1]}</b><span>${esc(custom[k]||PIN[k][2])}</span></div></div>`).join('')}</div>`}
+const sumApps=apps=>{const c=k=>apps.filter(a=>a[1]===k).length;return `<div class="jobsum">${[['t','•','tasks'],['p','£','payments'],['m','✉','messages'],['d','?','decisions']].filter(([k])=>c(k)).map(([k,g,n])=>`<span>${g} ${c(k)} ${n}</span>`).join('')}</div>`};
+const listApps=(o)=>`<ul class="joblist">${[...o.apps].sort((a,b)=>a[0]-b[0]).map(a=>`<li><b>${{t:'•',p:'£',m:'✉',d:'?'}[a[1]]}</b>${esc(a[2])}<small>${esc(rel(a[0]))}</small></li>`).join('')}</ul>`;
+function renderCards(){
+ if(O[S.sel]&&O[S.sel].k==='event')cardEv=S.sel;
+ if(O[S.sel]&&O[S.sel].k==='thing')cardTh=S.sel;
+ const e=O[cardEv]||all('event').find(x=>x.id==='reception')||all('event')[0];
+ const t=O[cardTh]||thingsOf(e.id)[0]||all('thing')[0];
+ let h='';
+ if(e){
+  const its=thingsOf(e.id),pp=[...new Set([...peopleOn(e.id),...its.flatMap(x=>peopleOn(x.id))])],outs=[e.at?O[e.at]:null,...(O.hotel&&hotelEvents().includes(e.id)?[O.hotel]:[]),...pp].filter(Boolean);
+  const allApps=[...e.apps,...its.flatMap(x=>x.apps)];
+  h+=`<div class="cv"><div><div class="frame">Event card</div><div class="card">
+   <div class="row"><div class="ttl">${e.i} ${esc(e.n)}</div><div class="meta">${esc(O[e.day].date)} · ${esc(e.time)}</div>${pinH('lives',1)}</div>
+   <div class="row"><div class="rl">Made up of</div><div class="wrap">${its.length?its.map(x=>`<span class="it" data-pick="${x.id}">${x.i} ${esc(x.n)}</span>`).join(''):'<span class="meta">Nothing yet</span>'}</div>${pinH('inside',2)}</div>
+   <div class="row"><div class="rl">Around it</div><div class="wrap">${outs.map(x=>`<span class="${x.k==='person'?'pc':'lk place'}" data-pick="${x.id}">${x.i} ${esc(x.n)}</span>`).join('')||'<span class="meta">Nothing yet</span>'}</div>${pinH('out',3)}</div>
+   <div class="row"><div class="rl">Jobs, including what’s inside</div>${sumApps(allApps)}${pinH('hang',4)}</div>
+  </div></div>${annH(['lives','inside','out','hang'],{lives:`${O[e.day].n}, inside your wedding. If the date moves, everything on this card moves with it.`,inside:its.length?`${its.map(x=>x.n).join(', ')}. Each is its own card, like the one alongside.`:''})}</div>`;
+ }
+ if(t){
+  const pp=peopleOn(t.id),outs=[t.by?O[t.by]:null,...pp].filter(Boolean);
+  h+=`<div class="cv"><div><div class="frame">Element card</div><div class="card">
+   <div class="row"><div class="ttl">${t.i} ${esc(t.n)}</div><div class="meta">In ${esc(t.in.map(x=>O[x].n).join(' and '))}</div>${pinH('lives',1)}</div>
+   <div class="row"><div class="rl">Around it</div><div class="wrap">${outs.map(x=>`<span class="${x.k==='person'?'pc':'lk'}" data-pick="${x.id}">${x.i} ${esc(x.n)}${x.k==='supplier'?' · supplier':''}</span>`).join('')||'<span class="meta">No supplier or people yet</span>'}</div>${pinH('out',2)}</div>
+   <div class="row"><div class="rl">Hangs off it</div>${listApps(t)}${pinH('hang',3)}</div>
+  </div></div>${annH(['lives','out','hang'],{lives:t.in.length>1?`It sits in ${t.in.length} events at once, but it’s one card, so its money is only counted once.`:`It sits inside ${O[t.in[0]].n}, so its jobs count back from that day.`,out:t.by?`${O[t.by].n} is its own card, shared with anything else they supply. The supplier holds the booking and main payments; this card holds the choices.`:'No supplier: this one is down to the couple and their special people.'})}</div>`;
+ }
+ $('#cards').innerHTML=h;
+}
+
+/* ---------- map ---------- */
+const thingChip=o=>`<span class="it" data-id="${o.id}">${o.i} ${esc(o.n)}${o.by?`<span class="by">· ${esc(O[o.by].n)}</span>`:''}</span>`;
+function evCard(e){const its=thingsOf(e.id),pp=peopleOn(e.id);
+ const stay=O.hotel&&hotelEvents().includes(e.id)?' · guests stay at the hotel':'';
+ return `<div class="ev" data-id="${e.id}"><div class="eh" data-pick="${e.id}">${e.i} ${esc(e.n)}<small>${esc(e.time)}</small></div><div class="at">${e.at?'at '+esc(O[e.at].n):'somewhere fun'}${stay}</div><div class="items">${its.length?its.map(thingChip).join(''):'<span class="none">Nothing here yet</span>'}</div>${pp.length?`<div class="ppl">${pp.map(p=>`<span class="pc" data-id="${p.id}">${p.i} ${esc(p.n)}</span>`).join('')}</div>`:''}</div>`}
+function renderMap(){
+ const days=all('day'),ne=all('event').length;
+ let h=`<div class="wed" data-id="wedding"><div class="hd" data-pick="wedding"><span style="font-size:20px">💞</span><h2>Your wedding</h2><span class="sub">${ne} event${ne===1?'':'s'} across ${days.length} day${days.length===1?'':'s'}</span></div>`;
+ h+=`<div class="days" style="grid-template-columns:repeat(${days.length},minmax(220px,1fr))">`;
+ days.forEach(d=>{h+=`<div class="day" data-id="${d.id}"><div class="dh" data-pick="${d.id}"><h3>${esc(d.n)}</h3><span>${esc(d.date)}</span></div>${eventsOf(d.id).map(evCard).join('')}</div>`});
+ h+=`</div>`;
+ const grp=(lab,k,cls)=>{const xs=all(k);return xs.length?`<div class="grp"><b>${lab}</b>${xs.map(o=>`<span class="lk ${cls}" data-id="${o.id}">${o.i} ${esc(o.n)}</span>`).join('')}</div>`:''};
+ h+=`<div class="links"><span class="lh">Elements around your events</span>${grp('Suppliers','supplier','')}${grp('Special people','person','person')}${grp('Places','place','place')}</div></div>`;
+ $('#map').innerHTML=h;markSel();
+}
+function markSel(){document.querySelectorAll('#map [data-id]').forEach(el=>el.classList.toggle('sel',el.dataset.id===S.sel))}
+function lite(id){const set=new Set(id?linksOf(id):[]);document.querySelectorAll('#map [data-id]').forEach(el=>el.classList.toggle('lit',set.has(el.dataset.id)))}
+
+/* ---------- inspector ---------- */
+function lanesFor(id){
+ const o=O[id],out=[],seen=new Set();
+ const push=(x,depth,sec)=>{if(!x||seen.has(x.id))return;seen.add(x.id);out.push({o:x,depth,sec})};
+ const evTree=(e,d)=>{push(e,d);thingsOf(e.id).forEach(t=>push(t,d+1))};
+ if(o.k==='wedding'){push(o,0);all('event').forEach(e=>evTree(e,1))}
+ else if(o.k==='day'){push(o,0);eventsOf(id).forEach(e=>evTree(e,1))}
+ else if(o.k==='event')evTree(o,0);
+ else if(o.k==='thing')push(o,0);
+ else{push(o,0);linksOf(id).forEach(l=>push(O[l],1,true));return out}
+ const extra=new Set();
+ out.forEach(({o:x})=>{if(x.k==='event'){if(x.at)extra.add(x.at);peopleOn(x.id).forEach(p=>extra.add(p.id))}if(x.k==='thing'){if(x.by)extra.add(x.by);peopleOn(x.id).forEach(p=>extra.add(p.id))}});
+ if(o.k==='wedding')['supplier','person','place'].forEach(k=>all(k).forEach(x=>extra.add(x.id)));
+ if(O.hotel&&out.some(({o:x})=>x.k==='event'&&hotelEvents().includes(x.id)))extra.add('hotel');
+ extra.forEach(l=>push(O[l],0,true));
+ return out;
+}
+function crumbOf(o){
+ if(o.k==='wedding')return '<b>Your wedding</b>';
+ if(o.k==='day')return `Your wedding › <b>${esc(o.n)}</b>`;
+ if(o.k==='event')return `Your wedding › ${esc(O[o.day].n)} › <b>${esc(o.n)}</b>`;
+ if(o.k==='thing')return o.in.map(e=>`${esc(O[e].n)} › <b>${esc(o.n)}</b>`).join(' &nbsp;and&nbsp; ');
+ return 'An element around your events';
+}
+function renderInsp(){
+ const o=O[S.sel]||O.wedding;S.sel=o.id;
+ const lanes=lanesFor(o.id),apps=lanes.flatMap(l=>l.o.apps);
+ const c=k=>apps.filter(a=>a[1]===k).length;
+ const l=linksOf(o.id).map(x=>O[x].n);
+ let extra='';
+ if(o.k==='event'&&o.at)extra+=` Happens at ${esc(O[o.at].n)}.`;
+ if(o.k==='thing'){if(o.by)extra+=` Supplied by ${esc(O[o.by].n)}.`;const pp=peopleOn(o.id);if(pp.length)extra+=` With ${esc(pp.map(p=>p.n).join(', '))}.`}
+ if(['supplier','person','place'].includes(o.k)&&l.length)extra+=` Pops into ${esc(l.join(', '))}.`;
+ $('#insp').innerHTML=`<div><div class="crumb">${crumbOf(o)}</div><h3>${o.i} ${esc(o.n)} <span class="kind" style="background:${LEVELS[o.k].c}">${LEVELS[o.k].n}</span></h3><p>${esc(LEVELS[o.k].d)}${extra}</p></div>
+  <div class="counts"><div class="cnt"><b>${c('t')}</b><span>tasks</span></div><div class="cnt"><b>${c('p')}</b><span>payments</span></div><div class="cnt"><b>${c('m')}</b><span>messages</span></div><div class="cnt"><b>${c('d')}</b><span>decisions</span></div></div>`;
+ $('#tlTitle').textContent=o.id==='wedding'?'What the whole wedding builds':`What ${o.n} builds`;
+ renderTimeline(lanes);
+}
+
+/* ---------- timeline ---------- */
+const COL=72,PADL=250,LH=112;
+const f=a=>a<1?a*COL*1.8:COL*1.8+(a-1)*COL;
+const rel=m=>{const a=Math.abs(m);if(a<0.02)return 'On the day';if(a<0.1)return 'A few days '+(m<0?'before':'after');if(a<1){const w=Math.round(a*4);return (w<=1?'1 week':w+' weeks')+(m<0?' before':' after')}return Math.round(a)+' month'+(Math.round(a)===1?'':'s')+(m<0?' before':' after')};
+function renderTimeline(lanes){
+ const jobs=lanes.flatMap(({o})=>o.apps.map(a=>a[0]+anchor(o)));
+ const back=Math.ceil(Math.max(3,...jobs.map(m=>-m)));
+ const dayX=PADL+f(back)+40,x=m=>m<=0?dayX-f(-m):dayX+f(m)*3;
+ const W=dayX+160,H=30+lanes.length*LH+10;
+ let h=`<div class="axis">`;
+ const step=back>12?3:back>6?2:1;
+ for(let m=-back;m<0;m+=step)h+=`<div class="tick" style="left:${x(m)}px">${esc(rel(m))}</div><div class="gl" style="left:${x(m)}px"></div>`;
+ h+=`<div class="tick" style="left:${dayX}px;color:var(--ink)">The wedding day</div><div class="dayline" style="left:${dayX}px"></div></div>`;
+ lanes.forEach(({o,depth,sec},i)=>{
+  const top=30+i*LH,rows=[-1e9,-1e9,-1e9],an=anchor(o);
+  const items=o.apps.map(a=>[a[0]+an,a[1],a[2]]).sort((a,b)=>a[0]-b[0]).map(j=>{const px=x(j[0]);let r=[0,1,2].find(k=>px-rows[k]>175);if(r===undefined)r=rows.indexOf(Math.min(...rows));rows[r]=px;return [...j,r]});
+  h+=`<div class="lane ${sec?'sec':''}" style="top:${top}px;width:${W}px"><span class="name" data-pick="${o.id}" style="padding-left:${10+depth*14}px"><span class="lvl" style="background:${LEVELS[o.k].c}"></span>${o.i} ${esc(o.n)}</span>`;
+  h+=items.map(([m,k,t,r])=>`<div class="job ${k}" style="left:${x(m)}px;top:${2+r*36}px" title="${esc(t)} · ${esc(rel(m))} the wedding · ${esc(o.n)}"><span class="g">${{t:'•',p:'£',m:'✉',d:'?'}[k]}</span>${esc(t)}<small>${esc(rel(m))} · ${esc(o.n)}</small></div>`).join('');
+  if(!o.apps.length)h+=`<div class="job" style="left:${dayX-120}px;top:30px;opacity:.6"><span class="g">·</span>No jobs of its own</div>`;
+  h+=`</div>`;
+ });
+ const c=$('#canvas');c.style.width=W+'px';c.style.height=H+'px';c.innerHTML=h;
+ const st=$('#stage');st.scrollLeft=Math.max(0,W-st.clientWidth);
+}
+
+function render(){O=build();if(!O[S.sel])S.sel='wedding';renderSetup();renderLayers();renderTree();renderCards();renderMap();renderInsp()}
+function pick(id){S.sel=id;markSel();renderTree();renderCards();renderInsp()}
+function nextQ(res){TT.res.push(res);TT.i++;TT.opens=0;open=new Set(['/wedding'])}
+document.addEventListener('click',e=>{
+ const t=e.target;
+ const tog=t.closest('[data-tog]');if(tog){const k=tog.dataset.tog,v=tog.dataset.v;if(S[k].includes(v)){if(k==='events'&&S.events.length===1)return;S[k]=S[k].filter(x=>x!==v)}else{S[k].push(v);S.sel=v}render();return}
+ const ven=t.closest('[data-ven]');if(ven){S.venues=ven.dataset.ven;render();return}
+ if(t.closest('[data-hotel]')){S.hotel=!S.hotel;if(S.hotel)S.sel='hotel';render();return}
+ if(t.closest('[data-reset]')){S=START();TT=null;openAll=true;render();return}
+ const car=t.closest('[data-car]');if(car){const k=car.dataset.car;if(openAll&&!TT){openAll=false;open=new Set();document.querySelectorAll('[data-key]').forEach(n=>open.add(n.dataset.key))}open.has(k)?open.delete(k):(open.add(k),TT&&TT.opens++);renderTree();return}
+ const tn=t.closest('[data-tree]');if(tn){const id=tn.dataset.tree;
+  if(TT){const task=liveTasks()[TT.i];if(['wedding','day','event'].includes(O[id].k)&&!task[1].includes(id)){const k=tn.dataset.key;if(!open.has(k)){open.add(k);TT.opens++;renderTree();return}}
+   nextQ({q:task[0],ok:task[1].includes(id),ans:O[id].n,opens:TT.opens,exp:task[2]});renderTree();return}
+  pick(id);return}
+ const tt=t.closest('[data-tt]');if(tt){const a=tt.dataset.tt;
+  if(a==='start'){TT={i:0,res:[],opens:0};open=new Set(['/wedding'])}
+  if(a==='skip'){const task=liveTasks()[TT.i];nextQ({q:task[0],ok:false,ans:'(skipped)',opens:TT.opens,exp:task[2]})}
+  if(a==='stop'){TT=null;openAll=true}
+  renderTree();return}
+ if(t.id==='daysT'){showDays=!showDays;renderTree();return}
+ if(t.id==='openT'){openAll=!openAll;if(!openAll)open=new Set(['/wedding']);renderTree();return}
+ const p=t.closest('[data-pick]')||t.closest('#map [data-id]');if(p){pick(p.dataset.pick||p.dataset.id);document.getElementById('insp').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+});
+document.addEventListener('mouseover',e=>{const el=e.target.closest('#map [data-id]');lite(el&&['lk','it','ev','pc'].some(c=>el.classList.contains(c))?el.dataset.id:null)});
+render();
+</script>
+</body>
+</html>
