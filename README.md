@@ -5,8 +5,8 @@
 `index.html` is the front page, laid out like Figma's page list. Pick a file on the left to see it on the right.
 
 - **Prototypes:** `prototype-2.html` (working copy, all new work goes here), `prototype-1.html` (frozen 16 Dec 2026), `prototype-0-baseline.html` (first build, 15 Dec).
-- **Explorations (working files):** `wedding-object-map.html` ("Object map": the wedding as object 0, events that make the days, elements inside them, and the tasks, payments, messages and decisions that hang off each one and build the timeline), `timeline-from-the-day.html` (start with the day, add things, and the plan grows backwards), and the object card sort in FigJam ("Card sort: what kind of thing is it?" page of the Weddings in May board).
-- **Archive:** `question-answer-map.html` (the first object map: every onboarding answer and what it changes, built from Prototype 1), `one-data-many-views.html` (Plan, Vendors and Budget as views of one data set), `palettes.html`.
+- **Explorations (working file):** `object-model.html` ("Object model", 17 Dec): Sam's sketch made clickable. The wedding holds days, days hold events, events are made of elements (some with parts across events), red in-between things (coach, hotel) sit between events, elements bring suppliers (possible to confirmed) and actions, and the actions laid out by date are the plan.
+- **Archive:** `wedding-object-map.html` (Object map, 16 Dec), `timeline-from-the-day.html`, `question-answer-map.html` (the first object map), `one-data-many-views.html`, `palettes.html`.
 
 To freeze a prototype: copy `prototype-N.html` to `prototype-N+1.html`, add it to the list in `index.html`, and stop editing the old one.
 

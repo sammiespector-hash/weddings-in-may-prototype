@@ -78,3 +78,12 @@ These come from Sam's three rounds of feedback on the prototype.
 - 16 Dec: names are now dynamic. Everything on the phone that names the couple (welcome, invite card, May's signature, the wedding inbox address, family and parents in the five-months-in screens, email sign-offs) comes from the names answer. Sam and Josh stay as the example couple on the phone. The object map shows names as placeholders: Partner 1, Partner 2 and Family member.
 
 - 16 Dec: the prototype became a set of files with a Figma-style front page (`index.html`). Prototype 1 is frozen as it was on 16 Dec, and Prototype 2 is the working copy. The object map was renamed "Question x answer map". Two new standalone explorations: "One data point, many views" and "Timeline from the day". The object card sort is a FigJam exercise for Sam and Harjit. To build next: the elopement path, hotel accommodation, changing names and the wedding party, each with its own timeline.
+
+## Object model (17 Dec 2026)
+- From Sam's FigJam sketch, built as `object-model.html`. The wedding is the only container and is never a card; it is only drawn at the start of onboarding.
+- Days come from the first answer (a weekend or one day). Before there is a venue they are Day 1, Day 2. Anything wanted but not placed waits in a "not on a date yet" column.
+- Events sit in days. Elements make up events; an element can have parts that show up in different events (Flowers: bouquet in the ceremony, table flowers in the reception), one level deep only. The supplier and money hang off the whole element.
+- Things that belong to more than one event (coach, guest hotel) sit between events. Name still open.
+- The wedding party are linked people, never paid; actions are about them.
+- Card parts are called Elements, Linked elements and Actions.
+- The plan is a view, not a container: every action from every object, by date.
