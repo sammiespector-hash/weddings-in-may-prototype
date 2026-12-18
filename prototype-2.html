@@ -66,6 +66,23 @@ h1,h2,.serif{font-family:'Plus Jakarta Sans',Inter,system-ui,sans-serif;font-wei
 .tag{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--tint);color:var(--soft)}
 .kv .tt{flex:none;white-space:nowrap;align-self:flex-start}
 .tcall{display:grid;place-items:center;width:26px;height:24px;margin:0 auto;overflow:visible}
+.envw{position:relative;border:2px dashed #C9D5E3;border-radius:22px;padding:26px 8px 10px;min-height:150px;transition:all .3s}
+.envw.empty{display:grid;place-items:center}.envhint{text-align:center;color:var(--soft);font-size:13px;max-width:220px}.envhint p{margin:6px 0 0}
+.envl{position:absolute;top:8px;left:14px;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--soft)}
+.envcols{display:flex;gap:4px}
+.envc{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;padding-bottom:6px;animation:envpop .4s ease}
+.envc::before{content:'';position:absolute;top:20px;bottom:0;left:50%;border-left:1.5px dashed #C9D5E3}
+.envc.tbd{background:repeating-linear-gradient(-45deg,transparent,transparent 6px,var(--tint) 6px,var(--tint) 12px);border-radius:12px}.envc.tbd::before{display:none}
+.envd{position:relative;border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;white-space:nowrap}
+.envc.tbd .envd{border-style:dashed;color:var(--soft);border-color:var(--soft)}
+.envev{position:relative;width:100%;border:1.5px solid #3FA9E0;background:var(--paper);border-radius:12px;padding:5px 3px;font-size:10px;overflow-wrap:anywhere;font-weight:700;text-align:center;animation:envpop .4s ease}
+.envels{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.envels i{font-style:normal;font-weight:600;font-size:9px;border:1px solid #8B6CF0;color:#4B36A8;border-radius:999px;padding:0 2px;overflow-wrap:normal;word-break:keep-all;animation:envpop .4s ease}
+.envels i.fl{background:#F1EDFE}.envels i.pp{border-style:dashed;border-color:#9AA8B8;color:var(--soft)}
+.envbt{position:relative;width:100%;border:1.5px solid #E5533D;color:#A8321F;background:var(--paper);border-radius:10px;font-size:10px;font-weight:700;text-align:center;padding:2px;animation:envpop .4s ease}.envbt.dash{border-style:dashed}
+.envhot{margin-top:6px;border:1.5px solid #E5533D;color:#A8321F;border-radius:10px;font-size:10.5px;font-weight:700;text-align:center;padding:3px;animation:envpop .4s ease}
+.envq{background:var(--paper);border-radius:20px;padding:14px 16px;box-shadow:0 1px 2px rgba(34,68,107,.06),0 6px 18px rgba(34,68,107,.08)}
+@keyframes envpop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .ogrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ocard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--card);border-radius:18px;padding:14px;box-shadow:0 1px 2px rgba(34,68,107,.06),0 6px 18px rgba(34,68,107,.08);min-height:132px;position:relative}
 .ocard b{font-size:15px;line-height:1.2;margin-top:6px}.ocard small{color:var(--soft);font-size:12px;line-height:1.3}
@@ -777,14 +794,14 @@ function answer(v,label,instant){
  if(st.id==='hello'&&v==='Start our first session'&&!instant){S.o.log.push({me:1,t:v});go('callOnb');return}
  S.o.log.push({me:1,t:label||(Array.isArray(v)?(v.join(', ')||st.none||'None'):v)});
  const r=st.on(v)||[];
- if(st.end){queue(r,instant);if(!instant)setTimeout(()=>{if(cur==='onb')go('first')},2600);else S.o.i=ST.length;return}
+ if(st.end){queue(r,instant);if(!instant)setTimeout(()=>{if(cur==='onb')go('envision')},2600);else S.o.i=ST.length;return}
  nextStep(r,instant);
 }
 function freeText(t){
  const st=ST[S.o.i];if(!st||!t.trim())return;
  S.o.log.push({me:1,t});
  if(st.free)st.free(t);else if(st.multi)st.on([t]);else if(st.id!=='pairs'&&st.id!=='hello')st.on(t);
- if(st.end){queue(['Got it. Your plan is ready.']);setTimeout(()=>go('first'),1700);return}
+ if(st.end){queue(['Got it. Your plan is ready.']);setTimeout(()=>go('envision'),1700);return}
  nextStep(st.free?[]:['Got it, I’ve noted that in your words.']);
 }
 function ffTo(id){
@@ -905,6 +922,44 @@ try{const saved=JSON.parse(localStorage.getItem('wim-proto-p2')||'null');if(save
 if(S.o.q&&S.o.q.length){S.o.log.push(...S.o.q);S.o.q=[]}S.o.busy=false;if(S.rec==='on')S.rec='';
 const save=()=>{try{localStorage.setItem('wim-proto-p2',JSON.stringify(S))}catch(e){}};
 
+
+/* ---------- Picture your wedding (object model, 18 Dec) ---------- */
+const ENVQ=[
+ {id:'scale',q:'Do you picture one special day, or a whole weekend of things?',o:[['one','One special day'],['weekend','A whole weekend'],['unsure','Not sure yet']],say:{one:'One day. That’s your first card.',weekend:'A weekend. I’ve made you three days to fill.',unsure:'That’s fine. I’ll start with one day and we can add more.'}},
+ {id:'dates',q:'Do you have dates yet?',o:[['yes','Yes, 12 to 14 May'],['no','Not yet']],say:{yes:'Lovely. Everything will count back from those dates.',no:'I’ll call them Day 1, Day 2 for now. They become real dates once you have a venue.'}},
+ {id:'legal',q:'Will the legal part happen in the ceremony, or separately?',o:[['same','In the ceremony'],['apart','Separately, like a town hall'],['unsure','Don’t know yet']],say:{same:'Got it, one ceremony.',apart:'I’ve given the legal ceremony its own day.',unsure:'I’ll keep it to one side until you know.'}},
+ {id:'events',multi:1,q:'What do you want across the wedding? Pick any.',o:()=>[...(envA().scale==='weekend'?[['welcome','Welcome drinks'],['rehearsal','Rehearsal dinner']]:[]),['ceremony','Ceremony'],['reception','Reception'],...(envA().scale==='weekend'?[['brunch','Brunch the day after']]:[['after','After-party']]),['hen','Hen do'],['stag','Stag do']],def:['ceremony','reception'],say:()=>'Those are your events. Each one is a card I can fill in.'},
+ {id:'apart',q:'Are the ceremony and reception in the same place?',o:[['same','Same place'],['apart','Different places'],['unsure','Not sure yet']],skip:()=>!(envEv().has('ceremony')&&envEv().has('reception')),say:{same:'Easier. No getting people between them.',apart:'Then guests need getting from one to the other. I’ve added a coach between them.',unsure:'I’ll leave a space for travel between them, just in case.'}},
+ {id:'stay',q:'Will lots of guests need somewhere to stay?',o:[['yes','Yes'],['no','No, mostly local'],['unsure','Not sure yet']],say:{yes:'I’ve added hotel rooms across the wedding. I’ll find places near the venue.',no:'Good, one less thing.',unsure:'I’ll ask again once you have a venue.'}},
+ {id:'els',multi:1,q:'What do you already know you want on the day?',o:[['flowers','Flowers'],['photos','Photographer'],['music','Band or DJ'],['cake','Cake'],['hmu','Hair and makeup'],['wear','What you’re wearing'],['readings','Readings'],['speeches','Speeches']],def:[],none:'Not sure yet',say:()=>'These go inside your events. Flowers shows up twice because the bouquet and the tables are different parts of the same thing.'},
+ {id:'party',q:'Will you have a wedding party?',o:[['yes','Yes'],['no','Not really'],['unsure','Not sure yet']],say:{yes:'I’ll keep them close. Some jobs are about them, like asking someone to speak.',no:'Fine by me.',unsure:'We can add them any time.'}}];
+const envA=()=>(S.env=S.env||{i:0,a:{},sel:[]}).a;
+const envEv=()=>new Set(envA().events||[]);
+function envModel(){
+ const a=envA(),k=a.dates==='yes',wk=a.scale==='weekend',ev=envEv();
+ const D=[];if(a.legal==='apart')D.push({id:'thu',n:k?'Thu 11 May':'Legal day'});
+ if(wk)D.push({id:'fri',n:k?'Fri 12 May':'Day 1'},{id:'sat',n:k?'Sat 13 May':'Day 2'},{id:'sun',n:k?'Sun 14 May':'Day 3'});else if(a.scale)D.push({id:'sat',n:k?'Sat 13 May':'The day'});
+ const E=[];const add=(id,n,day)=>{if(ev.has(id))E.push({id,n,day})};
+ if(a.legal==='apart')E.push({id:'legal',n:'Legal ceremony',day:'thu'});
+ if(a.legal==='unsure')E.push({id:'legal',n:'Legal ceremony',day:'tbd'});
+ add('welcome','Welcome drinks','fri');add('rehearsal','Rehearsal dinner','fri');add('ceremony','Ceremony','sat');add('reception','Reception','sat');add('after','After-party','sat');add('brunch','Brunch','sun');add('hen','Hen do','tbd');add('stag','Stag do','tbd');
+ if(E.some(e=>e.day==='tbd'))D.push({id:'tbd',n:'No date yet',tbd:1});
+ const els=new Set(a.els||[]),P={ceremony:[],reception:[],brunch:[],rehearsal:[],welcome:[]};
+ const put=(e,n,g)=>{if(P[e]&&ev.has(e))P[e].push([n,g])};
+ if(els.has('flowers')){put('ceremony','Bouquet','flowers');put('reception','Table flowers','flowers')}
+ if(els.has('photos')){put('ceremony','Photos','photos');put('reception','Photos','photos')}
+ if(els.has('wear'))put('ceremony','Outfits','wear');if(els.has('hmu'))put('ceremony','Hair and makeup','hmu');if(els.has('readings'))put('ceremony','Readings','readings');
+ if(els.has('music'))put('reception','Band','music');if(els.has('cake'))put('reception','Cake','cake');if(els.has('speeches'))put('reception','Speeches','speeches');
+ if(ev.has('reception')||ev.has('rehearsal')||ev.has('brunch')){put('reception','Dinner','food');put('rehearsal','Dinner','food');put('brunch','Food','food')}
+ const people=a.party==='yes'?['Best person','Maid of honour']:[];
+ return {D,E,P,people,coach:a.apart==='apart'||a.apart==='unsure',coachDash:a.apart==='unsure',hotel:a.stay==='yes'}}
+function envVis(){
+ const a=envA();if(!a.scale)return `<div class="envw empty"><span class="envl">YOUR WEDDING</span><div class="envhint">${face('happy',40)}<p>Your wedding starts as an empty space. It fills in as you answer.</p></div></div>`;
+ const M=envModel();
+ return `<div class="envw"><span class="envl">YOUR WEDDING</span><div class="envcols">${M.D.map(d=>`<div class="envc ${d.tbd?'tbd':''}"><span class="envd">${esc(d.n)}</span>${M.E.filter(e=>e.day===d.id).map(e=>`<div class="envev">${esc(e.n)}${(M.P[e.id]||[]).length||(e.id==='ceremony'&&M.people.length)?`<div class="envels">${(M.P[e.id]||[]).map(([n,g])=>`<i class="${g==='flowers'?'fl':''}">${esc(n)}</i>`).join('')}${e.id==='ceremony'?M.people.map(p=>`<i class="pp">${p}</i>`).join(''):''}</div>`:''}</div>`+(e.id==='ceremony'&&M.coach&&M.E.some(x=>x.id==='reception')?`<div class="envbt ${M.coachDash?'dash':''}">${M.coachDash?'Travel?':'Coach'}</div>`:'')).join('')}</div>`).join('')}</div>${M.hotel?`<div class="envhot">Hotel rooms for guests</div>`:''}</div>`}
+function envStats(){const M=envModel();const els=Object.values(M.P).flat().length;return [[M.D.filter(d=>!d.tbd).length,M.D.filter(d=>!d.tbd).length===1?'day':'days'],[M.E.length,M.E.length===1?'event':'events'],[els,els===1?'element':'elements']]}
+function envNext(){const E=S.env;let i=E.i+1;while(i<ENVQ.length&&ENVQ[i].skip&&ENVQ[i].skip())i++;E.i=i;const q=ENVQ[i];E.sel=q&&q.multi?(envA()[q.id]||(typeof q.def==='function'?q.def():q.def)||[]).slice():[]}
+
 /* ---------- Bits ---------- */
 const ICON={today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>',
 vendors:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h5M8 16h8"/></svg>',
@@ -956,6 +1011,13 @@ onb:{g:'onb',label:'Onboarding chat',why:'Onboarding is one conversation that sc
  r:()=>onbView()},
 callOnb:{g:'onb',label:'First planning session',why:'Onboarding can start as a voice call that feels like a first planning appointment. Each partner says hello so May learns both voices. A light animation shows May listening or talking, the header says what’s being discussed, and affirmations confirm what she’s captured. The four pillars fill in live.',
  r:()=>sessionScreen()},
+envision:{g:'onb',label:'Picture your wedding',why:'The object model, asked out loud. Each answer adds to a picture of the wedding: the first answer makes the days, then events go in the days, then the things that make up each event. Things that belong to more than one event (a coach, guest hotels) sit between them. The picture is what May plans from: every task counts back from the event it belongs to.',
+ r:()=>{const E=S.env=S.env||{i:0,a:{},sel:[]},q=ENVQ[E.i],a=envA();
+ const opts=q?(typeof q.o==='function'?q.o():q.o):[];
+ const said=E.last?`<div class="note fade" style="margin-top:12px"><div class="who">${face('ok',26)}May</div>${esc(E.last)}</div>`:'';
+ const ask=q?`<div class="envq"><div class="who" style="display:flex;gap:8px;align-items:center;font-weight:600">${face('pointing',28)}May</div><p style="margin:8px 0 12px;font-size:17px;font-weight:600">${esc(q.q)}</p><div class="chips">${opts.map(([v,l])=>`<button class="chip ${q.multi&&E.sel.includes(v)?'on':''}" data-env="${v}">${esc(l)}</button>`).join('')}</div>${q.multi?`<button class="btn" style="width:100%;margin-top:12px" data-envdone>${E.sel.length?'That’s it':esc(q.none||'None of these')}</button>`:''}${E.i>0?`<button class="link" style="margin-top:6px;font-size:13px" data-envback>‹ Back</button>`:''}</div>`
+ :`<div class="envq"><div class="who" style="display:flex;gap:8px;align-items:center;font-weight:600">${face('celebrating',28)}May</div><p style="margin:8px 0 4px;font-size:17px;font-weight:600">That’s your wedding so far.</p><p class="sub" style="font-size:14px;margin:0 0 12px">${envStats().map(([n,l])=>n+' '+l).join(' · ')}. I’ll work back from each event to build your plan.</p><div class="btns"><button class="btn" data-go="first">See your plan</button><button class="btn ghost" data-envreset>Start again</button></div></div>`;
+ return shell(`<div class="hdr"><h2 style="font-size:22px">Picture your wedding</h2><span class="sub" style="font-size:12px">${Math.min(E.i+1,ENVQ.length)} of ${ENVQ.length}</span></div>${envVis()}${said}${ask}`,{})}},
 first:{g:'onb',label:'First Today',why:'Day one stays short. Two things this week: set up the inbox and settle the four pillars (where comes last, because it depends on the rest). The venue is the first big task, broken into small steps. Decide-or-discuss items sit apart, and everything further out lives in Plan.',
  r:()=>{const nm=P1N();const P=planModel();const open=PORDER.filter(k=>S.p[k]?.s!=='known');const nxt=open[0];
  const ask={when:'Help me decide when',people:'Help me work out guest numbers',money:'Help me build our budget',where:'Help me narrow down where'};
@@ -1245,7 +1307,7 @@ let tTimer;function toast(msg,ex="happy"){const t=$("#toast");t.innerHTML=face(e
 const REC_NOTES=['Touch-ups until 2pm: £80','Lauren will hold that price until Friday','They can start at 7:30am if needed','Deposit: £300 by bank transfer'];
 function recTick(){clearInterval(recTimer);recTimer=setInterval(()=>{if(cur!=='capture'||S.rec!=='on'){clearInterval(recTimer);return}S.sec++;const t=$('#rtime');if(t)t.textContent='Recording · 0:'+String(S.sec).padStart(2,'0');const n=$('#rnotes');if(n&&S.sec%2===0&&S.sec/2<=REC_NOTES.length)n.insertAdjacentHTML('beforeend',`<div class="fade">· ${esc(REC_NOTES[S.sec/2-1])}</div>`)},1000)}
 
-$('#jOnb').innerHTML=ST.filter(s=>s.chap).map(s=>`<button data-ff="${s.id}">${esc(s.chap)}</button>`).join('')+`<button data-go="callOnb">First planning session</button><button data-go="first">First Today</button>`;
+$('#jOnb').innerHTML=ST.filter(s=>s.chap).map(s=>`<button data-ff="${s.id}">${esc(s.chap)}</button>`).join('')+`<button data-go="callOnb">First planning session</button><button data-go="envision">Picture your wedding</button><button data-go="first">First Today</button>`;
 $('#jApp').innerHTML=Object.entries(SCREENS).filter(([,s])=>s.g==='app').map(([k,s])=>`<button data-go="${k}">${esc(s.label)}</button>`).join('');
 initIdeas();
 $('#jFork').innerHTML=FORKS.map(([k,l])=>`<button data-fork="${k}">${esc(l)}</button>`).join('');
@@ -1277,6 +1339,10 @@ document.addEventListener('click',e=>{
  if(b.id==='closeTalk'){$('#sheet').classList.remove('open');if(cur==='call')go('today');return}
  if(d.talkfromcall!==undefined&&cur==='call'){clearInterval(callTimer);go('today');openTalk();return}
  if(d.endcall){clearInterval(callTimer);if(d.endcall==='onb'){clearInterval(sessTimer);endSession()}else go('after');return}
+ if(d.env!==undefined){const E=S.env,q=ENVQ[E.i];if(!q)return;if(q.multi){E.sel=E.sel.includes(d.env)?E.sel.filter(x=>x!==d.env):[...E.sel,d.env];go('envision');return}envA()[q.id]=d.env;E.last=q.say[d.env];E.hist=[...(E.hist||[]),E.i];envNext();go('envision');return}
+ if(d.envdone!==undefined){const E=S.env,q=ENVQ[E.i];envA()[q.id]=E.sel.slice();E.last=typeof q.say==='function'?q.say():'';E.hist=[...(E.hist||[]),E.i];envNext();go('envision');return}
+ if(d.envback!==undefined){const E=S.env;const p=(E.hist||[]).pop();if(p!==undefined){E.i=p;const q=ENVQ[p];delete envA()[q.id];E.sel=q.multi?((typeof q.def==='function'?q.def():q.def)||[]).slice():[];E.last=''}go('envision');return}
+ if(d.envreset!==undefined){S.env={i:0,a:{},sel:[]};go('envision');return}
  if(d.obj){S.obj=d.obj;go('obj');return}
  if(d.go){go(d.go);return}
  if(d.set){S[d.set]=+d.v;go(cur);toast('Saved. May will use this from now on.');return}

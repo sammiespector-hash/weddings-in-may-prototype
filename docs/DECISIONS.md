@@ -87,3 +87,6 @@ These come from Sam's three rounds of feedback on the prototype.
 - The wedding party are linked people, never paid; actions are about them.
 - Card parts are called Elements, Linked elements and Actions.
 - The plan is a view, not a container: every action from every object, by date.
+
+## Picture your wedding (18 Dec 2026)
+- Prototype 2 onboarding now ends with "Picture your wedding": May asks the object-model questions (one day or a weekend, dates, the legal part, which events, same place or not, guests staying, what they already want, wedding party) and a small picture of the wedding grows with each answer. Then it goes to First Today.
